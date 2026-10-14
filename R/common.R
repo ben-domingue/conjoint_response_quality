@@ -63,3 +63,26 @@ read_conj <- function(table) {
   }
   stop(table, " is in none of ", paste(CONJ_VERSIONS, collapse = ", "))
 }
+
+# Forced-choice tasks with two profiles and exactly one chosen (ported from the
+# site vignette). Returns one row per task (id, task, y = 1 if the first profile
+# was chosen) and D, the difference between the two profiles' attribute dummies.
+# Attributes missing on a profile are a level of their own ("(not shown)").
+tasks_frame <- function(d) {
+  d <- as.data.table(d)[!is.na(choice)]
+  d[, `:=`(n_ = .N, s_ = sum(choice), np_ = uniqueN(profile)), by = .(id, task)]
+  d <- d[n_ == 2 & s_ == 1 & np_ == 2]
+  setorder(d, id, task, profile)
+  attrs <- grep("^attr_", names(d), value = TRUE)
+  for (a in attrs) {
+    x <- as.character(d[[a]]); x[is.na(x) | x == ""] <- "(not shown)"
+    set(d, j = a, value = x)
+  }
+  attrs <- attrs[vapply(attrs, function(a) uniqueN(d[[a]]) > 1, logical(1))]
+  X <- model.matrix(~ ., data = as.data.frame(lapply(d[, ..attrs], factor)))[, -1, drop = FALSE]
+  first <- seq(1, nrow(d), by = 2)
+  D <- X[first, , drop = FALSE] - X[first + 1, , drop = FALSE]
+  D <- D[, colSums(abs(D)) > 0, drop = FALSE]
+  list(t = data.table(id = d$id[first], task = d$task[first], y = as.numeric(d$choice[first])),
+       D = D, n_attr = length(attrs))
+}

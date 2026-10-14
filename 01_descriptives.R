@@ -237,4 +237,10 @@ tex(pretty(geo[variable == "domain"][, .(level, n_tables)], c(level = "Domain", 
 writeLines(c(paste("meta_version:", META_VERSION), paste("n_tables:", nrow(meta)),
              paste("fetch_date:", FETCH_DATE), capture.output(sessionInfo())[1:3]),
            file.path(OUT, "provenance.txt"))
-message("done: ", OUT, " and ", FIG_DIR)
+# 7. Mirror the .tex tables into the Overleaf Dropbox folder (Dropbox does not
+#    follow symlinks, so Overleaf needs real copies).
+OVERLEAF_TABLES <- "~/Dropbox/Apps/Overleaf/conjoint_data/tables"
+dir.create(OVERLEAF_TABLES, showWarnings = FALSE, recursive = TRUE)
+file.copy(list.files(TEX, pattern = "\\.tex$", full.names = TRUE), OVERLEAF_TABLES, overwrite = TRUE)
+
+message("done: ", OUT, " and ", FIG_DIR, "; tables mirrored to ", OVERLEAF_TABLES)
