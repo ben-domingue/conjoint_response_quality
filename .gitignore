@@ -1,0 +1,6 @@
+data/
+results/inventory/
+*.rds
+/.Rhistory
+/report_files/
+/report.html
