@@ -8,6 +8,7 @@
 
 source("R/common.R")
 suppressPackageStartupMessages({ library(ggplot2); library(jsonlite); library(scales) })
+pdf(NULL)  # no stray Rplots.pdf from patchwork
 
 OUT <- file.path(RES_DIR, "descriptives"); dir.create(OUT, showWarnings = FALSE)
 FETCH_DATE <- Sys.Date()
