@@ -1,7 +1,8 @@
 # Corpus-level descriptives for the IRW conjoint family, from metadata only.
 # No row-level Redivis tables are pulled. Inputs: conj_metadata, conj_biblio,
 # conj_outcomes (irw_meta, pinned in R/common.R) plus Crossref for journals.
-# Outputs: results/descriptives/*.csv and figures/*.pdf|png.
+# Outputs: results/descriptives/*.csv, results/tables/*.tex, figures/*.pdf.
+# MIRROR_OVERLEAF=1 also copies the .tex tables into the Overleaf folder.
 #
 # Run from the project root:  Rscript 01_descriptives.R
 # Set CROSSREF=0 to skip the journal lookup (cached in data/meta/crossref.csv).
@@ -89,6 +90,7 @@ if (Sys.getenv("CROSSREF", "1") == "1") {
   fwrite(cr, cr_file)
 }
 cr <- cr[!is.na(doi_paper) & doi_paper != "NA"]
+for (j in c("journal", "type")) set(cr, which(cr[[j]] == ""), j, NA_character_)   # failed lookups round-trip as ""
 cr[, journal := gsub("&amp;", "&", journal, fixed = TRUE)]
 bib <- merge(bib, cr, by = "doi_paper", all.x = TRUE)
 bib[is.na(year), year := as.integer(sub("^[^_]+_([0-9]{4})_.*", "\\1", table))]  # fall back to table name
@@ -147,18 +149,36 @@ fwrite(geo[, .(variable, level, n_tables)], file.path(OUT, "country_language_dom
 # Table-level file joining everything, for later phases.
 tl <- merge(meta, bib[, .(table, doi_paper, doi_data, repository, license_original, license_derived,
                           journal, year)], by = "table")
+tl[, analysis_set := funnel_stage(tl)]
 fwrite(tl, file.path(OUT, "table_level.csv"))
+
+# Coverage funnel: which tables the response analyses (02-04) can use, and why
+# the rest drop out. Stages are applied in order (see funnel_stage in R/common.R).
+STAGES <- c("no discrete choice (rating only)", "single profile", "three or more profiles",
+            "profile position not recorded", "known data defect")
+fun <- tl[, .N, by = analysis_set]
+funnel <- rbindlist(list(
+  data.table(step = "All conjoint tables", removed = NA_integer_, remaining = nrow(tl)),
+  data.table(step = paste("Excluded:", STAGES), removed = fun[match(STAGES, analysis_set), N])), fill = TRUE)
+funnel[is.na(removed) & step != "All conjoint tables", removed := 0L]
+funnel[, remaining := nrow(tl) - cumsum(fifelse(is.na(removed), 0L, removed))]
+n02 <- fun[analysis_set %in% c("02", "02/04", "02/03/04"), sum(N)]
+n04 <- fun[analysis_set %in% c("02/04", "02/03/04"), sum(N)]
+n03 <- fun[analysis_set == "02/03/04", sum(N)]
+funnel <- rbind(funnel,
+  data.table(step = c("Eligible for left bias (02)", "Excluded: fewer than three tasks per respondent",
+                      "Eligible for heterogeneity (04)", "Excluded: task order not recorded",
+                      "Eligible for task order (03)"),
+             removed = c(NA, n02 - n04, NA, n04 - n03, NA), remaining = c(n02, n04, n04, n03, n03)))
+stopifnot(funnel[step == "Eligible for left bias (02)", remaining] ==
+          funnel[step == "Excluded: known data defect", remaining])
+fwrite(funnel, file.path(OUT, "funnel.csv"))
+print(funnel)
 
 # ------------------------------------------------------------------------------
 # 5. Figures
 # ------------------------------------------------------------------------------
-INK <- "#3b4f6b"
-theme_set(theme_minimal(base_size = 11) +
-          theme(panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(),
-                axis.title = element_text(colour = "grey30"), plot.title.position = "plot"))
-save_fig <- function(p, name, w = 5, h = 3.2) {
-  ggsave(file.path(FIG_DIR, paste0(name, ".pdf")), p, width = w, height = h, device = cairo_pdf)
-}
+theme_set(theme_paper() + theme(panel.grid.major.x = element_blank(), plot.title.position = "plot"))
 hist_log <- function(v, xlab, name) {
   p <- ggplot(meta, aes(x = .data[[v]])) +
     geom_histogram(bins = 30, fill = INK, colour = "white", linewidth = 0.3) +
@@ -198,49 +218,47 @@ save_fig(p_all, "design_panel", w = 8, h = 5.5)
 # ------------------------------------------------------------------------------
 # 6. LaTeX versions of the tables (booktabs), one file per table.
 # ------------------------------------------------------------------------------
-TEX <- file.path(RES_DIR, "tables"); dir.create(TEX, showWarnings = FALSE)
-options(knitr.kable.NA = "")
-tex <- function(d, name, caption, label = name, digits = 1, ...) {
-  d <- copy(as.data.table(d))
-  for (j in names(d)) if (is.numeric(d[[j]])) {
-    whole <- all(d[[j]] == round(d[[j]]), na.rm = TRUE)
-    d[[j]] <- ifelse(is.na(d[[j]]), "", formatC(d[[j]], format = "f", digits = if (whole) 0 else digits, big.mark = ","))
-  }
-  k <- knitr::kable(d, format = "latex", booktabs = TRUE, caption = caption, label = label,
-                    digits = digits, linesep = "", escape = TRUE, ...)
-  writeLines(k, file.path(TEX, paste0(name, ".tex")))
-}
+tex1 <- function(...) tex(..., digits = 1)       # descriptives print one decimal
 pretty <- function(d, map) { d <- copy(d); setnames(d, names(map), map); d }
-tex(pretty(sources, c(repository = "Repository", n_tables = "Tables", n_deposits = "Deposits",
-                      n_papers = "Papers", pct_tables = "% of tables")),
-    "sources", "Repositories holding the source deposits of the IRW conjoint tables.")
-tex(pretty(licenses[, .(license_original, n_tables, n_deposits, pct_tables)],
+# For print, repositories whose DOI prefix is unmapped are pooled into one row
+# (sources.csv keeps them separate).
+bib[, repo_print := fifelse(startsWith(repository, "other ("), "Other repositories", repository)]
+sources_print <- bib[, .(n_tables = .N, n_deposits = uniqueN(doi_data), n_papers = uniqueN(na.omit(doi_paper))),
+                     by = repo_print][order(repo_print == "Other repositories", -n_tables)]
+sources_print[, pct_tables := round(100 * n_tables / sum(n_tables), 1)]
+tex1(pretty(sources_print, c(repo_print = "Repository", n_tables = "Tables", n_deposits = "Deposits",
+                             n_papers = "Papers", pct_tables = "% of tables")),
+    "sources", "Repositories holding the source deposits of the IRW conjoint tables.", bare_label = TRUE)
+tex1(pretty(licenses[, .(license_original, n_tables, n_deposits, pct_tables)],
            c(license_original = "License", n_tables = "Tables", n_deposits = "Deposits", pct_tables = "% of tables")),
-    "licenses", "Licenses attached to the source deposits (the IRW copy carries the same license).")
-tex(pretty(pub_status, c(pub_status = "Status", n_tables = "Tables", n_papers = "Papers")),
+    "licenses", "Licenses attached to the source deposits (the IRW copy carries the same license).", bare_label = TRUE)
+tex1(pretty(pub_status, c(pub_status = "Status", n_tables = "Tables", n_papers = "Papers")),
     "publication_status", "Publication status of the paper associated with each table.")
-tex(pretty(head(journals, 20), c(journal = "Journal", n_tables = "Tables", n_papers = "Papers")),
+tex1(pretty(head(journals, 20), c(journal = "Journal", n_tables = "Tables", n_papers = "Papers")),
     "journals_top20", "The twenty journals contributing the most tables.")
-tex(pretty(sizes, c(variable = "Variable", min = "Min", q25 = "Q1", median = "Median", mean = "Mean",
+tex1(pretty(sizes, c(variable = "Variable", min = "Min", q25 = "Q1", median = "Median", mean = "Mean",
                     q75 = "Q3", max = "Max", total = "Total")),
     "sample_sizes", "Distribution across tables of respondents, tasks, profiles, attributes and profile judgements.")
-tex(pretty(meta[, .N, by = outcome_mix][order(-N)], c(outcome_mix = "Outcomes recorded", N = "Tables")),
+tex1(pretty(meta[, .N, by = outcome_mix][order(-N)], c(outcome_mix = "Outcomes recorded", N = "Tables")),
     "outcome_mix", "Outcome types recorded per table.")
-tex(pretty(design[variable %in% c("presentation", "attr_order", "survey_weight", "task_source", "profile_source"),
+tex1(pretty(design[variable %in% c("presentation", "attr_order", "survey_weight", "task_source", "profile_source"),
                   .(variable, level, n_tables)], c(variable = "Design feature", level = "Value", n_tables = "Tables")),
     "design_features", "Design features as recorded in the IRW design metadata.")
-tex(pretty(geo[variable == "country"][1:20, .(level, n_tables)], c(level = "Country", n_tables = "Tables")),
+tex1(pretty(geo[variable == "country"][1:20, .(level, n_tables)], c(level = "Country", n_tables = "Tables")),
     "countries_top20", "The twenty most common sample countries (tables with pooled samples count once per country).")
-tex(pretty(geo[variable == "domain"][, .(level, n_tables)], c(level = "Domain", n_tables = "Tables")),
+tex1(pretty(geo[variable == "domain"][, .(level, n_tables)], c(level = "Domain", n_tables = "Tables")),
     "domains", "Substantive domain of each table (tables with two domains count in both).")
+tex1(funnel[, .(Step = step, Removed = removed, Remaining = remaining)], "funnel",
+     "Coverage of the response analyses. Exclusions are applied in order; each row gives the tables removed at that step and the tables remaining.")
 
-writeLines(c(paste("meta_version:", META_VERSION), paste("n_tables:", nrow(meta)),
-             paste("fetch_date:", FETCH_DATE), capture.output(sessionInfo())[1:3]),
-           file.path(OUT, "provenance.txt"))
-# 7. Mirror the .tex tables into the Overleaf Dropbox folder (Dropbox does not
-#    follow symlinks, so Overleaf needs real copies).
-OVERLEAF_TABLES <- "~/Dropbox/Apps/Overleaf/conjoint_data/tables"
-dir.create(OVERLEAF_TABLES, showWarnings = FALSE, recursive = TRUE)
-file.copy(list.files(TEX, pattern = "\\.tex$", full.names = TRUE), OVERLEAF_TABLES, overwrite = TRUE)
-
-message("done: ", OUT, " and ", FIG_DIR, "; tables mirrored to ", OVERLEAF_TABLES)
+write_provenance(OUT, n_tables = nrow(meta), fetch_date = FETCH_DATE, r = R.version.string)
+# 7. Optionally mirror the .tex tables into the Overleaf Dropbox folder (Dropbox
+#    does not follow symlinks, so Overleaf needs real copies). Opt-in, because
+#    it overwrites whatever is in Overleaf's tables/ folder.
+if (Sys.getenv("MIRROR_OVERLEAF", "0") == "1") {
+  OVERLEAF_TABLES <- "~/Dropbox/Apps/Overleaf/conjoint_data/tables"
+  dir.create(OVERLEAF_TABLES, showWarnings = FALSE, recursive = TRUE)
+  file.copy(list.files(TEX_DIR, pattern = "\\.tex$", full.names = TRUE), OVERLEAF_TABLES, overwrite = TRUE)
+  message("tables mirrored to ", OVERLEAF_TABLES)
+}
+message("done: ", OUT, " and ", FIG_DIR)

@@ -10,8 +10,13 @@ suppressPackageStartupMessages({
 })
 
 # Pinned versions. Bump deliberately; a version change should re-run everything.
-META_VERSION  <- "irw_meta:v43_0"          # 973 conjoint tables (checked 2026-10-14)
-CONJ_VERSIONS <- c("irw_conjoint_2:v1_0", "irw_conjoint:v4_2")  # row-level shards (not used by descriptives)
+# Re-pinned 2026-11-03 to the then-current release (was irw_meta:v43_0, 973 tables,
+# with irw_conjoint_2:v1_0; that pilot's outputs are in results/archive/v43_0/).
+# Same day, moved v59_0 -> v60_0 (IRW PR #3393: n_tasks = lower median of tasks per
+# respondent, new max_task; carlesi task_source "unknown") and irw_conjoint_2
+# v1_8 -> v2_0 (carlesi task renumbered 1-9 within respondent).
+META_VERSION  <- "irw_meta:v60_0"          # 1,161 conjoint tables
+CONJ_VERSIONS <- c("irw_conjoint_2:v2_0", "irw_conjoint:v4_2")  # row-level shards (not used by descriptives)
 
 PROJ      <- normalizePath(".", mustWork = TRUE)
 META_DIR  <- file.path(PROJ, "data", "meta")     # cached metadata tables (gitignored)
@@ -57,11 +62,28 @@ read_conj_meta <- function(name = c("conj_metadata", "conj_biblio", "conj_outcom
 
 # A row-level conjoint table from whichever shard holds it.
 read_conj <- function(table) {
-  for (v in CONJ_VERSIONS) {
-    d <- read_rows(v, table, missing_ok = TRUE)
-    if (!is.null(d)) return(d)
+  v <- cached_shard(table)                       # cached copy first: no 404 round-trips
+  d <- if (!is.na(v)) read_rows(v, table) else {
+    d <- NULL
+    for (v in CONJ_VERSIONS) { d <- read_rows(v, table, missing_ok = TRUE); if (!is.null(d)) break }
+    if (is.null(d)) stop(table, " is in none of ", paste(CONJ_VERSIONS, collapse = ", "))
+    d
   }
-  stop(table, " is in none of ", paste(CONJ_VERSIONS, collapse = ", "))
+  primary_choice(d)
+}
+
+# Some tables have no plain `choice` outcome, only question-specific ones
+# (choice_fair, choice_growth, ...): judgements about the profiles rather than a
+# preference. By Ben's ruling (2026-11-03) the first such column stands in as
+# `choice`, and the paper reports this as a caveat. The column used is recorded
+# in attr(d, "choice_outcome") ("choice" when the table has a plain one).
+primary_choice <- function(d) {
+  if ("choice" %in% names(d)) { setattr(d, "choice_outcome", "choice"); return(d) }
+  alt <- grep("^choice_", names(d), value = TRUE)
+  if (!length(alt)) stop("no choice outcome")
+  d[, choice := get(alt[1])]
+  setattr(d, "choice_outcome", alt[1])
+  d
 }
 
 # Forced-choice tasks with two profiles and exactly one chosen (ported from the
@@ -85,4 +107,92 @@ tasks_frame <- function(d) {
   D <- D[, colSums(abs(D)) > 0, drop = FALSE]
   list(t = data.table(id = d$id[first], task = d$task[first], y = as.numeric(d$choice[first])),
        D = D, n_attr = length(attrs))
+}
+
+# ---- eligibility -------------------------------------------------------------
+# Known-bad tables, excluded everywhere.
+EXCLUDE <- c("joo_2026_descriptive_rep")      # outcomes misaligned with profiles
+
+# Coverage funnel over table_level.csv (01's output). Each table gets the first
+# stage at which it drops out, or the analysis set it reaches:
+#   "02/03/04"  forced choice, 2 profiles, recorded position, >= 3 tasks, recorded task order
+#   "02/04"     as above but task order not recorded (03 needs it)
+#   "02"        fewer than 3 tasks per respondent (03 and 04 need 3)
+# Stages are applied in order, so the counts are a funnel.
+# Tasks per respondent is conj_metadata's n_tasks: from irw_meta v60_0 on, the lower
+# median over all respondents in the table. Decided 2026-11-03 (Ben, no strong
+# preference): use it as is, rather than counting only the paired forced-choice
+# tasks the analyses model. Implication: a table that mixes designs is judged on
+# the whole table. One table is affected: vossler_2025_farmworker_projects (600
+# respondents with 1 task, 300 with 9 single-profile tasks, 300 with 9 paired
+# tasks) has n_tasks = 1, so it is in 02 but out of 03 and 04, although its
+# analyzed paired arm has 9 tasks per person.
+# Tables whose `task` is a design choice-set number rather than display order but
+# whose metadata says task_source = "recorded". Empty since irw_meta v60_0, which
+# fixed carlesi_2023_deep_sea (the one known case) at the source.
+TASK_NOT_DISPLAY_ORDER <- character(0)
+
+funnel_stage <- function(tl) {
+  tl <- copy(tl)
+  tl[table %in% TASK_NOT_DISPLAY_ORDER, task_source := "set number, not display order"]
+  with(tl, fcase(
+    !has_choice,                    "no discrete choice (rating only)",
+    n_profiles == 1,                "single profile",
+    n_profiles >= 3,                "three or more profiles",
+    profile_source != "recorded",   "profile position not recorded",
+    table %in% EXCLUDE,             "known data defect",
+    n_tasks < 3,                    "02",
+    task_source != "recorded",      "02/04",
+    default =                       "02/03/04"))
+}
+elig_left_bias <- function(tl) tl[funnel_stage(tl) %in% c("02", "02/04", "02/03/04")]
+
+# ---- outputs -----------------------------------------------------------------
+TEX_DIR <- file.path(RES_DIR, "tables"); dir.create(TEX_DIR, showWarnings = FALSE)
+
+# booktabs LaTeX table, one file per table. Whole-number columns print without decimals.
+# bare_label = TRUE writes \label{name} instead of kable's \label{tab:name}
+# (the manuscript refers to some tables without the prefix).
+tex <- function(d, name, caption, label = name, digits = 3, bare_label = FALSE, ...) {
+  options(knitr.kable.NA = "")
+  d <- copy(as.data.table(d))
+  for (j in names(d)) if (is.numeric(d[[j]])) {
+    whole <- all(d[[j]] == round(d[[j]]), na.rm = TRUE)
+    d[[j]] <- ifelse(is.na(d[[j]]), "", formatC(d[[j]], format = "f", digits = if (whole) 0 else digits, big.mark = ","))
+  }
+  k <- knitr::kable(d, format = "latex", booktabs = TRUE, caption = caption, label = label,
+                    linesep = "", escape = TRUE, ...)
+  if (bare_label) k <- sub("\\label{tab:", "\\label{", k, fixed = TRUE)
+  writeLines(k, file.path(TEX_DIR, paste0(name, ".tex")))
+}
+
+INK <- "#3b4f6b"
+theme_paper <- function()
+  ggplot2::theme_minimal(base_size = 11) +
+  ggplot2::theme(panel.grid.minor = ggplot2::element_blank(),
+                 axis.title = ggplot2::element_text(colour = "grey30"))
+save_fig <- function(p, name, w = 5, h = 3.2)
+  ggplot2::ggsave(file.path(FIG_DIR, paste0(name, ".pdf")), p, width = w, height = h, device = cairo_pdf)
+
+# provenance.txt: pins, seed, date, commit (with a mark if the tree was dirty), tables.
+write_provenance <- function(dir, ..., tables = NULL) {
+  git <- tryCatch(system("git rev-parse --short HEAD", intern = TRUE), error = function(e) NA)
+  dirty <- tryCatch(length(system("git status --porcelain -- '*.R' R", intern = TRUE)) > 0, error = function(e) NA)
+  extra <- list(...)
+  writeLines(c(paste("meta_version:", META_VERSION),
+               paste("conj_versions:", paste(CONJ_VERSIONS, collapse = ", ")),
+               if (length(extra)) paste0(names(extra), ": ", unlist(extra)),
+               paste("run_date:", Sys.Date()),
+               paste0("git_commit: ", git, if (isTRUE(dirty)) " (uncommitted changes to R code)"),
+               if (!is.null(tables)) c(paste("n_tables:", length(tables)), "tables:", tables)),
+             file.path(dir, "provenance.txt"))
+}
+
+# Which shard holds a table (first match in CONJ_VERSIONS order, as read_conj uses).
+cached_shard <- function(table) {
+  for (v in CONJ_VERSIONS) {
+    f <- file.path(ROWS_DIR, paste0(gsub("[^A-Za-z0-9_]", "_", v), "__", table, ".csv.gz"))
+    if (file.exists(f)) return(v)
+  }
+  NA_character_
 }

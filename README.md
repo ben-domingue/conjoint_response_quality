@@ -24,14 +24,30 @@ heterogeneity vs noise) is in `PLAN.md`; we are building toward it in steps.
   one sensitivity-decay and one left-bias-drift estimate per table; pooled with
   `metafor::rma`. Writes `results/task_order/`, `results/tables/task_order_*.tex`,
   `figures/task_order_*.pdf`.
+- `04_heterogeneity.R`: preference heterogeneity vs noise on the same tables
+  (>= 3 tasks). Per table, a mixed logit with respondent random slopes on
+  per-attribute utility scores (a full random-slope model on every dummy is not
+  identified with ~5 tasks/person), summarized as the across-respondent SD of
+  the utility difference over observed pairs; compared with 50 noise-only
+  refits on choices simulated from the fixed-effects fit; plus within-respondent
+  hold-out IMV of mixed over fixed. Per-table results cached in
+  `results/heterogeneity/per_table/*.rds` (skip-if-exists). Writes
+  `results/heterogeneity/`, `results/tables/heterogeneity_per_table.tex`,
+  `figures/heterogeneity_vs_null.pdf`.
 
 ## How to run
 
 ```sh
-Rscript 01_descriptives.R          # CROSSREF=0 skips the journal lookup
-Rscript 02_left_bias.R             # N_TABLES=25 (default) or all
-Rscript 03_task_order.R            # uses the tables 02 fitted
+Rscript 01_descriptives.R          # CROSSREF=0 skips the journal lookup; MIRROR_OVERLEAF=1 copies .tex tables to Overleaf
+Rscript 00_inventory.R             # after 01: fetches the eligible tables' rows, inventories them from the data
+Rscript 02_left_bias.R             # N_TABLES=all (default) or an integer sample; TABLES=a,b; REFIT=0 rebuilds from cached fits
+Rscript 03_task_order.R            # uses the tables 02 fitted; REFIT=0 as above
+Rscript 04_heterogeneity.R         # N_TABLES=all (default), 2 for the two-table check; N_SIM, WORKERS, REFIT
 ```
+
+Per-table fits are cached as `.rds` in `results/<analysis>/per_table/` (gitignored);
+delete a file to refit that table. The v43_0 pilot outputs are kept in
+`results/archive/v43_0/`.
 
 Everything reads from the public Redivis rows endpoint (no token). Versions are
 pinned in `R/common.R`; metadata is cached in `data/meta/` (gitignored).
@@ -44,6 +60,7 @@ R/common.R                 readers (ported from the IRW site vignette), paths, p
 01_descriptives.R          metadata-only descriptives
 02_left_bias.R             left-profile bias, per table + meta-analysis
 03_task_order.R            attribute-sensitivity decay and left-bias drift over task position
+04_heterogeneity.R         respondent heterogeneity vs a noise-only benchmark, hold-out IMV
 results/descriptives/      csv tables, provenance.txt
 figures/                   pdf + png
 PLAN.md                    full study plan
