@@ -18,9 +18,14 @@ Only the code, the result files 04 reads, and the pinned row cache are needed
 ```sh
 SH=<sunetid>@login.sherlock.stanford.edu:conjoint_response_quality
 rsync -av --exclude data/ --exclude .git/ ~/Dropbox/projects/conjoint_response_quality/ $SH/
-rsync -av --include 'irw_conjoint_v4_2__*' --include 'irw_conjoint_2_v2_0__*' --exclude '*' \
+rsync -av --rsync-path="mkdir -p conjoint_response_quality/data/rows && rsync" \
+  --include 'irw_conjoint_v4_2__*' --include 'irw_conjoint_2_v2_0__*' --exclude '*' \
   ~/Dropbox/projects/conjoint_response_quality/data/rows/ $SH/data/rows/
 ```
+
+Sherlock's rsync (3.1.2) won't create the missing `data/rows` folder itself, hence
+the `--rsync-path` prefix. Each login asks for Duo; an SSH `ControlMaster` entry in
+`~/.ssh/config` (with `ControlPersist 8h`) lets later commands reuse the first login.
 
 The first command also copies any tables already fitted locally
 (`results/heterogeneity/per_table/*.rds`), which the array then skips.
