@@ -87,13 +87,19 @@ res <- rbindlist(lapply(fits, `[[`, "summary"), fill = TRUE)
 res <- merge(res, elig, by = "table", sort = FALSE)
 byp <- rbindlist(lapply(fits, `[[`, "by_pos"))
 # flags: a weak or wrong-signed task-1 slope makes the decay ratio unstable
+# Fixed sequences: when everyone sees the same choice set at a given position, the
+# utility index does not vary within that position, its per-position slope is not
+# estimable (NA), and task position is confounded with task content.
+fixed_seq <- byp[, .(flag_fixed_sequence = any(is.na(lambda))), by = table]
+res <- merge(res, fixed_seq, by = "table", all.x = TRUE, sort = FALSE)
 res[, `:=`(flag_weak_lambda1 = !(lambda1 / lambda1_se > 2),
            flag_few_positions = n_pos_used < 3)]
-res[, n_flags := n_flags_02 + rowSums(.SD, na.rm = TRUE), .SDcols = c("flag_weak_lambda1", "flag_few_positions")]
+res[, n_flags := n_flags_02 + rowSums(.SD, na.rm = TRUE), .SDcols = c("flag_weak_lambda1", "flag_few_positions", "flag_fixed_sequence")]
 fwrite(res, file.path(OUT, "per_table.csv")); fwrite(byp, file.path(OUT, "by_position.csv"))
 ok <- res[note == ""]
 message(nrow(ok), " tables fitted; ", ok[n_flags == 0, .N], " with no flags")
-print(ok[, .(weak_lambda1 = sum(flag_weak_lambda1, na.rm = TRUE), few_positions = sum(flag_few_positions, na.rm = TRUE))])
+print(ok[, .(weak_lambda1 = sum(flag_weak_lambda1, na.rm = TRUE), few_positions = sum(flag_few_positions, na.rm = TRUE),
+             fixed_sequence = sum(flag_fixed_sequence, na.rm = TRUE))])
 
 # ---- pooling, on all fitted tables and on unflagged ones
 pool_one <- function(dd, set) {
@@ -132,7 +138,10 @@ tex(mr[, .(Outcome = outcome, Moderator = moderator, Estimate = estimate, SE = s
 theme_set(theme_paper())
 line_alpha <- if (nrow(ok) > 100) 0.08 else 0.3
 
-bp <- byp[pos <= MAX_POS_PLOT & n >= MIN_TASKS_AT_POS]
+# Curves only for tables where every position's slope is estimable and the task-1
+# slope is well determined (it is the denominator of lambda_rel).
+plot_tabs <- ok[!(flag_fixed_sequence %in% TRUE) & !(flag_weak_lambda1 %in% TRUE), table]
+bp <- byp[table %in% plot_tabs & pos <= MAX_POS_PLOT & n >= MIN_TASKS_AT_POS]
 pooled_curve <- bp[, .(lambda_rel = median(lambda_rel), n_tables = .N), by = pos][n_tables >= 5]
 p <- ggplot(bp, aes(pos, lambda_rel, group = table)) +
   geom_hline(yintercept = 1, colour = "grey60") +
