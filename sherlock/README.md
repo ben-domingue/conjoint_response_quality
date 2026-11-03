@@ -35,12 +35,15 @@ The first command also copies any tables already fitted locally
 ```sh
 cd ~/conjoint_response_quality
 sh_dev -c 4 -m 8GB
-module load R
+module spider R               # pick the newest version, 4.4 or later
+# set R_VERSION in sherlock/modules.sh to that version, then:
+source sherlock/modules.sh
 Rscript sherlock/setup.R      # ends with a line reporting glmmTMB converged: TRUE
 ```
 
-If glmmTMB fails to compile, load a newer compiler first (`module spider gcc`)
-and use that same module line in `run_04.sbatch`.
+The default `module load R` is R 4.2, which is too old: current CRAN versions of
+glmmTMB's dependencies (Deriv, RTMB) won't install on it. `modules.sh` is sourced by
+both setup and `run_04.sbatch`, so the two use the same R.
 
 ## 3. Test on two tables, then submit
 

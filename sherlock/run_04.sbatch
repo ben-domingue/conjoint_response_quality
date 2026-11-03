@@ -20,7 +20,7 @@
 #   sbatch --array=17,203 sherlock/run_04.sbatch      # rerun specific tasks
 
 set -euo pipefail
-module load R            # same module used for sherlock/setup.R
+source sherlock/modules.sh    # same R module as sherlock/setup.R
 
 TABLE=$(sed -n "${SLURM_ARRAY_TASK_ID}p" sherlock/tables_04.txt)
 echo "task ${SLURM_ARRAY_TASK_ID}: ${TABLE} on $(hostname) at $(date)"

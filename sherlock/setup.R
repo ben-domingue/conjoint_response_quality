@@ -1,7 +1,7 @@
 # One-time setup on Sherlock: install the packages 04_heterogeneity.R needs into
 # the user library. Run on a compute node, not a login node (glmmTMB compiles TMB):
 #   sh_dev -c 4 -m 8GB          # or: srun -p normal -c 4 --mem=8G --pty bash
-#   module load R               # same module as in run_04.sbatch
+#   source sherlock/modules.sh  # same R module as run_04.sbatch (not the default R 4.2)
 #   Rscript sherlock/setup.R
 
 lib <- Sys.getenv("R_LIBS_USER")
