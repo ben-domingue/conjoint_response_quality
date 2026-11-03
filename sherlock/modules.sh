@@ -7,3 +7,4 @@ if [ "$R_VERSION" = "CHANGE_ME" ]; then
 fi
 module purge
 module load "R/${R_VERSION}"
+module load cmake        # nloptr (needed by lme4 -> glmmTMB) builds NLopt with CMake
