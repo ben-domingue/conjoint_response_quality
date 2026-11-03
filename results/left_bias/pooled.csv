@@ -1,6 +1,11 @@
-quantity,estimate,ci_lo,ci_hi
-Pooled bias (logit),0.0696339554694839,0.0316230146349313,0.107644896304036
-Pooled P(choose profile 1),0.517401457959186,0.507905094901886,0.526885268172161
-"tau (between-table SD, logit)",0.0910370552992814,,
-I^2 (%),93.0634601688322,,
-Tables,25,,
+set,quantity,estimate,ci_lo,ci_hi
+all,Pooled bias (logit),0.0729591202457069,0.0621078534446408,0.0838103870467731
+all,Pooled P(choose profile 1),0.518231693452985,0.515521974162119,0.520940340801131
+all,"tau (between-table SD, logit)",0.134908067665653,,
+all,I^2 (%),96.9990923493378,,
+all,Tables,643,,
+no flags,Pooled bias (logit),0.0662169004488909,0.0578179911167692,0.0746158097810127
+no flags,Pooled P(choose profile 1),0.516548179017803,0.5144504724389,0.518645302574723
+no flags,"tau (between-table SD, logit)",0.0949773458333408,,
+no flags,I^2 (%),94.5273089084292,,
+no flags,Tables,555,,

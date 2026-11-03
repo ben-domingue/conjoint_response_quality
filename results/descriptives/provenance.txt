@@ -1,6 +1,7 @@
-meta_version: irw_meta:v43_0
-n_tables: 973
-fetch_date: 2026-10-14
-R version 4.6.1 (2026-06-24)
-Platform: x86_64-pc-linux-gnu
-Running under: Ubuntu 24.04.5 LTS
+meta_version: irw_meta:v60_0
+conj_versions: irw_conjoint_2:v2_0, irw_conjoint:v4_2
+n_tables: 1161
+fetch_date: 20760
+r: R version 4.6.1 (2026-06-24)
+run_date: 2026-11-03
+git_commit: e9d89c6

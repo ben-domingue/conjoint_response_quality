@@ -1,0 +1,27 @@
+meta_version: irw_meta:v43_0
+conj_versions: irw_conjoint_2:v1_0, irw_conjoint:v4_2
+n_sim: 50
+max_resp: 3000
+seed: 20261010
+run_date: 2026-10-14
+tables:
+bansak_2021_austerity_spain
+bhatia_2025_afghan_leaders
+blumenau_2024_representation_de
+bulman_2025_bailout_es
+christensen_2021_online_platforms
+donnan_2024_cannabis_retailer
+duch_2022_destination_muslim_ban
+erlich_2025_bribery_clinic
+fesenfeld_2020_food_policy_de
+franchino_2015_candidate_valence
+gidengil_2022_executive_aggrandizement
+hainmueller_2014_immigrant
+jankowski_2020_hiring_students
+kenwick_2024_border_militarization
+lemi_2020_multiracial_candidates
+miller_2024_scandal_candidates
+oluocharidi_2020_delivery_facility
+takei_2024_public_threats
+toenshoff_2025_energy_candidates
+vanoosten_2024_politicians_fr
