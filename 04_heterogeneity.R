@@ -170,13 +170,19 @@ plan(sequential)
 res <- rbindlist(lapply(fits, `[[`, "summary"), fill = TRUE)
 res <- merge(res, elig, by = "table", sort = FALSE)
 slopes <- rbindlist(lapply(fits, `[[`, "slopes")); null <- rbindlist(lapply(fits, `[[`, "null"))
-# flags: boundary fits (a slope variance at zero, or a runaway intercept SD as in
-# chen_2025_bere_barley_scot), non-convergence, failed null refits, thin data
-min_slope_sd <- slopes[term != "intercept", .(min_slope_sd = min(sd)), by = table]
-res <- merge(res, min_slope_sd, by = "table", all.x = TRUE, sort = FALSE)
+# flags: runaway variances (as in chen_2025_bere_barley_scot, intercept SD 23-46
+# logits), non-convergence, null refits that errored, thin data. A slope variance
+# at zero is a legitimate estimate (no spread on that attribute), so it is
+# counted (n_zero_slopes) but not flagged. Likewise the null refits usually sit
+# at that boundary, so their pdHess check (n_sim_ok) fails routinely; only refits
+# that returned no estimate count against the null.
+slope_info <- slopes[term != "intercept", .(n_zero_slopes = sum(sd < 0.01), max_slope_sd = max(sd)), by = table]
+null_info  <- null[, .(n_sim_na = sum(is.na(het))), by = table]
+res <- merge(res, slope_info, by = "table", all.x = TRUE, sort = FALSE)
+res <- merge(res, null_info, by = "table", all.x = TRUE, sort = FALSE)
 res[, `:=`(flag_not_converged = !(converged %in% TRUE),
-           flag_boundary      = min_slope_sd < 0.01 | int_sd > 10,
-           flag_null_failed   = n_sim_ok < 40,
+           flag_runaway       = int_sd > 10 | max_slope_sd > 10,
+           flag_null_failed   = n_sim_na > 10,
            flag_thin          = tasks_per_resp < 3)]
 fl <- grep("^flag_", names(res), value = TRUE)
 res[, n_flags := n_flags_02 + rowSums(.SD, na.rm = TRUE), .SDcols = fl]
