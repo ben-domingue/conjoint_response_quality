@@ -8,7 +8,8 @@ lib <- Sys.getenv("R_LIBS_USER")
 dir.create(lib, recursive = TRUE, showWarnings = FALSE)
 .libPaths(c(lib, .libPaths()))
 pkgs <- c("data.table", "curl", "ggplot2", "scales", "metafor", "glmmTMB",
-          "future", "furrr", "sandwich", "knitr", "patchwork", "jsonlite")
+          "future", "furrr", "sandwich", "knitr", "patchwork", "jsonlite",
+          "R.utils")      # fread() needs R.utils to read the .csv.gz row cache
 need <- setdiff(pkgs, rownames(installed.packages()))
 if (length(need)) install.packages(need, lib = lib, repos = "https://cloud.r-project.org", Ncpus = 4)
 
