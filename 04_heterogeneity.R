@@ -23,7 +23,9 @@
 # TABLES="a,b" names tables; N_TABLES=all (default) uses every table 02 fitted
 # with >= 3 tasks; N_TABLES=2 uses hainmueller_2014_immigrant and
 # bansak_2021_austerity_spain. N_SIM (default 50) null refits; WORKERS (default 8).
-# REFIT=0 rebuilds outputs from the cached fits only.
+# REFIT=0 rebuilds outputs from the cached fits only. FIT_ONLY=1 fits and caches
+# the requested tables and stops before writing any shared output (for cluster
+# array jobs, one table per task; see sherlock/).
 # Each table's results are cached in results/heterogeneity/per_table/<table>.rds:
 # summary, fixed effects, variance components and diagnostics, per-respondent
 # BLUPs, the held-out predictions (id, task, fold, y, p0, p1) and all null draws.
@@ -43,6 +45,7 @@ MAX_RESP <- 3000
 SEED     <- 20261010
 MIN_TASKS_DESIGN <- 3
 REFIT    <- Sys.getenv("REFIT", "1") == "1"
+FIT_ONLY <- Sys.getenv("FIT_ONLY", "0") == "1"
 
 tl   <- fread(file.path(RES_DIR, "descriptives", "table_level.csv"))
 prev <- fread(file.path(RES_DIR, "left_bias", "per_table.csv"))[is.na(note) | note == ""]
@@ -55,6 +58,7 @@ tabs <- if (nzchar(Sys.getenv("TABLES"))) strsplit(Sys.getenv("TABLES"), ",")[[1
          head(c("hainmueller_2014_immigrant", "bansak_2021_austerity_spain", elig$table), as.integer(Sys.getenv("N_TABLES"))))
 tabs <- intersect(tabs, elig$table)
 message(length(tabs), " tables")
+if (!length(tabs)) stop("no eligible tables requested")
 
 # ---- helpers
 # IMV of predictions p1 over p0 for binary y (Domingue et al.): w(p) is the
@@ -157,7 +161,9 @@ fit_one <- function(tab) {
     fixef = list(b0 = sc$b0, b = sc$b, attr_of = attr_of),
     vc = fit$sig2, diag = fit$diag, attrs = colnames(sc$S),
     blups = { r <- ranef(fit$m)$cond$id; data.table(id = rownames(r), r) },
-    holdout = data.table(id = t$id, task = t$task, fold = t$fold, y = y, p0 = p0, p1 = p1))
+    holdout = data.table(id = t$id, task = t$task, fold = t$fold, y = y, p0 = p0, p1 = p1),
+    env = list(r = R.version.string, glmmTMB = as.character(packageVersion("glmmTMB")),
+               host = Sys.info()[["nodename"]], date = as.character(Sys.Date())))
   saveRDS(res, f_out); res
 }
 
@@ -167,6 +173,11 @@ fits <- lapply(tabs, function(tab) {
   tryCatch(fit_one(tab), error = function(e) list(summary = data.table(table = tab, note = conditionMessage(e))))
 })
 plan(sequential)
+if (FIT_ONLY) {
+  bad <- vapply(fits, function(f) { n <- f$summary$note[1]; !is.null(n) && !is.na(n) && nzchar(n) }, logical(1))
+  if (any(bad)) message("failed: ", paste(tabs[bad], vapply(fits[bad], function(f) f$summary$note[1], ""), collapse = "; "))
+  quit(status = as.integer(any(bad)))
+}
 res <- rbindlist(lapply(fits, `[[`, "summary"), fill = TRUE)
 res <- merge(res, elig, by = "table", sort = FALSE)
 slopes <- rbindlist(lapply(fits, `[[`, "slopes")); null <- rbindlist(lapply(fits, `[[`, "null"))
