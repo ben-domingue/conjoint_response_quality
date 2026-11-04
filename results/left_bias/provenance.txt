@@ -4,7 +4,7 @@ n_tables_requested: all
 seed: 20261014
 min_tasks: 100
 run_date: 2026-11-03
-git_commit: e9d89c6
+git_commit: 248bd75 (uncommitted changes to R code)
 n_tables: 643
 tables:
 aassve_2026_parenthood

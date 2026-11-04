@@ -242,18 +242,21 @@ p <- ggplot() +
 save_fig(p, "heterogeneity_vs_null", w = 6, h = 0.25 * nrow(ok) + 1.2)
 }
 # One point per table: estimate against the mean of its noise-only refits.
-lim <- range(c(ok$het, ok$null_het_mean), na.rm = TRUE)
-p <- ggplot(ok, aes(x = null_het_mean, y = het)) +
+# Runaway fits (a variance SD > 10 logits) are left out: they would set the
+# y-axis on their own, and their estimates are not meaningful. Linear axes so
+# the boundary fits at het ~ 0 show where they are.
+sc <- ok[!(flag_runaway %in% TRUE) & !is.na(null_het_mean)]
+p <- ggplot(sc, aes(x = null_het_mean, y = het)) +
   geom_abline(colour = "grey60") +
   geom_segment(aes(xend = null_het_mean, y = null_het_mean, yend = null_het_q95), colour = "grey75", linewidth = 0.3) +
-  geom_point(aes(shape = n_flags > 0), colour = INK, size = if (nrow(ok) > 100) 1.2 else 2, alpha = 0.8) +
+  geom_point(aes(shape = n_flags > 0), colour = INK, size = if (nrow(sc) > 100) 1.2 else 2, alpha = 0.7) +
   scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 1), labels = c("no flags", "flagged"), name = NULL) +
-  scale_x_log10() + scale_y_log10() +
-  theme(legend.position = "bottom") +
-  labs(x = "Heterogeneity in noise-only refits, mean (logit, log scale)",
-       y = "Estimated heterogeneity (logit, log scale)",
-       caption = "Grey segments: null mean to null 95th percentile; line: estimate equals null mean")
-save_fig(p, "heterogeneity_scatter", w = 5, h = 5)
+  coord_cartesian(xlim = c(0, NA), ylim = c(0, NA)) +
+  theme(legend.position = "inside", legend.position.inside = c(0.98, 0.98), legend.justification = c(1, 1),
+        legend.background = element_rect(fill = "white", colour = NA)) +
+  labs(x = expression("Noise-only refits, mean " * italic(h) * " (logit)"),
+       y = expression("Estimated " * italic(h) * " (logit)"))
+save_fig(p, "heterogeneity_scatter", w = 5, h = 2.8)
 
 write_provenance(OUT, n_sim = N_SIM, max_resp = MAX_RESP, seed = SEED, tables = tabs)
 message("done: ", OUT)

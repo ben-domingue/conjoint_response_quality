@@ -69,8 +69,17 @@ read_conj <- function(table) {
     if (is.null(d)) stop(table, " is in none of ", paste(CONJ_VERSIONS, collapse = ", "))
     d
   }
-  primary_choice(d)
+  d <- primary_choice(d)
+  drop <- intersect(DROP_ATTRS[[table]], names(d))
+  if (length(drop)) d[, (drop) := NULL]
+  d
 }
+# Columns stored as attributes that are really stimulus identifiers, dropped on
+# read so no analysis dummy-codes them. grahn_2025_tariffs_uk: attr_name holds
+# 4,173 distinct candidate names in 7,500 tasks (the name cues ethnicity and
+# gender, which the other attributes don't carry); as dummies it adds ~4,000
+# near-unidentified coefficients to every fit.
+DROP_ATTRS <- list(grahn_2025_tariffs_uk = "attr_name")
 
 # Some tables have no plain `choice` outcome, only question-specific ones
 # (choice_fair, choice_growth, ...): judgements about the profiles rather than a

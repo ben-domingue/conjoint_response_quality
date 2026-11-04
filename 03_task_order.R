@@ -97,7 +97,11 @@ res[, `:=`(flag_weak_lambda1 = !(lambda1 / lambda1_se > 2),
 res[, n_flags := n_flags_02 + rowSums(.SD, na.rm = TRUE), .SDcols = c("flag_weak_lambda1", "flag_few_positions", "flag_fixed_sequence")]
 fwrite(res, file.path(OUT, "per_table.csv")); fwrite(byp, file.path(OUT, "by_position.csv"))
 ok <- res[note == ""]
-message(nrow(ok), " tables fitted; ", ok[n_flags == 0, .N], " with no flags")
+# Analysis set: tables with no flags (02's data-quality and estimation flags, a weak
+# task-1 slope, fewer than 3 positions, or a fixed sequence). The all-tables pooled
+# estimate is kept in pooled.csv for reference only.
+clean <- ok[n_flags == 0]
+message(nrow(ok), " tables fitted; ", nrow(clean), " with no flags (analysis set)")
 print(ok[, .(weak_lambda1 = sum(flag_weak_lambda1, na.rm = TRUE), few_positions = sum(flag_few_positions, na.rm = TRUE),
              fixed_sequence = sum(flag_fixed_sequence, na.rm = TRUE))])
 
@@ -111,36 +115,36 @@ pool_one <- function(dd, set) {
     data.table(set = set, quantity = "Left-bias drift per task (logit)", estimate = coef(ma_drift),
                ci_lo = ma_drift$ci.lb, ci_hi = ma_drift$ci.ub, tau = sqrt(ma_drift$tau2), I2 = ma_drift$I2, k = ma_drift$k)))
 }
-pooled <- rbind(pool_one(ok, "all"), pool_one(ok[n_flags == 0], "no flags"))
-decay_all <- pooled[set == "all" & grepl("^Sensitivity", quantity), estimate]
+pooled <- rbind(pool_one(clean, "no flags"), pool_one(ok, "all"))
+decay_clean <- pooled[set == "no flags" & grepl("^Sensitivity", quantity), estimate]
 fwrite(pooled, file.path(OUT, "pooled.csv")); print(pooled)
 
-ok[, log_tasks_per_resp := log(tasks_per_resp_median)]
+clean[, log_tasks_per_resp := log(tasks_per_resp_median)]
 mr <- rbindlist(lapply(c("log_tasks_per_resp", "n_attr_design"), function(v) rbindlist(lapply(
   c("decay", "drift"), function(o) {
-    f <- rma(yi = ok[[o]], sei = ok[[paste0(o, "_se")]], mods = ok[[v]], method = "REML", control = list(stepadj = 0.5, maxiter = 1000))
+    f <- rma(yi = clean[[o]], sei = clean[[paste0(o, "_se")]], mods = clean[[v]], method = "REML", control = list(stepadj = 0.5, maxiter = 1000))
     data.table(outcome = o, moderator = v, estimate = f$beta[2], se = f$se[2], p = f$pval[2], k = f$k)
   }))))
 fwrite(mr, file.path(OUT, "meta_regressions.csv")); print(mr)
 
 # ---- LaTeX (per-table listing only when short enough to print)
-if (nrow(ok) <= 40)
-tex(ok[order(decay), .(Table = table, Respondents = n_resp, `Tasks/resp.` = tasks_per_resp_median,
+if (nrow(clean) <= 40)
+tex(clean[order(decay), .(Table = table, Respondents = n_resp, `Tasks/resp.` = tasks_per_resp_median,
                        `Sensitivity change/task` = decay, SE = decay_se,
                        `Left-bias drift/task` = drift, `SE ` = drift_se)],
-    "task_order_per_table", sprintf("Task-order effects in %d conjoint tables. Sensitivity change is the proportional change per task in the slope on the attribute utility index; drift is the change per task in the left-profile intercept (logit). Respondent-clustered SEs.", nrow(ok)))
+    "task_order_per_table", sprintf("Task-order effects in %d conjoint tables. Sensitivity change is the proportional change per task in the slope on the attribute utility index; drift is the change per task in the left-profile intercept (logit). Respondent-clustered SEs.", nrow(clean)))
 tex(pooled[, .(Tables = set, Quantity = quantity, Estimate = estimate, `CI low` = ci_lo, `CI high` = ci_hi, tau = tau, `I$^2$` = I2, Tables = k)],
-    "task_order_pooled", "Random-effects meta-analysis of task-order effects.")
+    "task_order_pooled", "Random-effects meta-analysis of task-order effects. The analysis set is tables with no flags; all fitted tables are shown for reference.")
 tex(mr[, .(Outcome = outcome, Moderator = moderator, Estimate = estimate, SE = se, p = p)],
-    "task_order_metareg", "Bivariate meta-regressions of task-order effects on design features.")
+    "task_order_metareg", "Bivariate meta-regressions of task-order effects on design features, in tables with no flags.")
 
 # ---- figures
 theme_set(theme_paper())
-line_alpha <- if (nrow(ok) > 100) 0.08 else 0.3
+line_alpha <- if (nrow(clean) > 100) 0.08 else 0.3
 
-# Curves only for tables where every position's slope is estimable and the task-1
-# slope is well determined (it is the denominator of lambda_rel).
-plot_tabs <- ok[!(flag_fixed_sequence %in% TRUE) & !(flag_weak_lambda1 %in% TRUE), table]
+# Curves for the analysis set. Its flags already exclude fixed sequences (per-position
+# slope not estimable) and weak task-1 slopes (the denominator of lambda_rel).
+plot_tabs <- clean$table
 bp <- byp[table %in% plot_tabs & pos <= MAX_POS_PLOT & n >= MIN_TASKS_AT_POS]
 pooled_curve <- bp[, .(lambda_rel = median(lambda_rel), n_tables = .N), by = pos][n_tables >= 5]
 p <- ggplot(bp, aes(pos, lambda_rel, group = table)) +
@@ -165,11 +169,11 @@ p <- ggplot(bp, aes(pos, p_left, group = table)) +
   labs(x = "Task position", y = "Adjusted P(choose profile 1)")
 save_fig(p, "task_order_left_bias")
 
-if (nrow(ok) <= 40) {
-fo <- ok[order(decay)]; fo[, table := factor(table, levels = table)]
+if (nrow(clean) <= 40) {
+fo <- clean[order(decay)]; fo[, table := factor(table, levels = table)]
 p <- ggplot(fo, aes(x = decay, y = table)) +
   geom_vline(xintercept = 0, colour = "grey60") +
-  geom_vline(xintercept = decay_all, linetype = 2, colour = INK) +
+  geom_vline(xintercept = decay_clean, linetype = 2, colour = INK) +
   geom_errorbar(aes(xmin = decay - 1.96 * decay_se, xmax = decay + 1.96 * decay_se), width = 0,
                 orientation = "y", colour = INK, linewidth = 0.4) +
   geom_point(aes(size = n_tasks), colour = INK) +
@@ -177,7 +181,7 @@ p <- ggplot(fo, aes(x = decay, y = table)) +
   scale_x_continuous(labels = label_percent()) +
   theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(size = 7)) +
   labs(x = "Change in attribute sensitivity per task", y = NULL)
-save_fig(p, "task_order_forest", w = 6, h = 0.22 * nrow(ok) + 1)
+save_fig(p, "task_order_forest", w = 6, h = 0.22 * nrow(clean) + 1)
 }
 
 write_provenance(OUT, min_tasks_fit = MIN_TASKS_FIT, tables = elig$table)

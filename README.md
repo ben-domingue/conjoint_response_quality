@@ -61,6 +61,7 @@ R/common.R                 readers (ported from the IRW site vignette), paths, p
 02_left_bias.R             left-profile bias, per table + meta-analysis
 03_task_order.R            attribute-sensitivity decay and left-bias drift over task position
 04_heterogeneity.R         respondent heterogeneity vs a noise-only benchmark, hold-out IMV
+04b_attribute_shares.R     each attribute's share of h^2, from 04's cached variances (no refit)
 results/descriptives/      csv tables, provenance.txt
 figures/                   pdf + png
 PLAN.md                    full study plan
