@@ -19,8 +19,14 @@ Two directories work on one paper. Both import this file through their `CLAUDE.m
   copy itself (step 7). Dropbox doesn't follow symlinks, so these have to be real
   copies.
 - Figures: PDF only (no PNGs), written through `save_fig()` to `figures/*.pdf`.
+  `save_fig()` draws with tikzDevice and compiles with pdflatex, so labels are
+  LaTeX (math in `$...$`; escape `%`, `_`, `&`, `#`, or use `tex_escape()`).
+  Colours and theme are in `R/common.R` (INK, ACCENT, MUTED, CONTEXT, REF_LINE).
+  Axis labels name the parameter (e.g. `$\hat\lambda_t/\hat\lambda_1$`); the
+  caption carries the intuition.
   The ones the paper uses are copied to the Overleaf root (`design_panel.pdf`,
-  `left_bias_hist.pdf`, `task_order_sensitivity.pdf`, `heterogeneity_vs_null.pdf`).
+  `left_bias_hist.pdf`, `task_order_sensitivity.pdf`, `heterogeneity_scatter.pdf`).
+  `left_bias_ranked.pdf` (caterpillar) is kept as an unused alternative.
 - Edit generated tables and figures in the repo and copy them again. Edits made
   in Overleaf get overwritten on the next copy.
 

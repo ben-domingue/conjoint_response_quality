@@ -178,42 +178,52 @@ print(funnel)
 # ------------------------------------------------------------------------------
 # 5. Figures
 # ------------------------------------------------------------------------------
-theme_set(theme_paper() + theme(panel.grid.major.x = element_blank(), plot.title.position = "plot"))
-hist_log <- function(v, xlab, name) {
+theme_set(theme_paper())
+no_x_title <- theme(axis.title.x = element_blank())
+# Each panel: title (with the paper's panel letter), median as subtitle, the
+# median bar in ACCENT. name = NULL builds the panel without saving it.
+hist_log <- function(v, title, name) {
+  med <- median(meta[[v]])
   p <- ggplot(meta, aes(x = .data[[v]])) +
-    geom_histogram(bins = 30, fill = INK, colour = "white", linewidth = 0.3) +
-    scale_x_log10(labels = label_comma()) +
-    geom_vline(xintercept = median(meta[[v]]), linetype = 2, colour = "grey40") +
-    labs(x = xlab, y = "Tables")
-  save_fig(p, name); p
+    geom_histogram(bins = 28, fill = INK, colour = "white", linewidth = 0.25) +
+    geom_vline(xintercept = med, colour = ACCENT, linewidth = 0.5) +
+    scale_x_log10(labels = label_comma(), breaks = c(100, 300, 1000, 3000, 10000, 30000, 1e5, 3e5)) +
+    scale_y_continuous(expand = expansion(c(0, 0.05))) +
+    labs(title = title, subtitle = paste0("median ", comma(med), ", log scale"), y = "Tables") + no_x_title
+  if (!is.null(name)) save_fig(p, name); p
 }
-hist_log("n_respondents", "Respondents per table (log scale)", "hist_respondents")
-hist_log("n_judgements",  "Profile judgements (rows) per table (log scale)", "hist_judgements")
+hist_log("n_respondents", "Respondents per table", "hist_respondents")
+hist_log("n_judgements",  "Profile judgements (rows) per table", "hist_judgements")
 
-bar_count <- function(v, xlab, name, cap = NULL) {
+bar_count <- function(v, title, name, cap = NULL) {
   x <- meta[[v]]; if (!is.null(cap)) x <- pmin(x, cap)
+  med <- median(meta[[v]])
   d <- data.table(x = x)[, .N, by = x][order(x)]
   d[, lab := if (is.null(cap)) as.character(x) else fifelse(x >= cap, paste0(cap, "+"), as.character(x))]
   d[, lab := factor(lab, levels = lab)]
-  p <- ggplot(d, aes(lab, N)) + geom_col(fill = INK, width = 0.75) + labs(x = xlab, y = "Tables")
-  save_fig(p, name); p
+  d[, hi := x == med]
+  p <- ggplot(d, aes(lab, N, fill = hi)) + geom_col(width = 0.72) +
+    scale_fill_manual(values = c(`FALSE` = INK, `TRUE` = ACCENT), guide = "none") +
+    scale_y_continuous(expand = expansion(c(0, 0.05))) +
+    labs(title = title, subtitle = paste("median", med), y = "Tables") + no_x_title
+  if (!is.null(name)) save_fig(p, name); p
 }
 bar_count("n_tasks",      "Tasks per respondent (typical)", "bar_tasks", cap = 15)
 bar_count("n_profiles",   "Profiles per task", "bar_profiles")
 bar_count("n_attributes", "Attributes per profile", "bar_attributes", cap = 15)
 
 p <- ggplot(years, aes(year, n_tables)) + geom_col(fill = INK, width = 0.8) +
-  scale_x_continuous(breaks = pretty_breaks(8)) + labs(x = "Publication year of source paper", y = "Tables")
+  scale_x_continuous(breaks = pretty_breaks(8)) + scale_y_continuous(expand = expansion(c(0, 0.05))) +
+  labs(x = "Publication year of source paper", y = "Tables")
 save_fig(p, "bar_years")
 
-# Combined panel for the paper.
+# Combined panel for the paper (letters match the caption's (A)-(D)).
 suppressPackageStartupMessages(library(patchwork))
-p_all <- (hist_log("n_respondents", "Respondents per table", "hist_respondents") +
-          bar_count("n_tasks", "Tasks per respondent", "bar_tasks", cap = 15)) /
-         (bar_count("n_profiles", "Profiles per task", "bar_profiles") +
-          bar_count("n_attributes", "Attributes per profile", "bar_attributes", cap = 15)) +
-  plot_annotation(tag_levels = "A")
-save_fig(p_all, "design_panel", w = 8, h = 5.5)
+p_all <- (hist_log("n_respondents", "A\\quad Respondents per table", NULL) +
+          bar_count("n_tasks", "B\\quad Tasks per respondent", NULL, cap = 15)) /
+         (bar_count("n_profiles", "C\\quad Profiles per task", NULL) +
+          bar_count("n_attributes", "D\\quad Attributes per profile", NULL, cap = 15))
+save_fig(p_all, "design_panel", w = 7, h = 4.6)
 
 # ------------------------------------------------------------------------------
 # 6. LaTeX versions of the tables (booktabs), one file per table.

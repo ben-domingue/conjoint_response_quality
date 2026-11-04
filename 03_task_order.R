@@ -138,47 +138,51 @@ tex(pooled[, .(Tables = set, Quantity = quantity, Estimate = estimate, `CI low` 
 tex(mr[, .(Outcome = outcome, Moderator = moderator, Estimate = estimate, SE = se, p = p)],
     "task_order_metareg", "Bivariate meta-regressions of task-order effects on design features, in tables with no flags.")
 
-# ---- figures
+# ---- figures (labels are LaTeX: see save_fig in R/common.R)
 theme_set(theme_paper())
-line_alpha <- if (nrow(clean) > 100) 0.08 else 0.3
 
-# Curves for the analysis set. Its flags already exclude fixed sequences (per-position
+# Analysis set only. Its flags already exclude fixed sequences (per-position
 # slope not estimable) and weak task-1 slopes (the denominator of lambda_rel).
+# Paper figure: across-table median of lambda_t / lambda_1 with bands holding
+# the middle 50% and 80% of tables, at positions where >= 5 tables contribute.
 plot_tabs <- clean$table
 bp <- byp[table %in% plot_tabs & pos <= MAX_POS_PLOT & n >= MIN_TASKS_AT_POS]
-pooled_curve <- bp[, .(lambda_rel = median(lambda_rel), n_tables = .N), by = pos][n_tables >= 5]
-p <- ggplot(bp, aes(pos, lambda_rel, group = table)) +
-  geom_hline(yintercept = 1, colour = "grey60") +
-  geom_line(colour = INK, alpha = line_alpha, linewidth = 0.4) +
-  geom_line(data = pooled_curve, aes(group = NULL), colour = INK, linewidth = 1.2) +
-  scale_x_continuous(breaks = 1:MAX_POS_PLOT) +
-  coord_cartesian(ylim = c(0.5, 1.5)) +
-  theme(panel.grid.major.x = element_blank()) +
-  labs(x = "Task position", y = "Attribute sensitivity relative to task 1")
-save_fig(p, "task_order_sensitivity")
+fan <- function(d, v) d[, .(q10 = quantile(get(v), 0.10), q25 = quantile(get(v), 0.25), q50 = median(get(v)),
+                            q75 = quantile(get(v), 0.75), q90 = quantile(get(v), 0.90), nt = .N), by = pos][nt >= 5][order(pos)]
+fan_plot <- function(q, ref, ylab, ylim) {
+  last <- q[.N]; top <- ylim[2] - 0.02 * diff(ylim)
+  ggplot(q, aes(pos)) +
+    geom_ribbon(aes(ymin = q10, ymax = q90), fill = INK, alpha = 0.15) +
+    geom_ribbon(aes(ymin = q25, ymax = q75), fill = INK, alpha = 0.30) +
+    geom_hline(yintercept = ref, colour = REF_LINE, linewidth = 0.35, linetype = "22") +
+    geom_line(aes(y = q50), colour = INK, linewidth = 0.9) + geom_point(aes(y = q50), colour = INK, size = 1.4) +
+    geom_text(aes(y = top, label = nt), size = 2.3, colour = "#8a929c") +
+    annotate("text", x = last$pos + 0.4, y = top, label = "tables", size = 2.3, colour = "#8a929c", hjust = 0) +
+    annotate("text", x = last$pos + 0.4, y = last$q50, label = "median", size = 2.6, colour = INK, hjust = 0) +
+    annotate("text", x = last$pos + 0.4, y = last$q75, label = "middle 50\\%", size = 2.4, colour = REF_LINE, hjust = 0) +
+    annotate("text", x = last$pos + 0.4, y = last$q90, label = "middle 80\\%", size = 2.4, colour = REF_LINE, hjust = 0) +
+    scale_x_continuous(breaks = 1:MAX_POS_PLOT, expand = expansion(c(0.03, 0.2))) +
+    coord_cartesian(ylim = ylim, clip = "off") +
+    labs(x = "Task position $t$", y = ylab)
+}
+p <- fan_plot(fan(bp, "lambda_rel"), 1, "$\\hat\\lambda_t / \\hat\\lambda_1$", c(0.55, 1.45))
+save_fig(p, "task_order_sensitivity", w = 5, h = 3)
 
 bp[, p_left := plogis(delta)]
-pooled_d <- bp[, .(p_left = median(p_left), n_tables = .N), by = pos][n_tables >= 5]
-p <- ggplot(bp, aes(pos, p_left, group = table)) +
-  geom_hline(yintercept = 0.5, colour = "grey60") +
-  geom_line(colour = INK, alpha = line_alpha, linewidth = 0.4) +
-  geom_line(data = pooled_d, aes(group = NULL), colour = INK, linewidth = 1.2) +
-  scale_x_continuous(breaks = 1:MAX_POS_PLOT) +
-  coord_cartesian(ylim = c(0.4, 0.65)) +
-  theme(panel.grid.major.x = element_blank()) +
-  labs(x = "Task position", y = "Adjusted P(choose profile 1)")
-save_fig(p, "task_order_left_bias")
+p <- fan_plot(fan(bp, "p_left"), 0.5, "$\\mathrm{logit}^{-1}(\\hat\\delta_t)$", c(0.47, 0.59))
+save_fig(p, "task_order_left_bias", w = 5, h = 3.6)
 
 if (nrow(clean) <= 40) {
 fo <- clean[order(decay)]; fo[, table := factor(table, levels = table)]
 p <- ggplot(fo, aes(x = decay, y = table)) +
-  geom_vline(xintercept = 0, colour = "grey60") +
-  geom_vline(xintercept = decay_clean, linetype = 2, colour = INK) +
+  geom_vline(xintercept = 0, colour = REF_LINE, linewidth = 0.35) +
+  geom_vline(xintercept = decay_clean, linetype = "22", colour = INK) +
   geom_errorbar(aes(xmin = decay - 1.96 * decay_se, xmax = decay + 1.96 * decay_se), width = 0,
                 orientation = "y", colour = INK, linewidth = 0.4) +
   geom_point(aes(size = n_tasks), colour = INK) +
   scale_size_area(max_size = 3.5, guide = "none") +
-  scale_x_continuous(labels = label_percent()) +
+  scale_x_continuous(labels = label_percent(suffix = "\\%")) +
+  scale_y_discrete(labels = tex_escape) +
   theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(size = 7)) +
   labs(x = "Change in attribute sensitivity per task", y = NULL)
 save_fig(p, "task_order_forest", w = 6, h = 0.22 * nrow(clean) + 1)

@@ -33,7 +33,7 @@ heterogeneity vs noise) is in `PLAN.md`; we are building toward it in steps.
   hold-out IMV of mixed over fixed. Per-table results cached in
   `results/heterogeneity/per_table/*.rds` (skip-if-exists). Writes
   `results/heterogeneity/`, `results/tables/heterogeneity_per_table.tex`,
-  `figures/heterogeneity_vs_null.pdf`.
+  `figures/heterogeneity_scatter.pdf` (paper figure; `heterogeneity_vs_null.pdf` only when <= 40 tables).
 
 ## How to run
 
@@ -63,6 +63,6 @@ R/common.R                 readers (ported from the IRW site vignette), paths, p
 04_heterogeneity.R         respondent heterogeneity vs a noise-only benchmark, hold-out IMV
 04b_attribute_shares.R     each attribute's share of h^2, from 04's cached variances (no refit)
 results/descriptives/      csv tables, provenance.txt
-figures/                   pdf + png
+figures/                   pdf (via tikzDevice + pdflatex; see save_fig in R/common.R)
 PLAN.md                    full study plan
 ```

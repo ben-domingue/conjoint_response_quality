@@ -175,13 +175,48 @@ tex <- function(d, name, caption, label = name, digits = 3, bare_label = FALSE, 
   writeLines(k, file.path(TEX_DIR, paste0(name, ".tex")))
 }
 
-INK <- "#3b4f6b"
-theme_paper <- function()
-  ggplot2::theme_minimal(base_size = 11) +
-  ggplot2::theme(panel.grid.minor = ggplot2::element_blank(),
-                 axis.title = ggplot2::element_text(colour = "grey30"))
-save_fig <- function(p, name, w = 5, h = 3.2)
-  ggplot2::ggsave(file.path(FIG_DIR, paste0(name, ".pdf")), p, width = w, height = h, device = cairo_pdf)
+# ---- figure style. One data colour (INK), one highlight (ACCENT) for the thing
+# to notice, greys for context. Labels are typeset by LaTeX (tikzDevice), so
+# they can carry math ("$\\hat\\lambda_t$") and must escape %, _, & and #.
+INK      <- "#1f5f8b"
+ACCENT   <- "#c0612b"
+MUTED    <- "#9aa5b1"   # de-emphasized data (e.g. a CI that covers the null)
+CONTEXT  <- "#b9c1ca"   # reference ranges (e.g. noise-only refits)
+REF_LINE <- "#5b6370"   # reference lines and annotation text
+theme_paper <- function(base = 10)
+  ggplot2::theme_classic(base_size = base) %+replace% ggplot2::theme(
+    axis.line   = ggplot2::element_line(colour = "#8a929c", linewidth = 0.3),
+    axis.ticks  = ggplot2::element_line(colour = "#8a929c", linewidth = 0.3),
+    axis.ticks.length = grid::unit(2, "pt"),
+    axis.text   = ggplot2::element_text(colour = REF_LINE, size = ggplot2::rel(0.9)),
+    axis.title  = ggplot2::element_text(colour = "#2b2f36", size = ggplot2::rel(0.95)),
+    plot.title  = ggplot2::element_text(face = "bold", colour = "#2b2f36", size = ggplot2::rel(1), hjust = 0,
+                                        margin = ggplot2::margin(b = 4)),
+    plot.subtitle = ggplot2::element_text(colour = REF_LINE, size = ggplot2::rel(0.9), hjust = 0,
+                                          margin = ggplot2::margin(b = 6)),
+    plot.title.position = "plot",
+    panel.grid.major.y  = ggplot2::element_line(colour = "#eef0f3", linewidth = 0.3),
+    legend.position = "top", legend.justification = "left", legend.title = ggplot2::element_blank(),
+    legend.key.size = grid::unit(8, "pt"), legend.margin = ggplot2::margin(0, 0, 0, 0),
+    plot.margin = ggplot2::margin(4, 6, 4, 4))
+`%+replace%` <- ggplot2::`%+replace%`
+tex_escape <- function(x) gsub("([_%&#])", "\\\\\\1", x)
+
+# Draw through tikzDevice into a standalone .tex, compile with pdflatex in a
+# temp dir, keep only the PDF (fonts match the paper's Computer Modern).
+save_fig <- function(p, name, w = 5, h = 3.2) {
+  tmp <- tempfile("fig_"); dir.create(tmp); tf <- file.path(tmp, paste0(name, ".tex"))
+  tikzDevice::tikz(tf, width = w, height = h, standAlone = TRUE,
+                   documentDeclaration = "\\documentclass[10pt]{article}",
+                   packages = c(getOption("tikzLatexPackages"), "\\usepackage{amsmath}\n"))
+  print(p); grDevices::dev.off()
+  st <- system2("pdflatex", c("-interaction=batchmode", "-halt-on-error", paste0("-output-directory=", tmp), tf),
+                stdout = FALSE, stderr = FALSE)
+  pdf_out <- file.path(tmp, paste0(name, ".pdf"))
+  if (st != 0 || !file.exists(pdf_out)) stop("pdflatex failed for figure ", name, "; see ", file.path(tmp, paste0(name, ".log")))
+  file.copy(pdf_out, file.path(FIG_DIR, paste0(name, ".pdf")), overwrite = TRUE)
+  invisible(file.path(FIG_DIR, paste0(name, ".pdf")))
+}
 
 # provenance.txt: pins, seed, date, commit (with a mark if the tree was dirty), tables.
 write_provenance <- function(dir, ..., tables = NULL) {

@@ -226,37 +226,44 @@ tex(ok[order(-het_corrected), .(Table = table, Respondents = n_resp, `Tasks/resp
     "heterogeneity_per_table",
     sprintf("Preference heterogeneity in %d conjoint tables. Signal SD is the root-mean-square of the fixed-effects utility difference over observed pairs (logit). Heterogeneity SD is the across-respondent SD of that utility difference implied by the random-slope variances, averaged over pairs. Null columns summarize %d refits on choices simulated from the fixed-effects model with no heterogeneity; Corrected subtracts the null mean square. IMV is the gain from respondent-specific slopes over the pooled model on held-out tasks within respondent.", nrow(ok), N_SIM))
 
-# ---- figures
+# ---- figures (labels are LaTeX: see save_fig in R/common.R)
+# h-hat is the estimate; h-hat^(0) the same statistic from the noise-only refits.
 theme_set(theme_paper())
 
 if (nrow(ok) <= 40) {
 fo <- ok[order(het)]; fo[, table := factor(table, levels = table)]
 nd <- null[table %in% fo$table]; nd[, table := factor(table, levels = levels(fo$table))]
 p <- ggplot() +
-  geom_jitter(data = nd, aes(x = het, y = table), height = 0.15, size = 0.6, alpha = 0.4, colour = "grey55") +
+  geom_jitter(data = nd, aes(x = het, y = table), height = 0.15, size = 0.6, alpha = 0.5, colour = CONTEXT) +
   geom_point(data = fo, aes(x = het, y = table), colour = INK, size = 2.5) +
-  geom_point(data = fo, aes(x = signal, y = table), colour = INK, shape = 4, size = 2) +
+  geom_point(data = fo, aes(x = signal, y = table), colour = ACCENT, shape = 4, size = 2) +
+  scale_y_discrete(labels = tex_escape) +
   theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(size = 7)) +
-  labs(x = "SD of utility difference across respondents (logit)", y = NULL,
-       caption = "Dots: estimate; grey: noise-only refits; crosses: signal SD")
+  labs(x = "$\\hat h$ (logit)", y = NULL,
+       caption = "Dots: $\\hat h$; grey: $\\hat h^{(0)}$ from noise-only refits; crosses: signal SD")
 save_fig(p, "heterogeneity_vs_null", w = 6, h = 0.25 * nrow(ok) + 1.2)
 }
-# One point per table: estimate against the mean of its noise-only refits.
-# Runaway fits (a variance SD > 10 logits) are left out: they would set the
-# y-axis on their own, and their estimates are not meaningful. Linear axes so
-# the boundary fits at het ~ 0 show where they are.
-sc <- ok[!(flag_runaway %in% TRUE) & !is.na(null_het_mean)]
-p <- ggplot(sc, aes(x = null_het_mean, y = het)) +
-  geom_abline(colour = "grey60") +
-  geom_segment(aes(xend = null_het_mean, y = null_het_mean, yend = null_het_q95), colour = "grey75", linewidth = 0.3) +
-  geom_point(aes(shape = n_flags > 0), colour = INK, size = if (nrow(sc) > 100) 1.2 else 2, alpha = 0.7) +
-  scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 1), labels = c("no flags", "flagged"), name = NULL) +
-  coord_cartesian(xlim = c(0, NA), ylim = c(0, NA)) +
-  theme(legend.position = "inside", legend.position.inside = c(0.98, 0.98), legend.justification = c(1, 1),
-        legend.background = element_rect(fill = "white", colour = NA)) +
-  labs(x = expression("Noise-only refits, mean " * italic(h) * " (logit)"),
-       y = expression("Estimated " * italic(h) * " (logit)"))
-save_fig(p, "heterogeneity_scatter", w = 5, h = 2.8)
+# Paper figure: tables ranked by h-hat, each with the mean-to-95th-percentile
+# range of its noise-only refits. Runaway fits (a variance SD > 10 logits) are
+# left out: their estimates are not meaningful and would set the axis alone.
+# Square-root axis so the boundary fits at h-hat ~ 0 stay visible.
+# (File name kept from the earlier scatter version, which main.tex includes.)
+sc <- ok[!(flag_runaway %in% TRUE) & !is.na(null_het_mean)][order(het)][, rk := .I]
+sc[, ex := factor(fifelse(het > null_het_q95, "above", "within"), c("above", "within"))]
+sc[, fl := factor(fifelse(n_flags > 0, "flagged", "no flags"), c("no flags", "flagged"))]
+p <- ggplot(sc, aes(rk)) +
+  geom_linerange(aes(ymin = null_het_mean, ymax = null_het_q95), colour = CONTEXT, linewidth = 0.45) +
+  geom_point(aes(y = het, colour = ex, shape = fl), size = 0.9, stroke = 0.35) +
+  scale_colour_manual(values = c(above = INK, within = ACCENT),
+                      labels = c(above = "$\\hat h > q_{.95}(\\hat h^{(0)})$", within = "$\\hat h \\le q_{.95}(\\hat h^{(0)})$")) +
+  scale_shape_manual(values = c(`no flags` = 16, flagged = 1)) +
+  scale_y_sqrt(breaks = c(0, 0.5, 1, 2, 4, 6), labels = label_number(drop0trailing = TRUE), expand = expansion(c(0.02, 0.03))) +
+  scale_x_continuous(expand = expansion(c(0.01, 0.01))) +
+  annotate("text", x = 0.08 * nrow(sc), y = 2.2, hjust = 0, size = 2.5, colour = REF_LINE,
+           label = "grey: mean to $q_{.95}$ of $\\hat h^{(0)}$") +
+  labs(x = "Tables, ranked by $\\hat h$", y = "$\\hat h$ (square-root scale)") +
+  theme(legend.box = "horizontal")
+save_fig(p, "heterogeneity_scatter", w = 5, h = 3.2)
 
 write_provenance(OUT, n_sim = N_SIM, max_resp = MAX_RESP, seed = SEED, tables = tabs)
 message("done: ", OUT)

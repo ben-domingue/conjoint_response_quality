@@ -133,31 +133,52 @@ tex(pooled[, .(Tables = set, Quantity = quantity, Estimate = estimate, `CI low` 
 tex(mr[, .(Moderator = moderator, Term = term, Estimate = estimate, SE = se, p = p)],
     "left_bias_metareg", "Bivariate meta-regressions of the adjusted left-profile bias (logit) on design features, one moderator per model.")
 
-# ---- figures
+# ---- figures (labels are LaTeX: see save_fig in R/common.R)
 theme_set(theme_paper())
+ALPHA_P <- "$\\mathrm{logit}^{-1}(\\hat\\alpha)$"   # adjusted P(choose profile 1), Eqn (model) in the paper
 if (nrow(ok) <= 40) {
   fo <- ok[order(p_adj)]; fo[, table := factor(table, levels = table)]
   p <- ggplot(fo, aes(x = p_adj, y = table)) +
-    geom_vline(xintercept = 0.5, colour = "grey60") +
-    geom_vline(xintercept = p_all, linetype = 2, colour = INK) +
+    geom_vline(xintercept = 0.5, colour = REF_LINE, linewidth = 0.35) +
+    geom_vline(xintercept = p_all, linetype = "22", colour = INK) +
     geom_errorbar(aes(xmin = p_adj_lo, xmax = p_adj_hi), width = 0, orientation = "y", colour = INK, linewidth = 0.4) +
     geom_point(aes(size = n_tasks), colour = INK) +
     scale_size_area(max_size = 3.5, guide = "none") +
+    scale_y_discrete(labels = tex_escape) +
     theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(size = 7)) +
-    labs(x = "Adjusted P(choose profile 1)", y = NULL)
+    labs(x = ALPHA_P, y = NULL)
   save_fig(p, "left_bias_forest", w = 6, h = 0.22 * nrow(ok) + 1)
 }
 
+# Paper figure: distribution of the per-table estimates.
 p <- ggplot(ok, aes(x = p_adj)) +
-  geom_histogram(binwidth = 0.01, fill = INK, colour = "white", linewidth = 0.3, boundary = 0.5) +
-  geom_vline(xintercept = 0.5, colour = "grey40") +
+  geom_histogram(binwidth = 0.01, fill = INK, colour = "white", linewidth = 0.25, boundary = 0.5) +
+  geom_vline(xintercept = 0.5, colour = REF_LINE, linewidth = 0.35, linetype = "22") +
+  geom_rug(sides = "b", colour = ACCENT, alpha = 0.6, linewidth = 0.3, length = unit(0.03, "npc")) +  # makes the lone tail tables visible
+  scale_y_continuous(expand = expansion(c(0.04, 0.05))) +
   theme(panel.grid.major.x = element_blank()) +
-  labs(x = "Adjusted P(choose profile 1)", y = "Tables")
+  labs(x = ALPHA_P, y = "Tables")
 save_fig(p, "left_bias_hist")
 
+# Alternative (not in the paper): tables ranked by estimate, with 95% CIs,
+# coloured by whether the CI excludes 0.5. Truncated at 0.35 and 0.85.
+rk <- ok[order(p_adj)][, rk := .I]
+rk[, side := factor(fifelse(p_adj_lo > 0.5, "CI above 0.5", fifelse(p_adj_hi < 0.5, "CI below 0.5", "CI includes 0.5")),
+                    c("CI above 0.5", "CI includes 0.5", "CI below 0.5"))]
+p <- ggplot(rk, aes(rk, p_adj, colour = side)) +
+  geom_hline(yintercept = 0.5, colour = REF_LINE, linewidth = 0.35) +
+  geom_linerange(aes(ymin = p_adj_lo, ymax = p_adj_hi), linewidth = 0.25, alpha = 0.6) +
+  geom_point(size = 0.45) +
+  scale_colour_manual(values = c(`CI above 0.5` = INK, `CI includes 0.5` = MUTED, `CI below 0.5` = ACCENT)) +
+  guides(colour = guide_legend(override.aes = list(size = 1.5, linewidth = 0.6))) +
+  coord_cartesian(ylim = c(0.35, 0.85)) + scale_x_continuous(expand = expansion(c(0.01, 0.01))) +
+  labs(x = paste("Tables, ranked by", ALPHA_P), y = ALPHA_P)
+save_fig(p, "left_bias_ranked", w = 5, h = 3.2)
+
 p <- ggplot(ok, aes(x = raw_share, y = p_adj)) +
-  geom_abline(colour = "grey70") + geom_point(colour = INK, size = if (nrow(ok) > 100) 1 else 2, alpha = 0.7) +
-  labs(x = "Raw share choosing profile 1", y = "Adjusted P(choose profile 1)")
+  geom_abline(colour = REF_LINE, linewidth = 0.35, linetype = "22") +
+  geom_point(colour = INK, size = if (nrow(ok) > 100) 1 else 2, alpha = 0.7) +
+  labs(x = "Raw share choosing profile 1", y = ALPHA_P)
 save_fig(p, "left_bias_raw_vs_adj", w = 4, h = 4)
 
 write_provenance(OUT, n_tables_requested = N_TABLES, seed = SEED, min_tasks = MIN_TASKS, tables = tabs)
