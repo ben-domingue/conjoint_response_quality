@@ -1,0 +1,73 @@
+% Flowchart of how the IRW conjoint family is built.
+% Compile: cd figures/src && pdflatex pipeline_flowchart.tex && cp pipeline_flowchart.pdf ..
+% Counts: irw/src/data/conjoint/candidates.csv (ledger, 2026-11-04) and
+% irw_meta v60_0 (1,161 tables, 833 deposits; results/descriptives/sources.csv).
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\definecolor{ink}{HTML}{1F2933}
+\definecolor{main}{HTML}{2B6CB0}
+\definecolor{mainfill}{HTML}{EBF4FB}
+\definecolor{srcfill}{HTML}{F3F4F6}
+\definecolor{hold}{HTML}{B7791F}
+\definecolor{holdfill}{HTML}{FDF6E3}
+\definecolor{rec}{HTML}{4A5568}
+\begin{document}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\begin{tikzpicture}[
+  font=\footnotesize, text=ink,
+  >={Stealth[length=2.2mm]},
+  arr/.style={->, draw=ink!70, line width=0.6pt},
+  src/.style={draw=ink!40, fill=srcfill, rounded corners=2pt, align=center,
+              text width=3.2cm, minimum height=1.55cm, inner sep=3pt},
+  stage/.style={draw=main, fill=mainfill, line width=0.7pt, rounded corners=3pt,
+               align=center, text width=7.4cm, inner sep=4pt},
+  side/.style={draw=hold, fill=holdfill, rounded corners=3pt, align=left,
+               text width=4.3cm, inner sep=4pt},
+  recs/.style={draw=rec!60, dashed, fill=white, rounded corners=3pt, align=left,
+               text width=4.3cm, inner sep=4pt},
+  node distance=6mm and 4mm
+]
+% --- discovery routes -------------------------------------------------------
+\node[src] (s1) {\textbf{Repository searches}\\ keyword sweeps of Harvard and other Dataverses, Zenodo, OSF, figshare, Mendeley Data};
+\node[src, right=of s1] (s2) {\textbf{Citation sweeps}\\ deposits of papers citing conjoint methods and landmark studies (OpenAlex)};
+\node[src, right=of s2] (s3) {\textbf{Linked metadata}\\ datasets registered as supplements to conjoint articles (DataCite)};
+\node[src, right=of s3] (s4) {\textbf{Other leads}\\ IRW automated discovery; coverage check against a published meta-analysis};
+\begin{scope}[on background layer]
+  \node[fit=(s1)(s4), inner sep=5pt, draw=ink!25, rounded corners=4pt,
+        label={[font=\footnotesize\bfseries, text=ink!70]above:1. Discovery}] (disc) {};
+\end{scope}
+% --- main spine ---------------------------------------------------------------
+\node[stage, below=9mm of disc] (ledger)
+  {\textbf{2. Candidate ledger}\\ one row per deposit DOI, so nothing is screened twice\\[1pt] \emph{1,211 deposits considered}};
+\node[stage, below=of ledger] (screen)
+  {\textbf{3. Intake screen}\\ randomized profiles ($\geq$2 attributes); open licence confirmed from the repository; $\geq$100 respondents; attribute levels recoverable as the text respondents saw;\\ task and profile structure recoverable};
+\node[stage, below=of screen] (build)
+  {\textbf{4. Build}\\ one processing script per deposit\\ one table per experiment\\ rows = respondent $\times$ task $\times$ profile;\\ \texttt{id}, \texttt{task}, \texttt{profile}, \texttt{choice}/\texttt{rating}, \texttt{attr\_*}, \texttt{cov\_*}\\ identifying columns removed};
+\node[stage, below=of build] (valid)
+  {\textbf{5. Validation}\\ automated checks of keys, outcome coding and attribute text;\\ upload refused if any record is missing};
+\node[stage, below=of valid] (pub)
+  {\textbf{6. Publication}\\ Redivis datasets \texttt{irw\_conjoint}, \texttt{irw\_conjoint\_2}\\[1pt] \emph{1,161 tables from 833 deposits}};
+\node[stage, below=of pub] (meta)
+  {\textbf{7. Metadata and access}\\ design metadata compiled and checked against the data;\\ tables fetched and filtered with the \texttt{irw} R and Python packages};
+% --- side boxes ---------------------------------------------------------------
+\node[side, right=12mm of screen] (held)
+  {\textbf{Held, with a recorded reason}\\ \emph{362 deposits}\\ e.g., levels stored only as codes; files behind a login; licence not open or unclear; out of scope; duplicate};
+\node[recs, below=6mm of held] (recs)
+  {\textbf{Records kept with each table}\\ design: country, language, randomization restrictions, attribute order, weights, presentation\\ outcomes: question wording, scale anchors, opt-out\\ topic tags; attribute crosswalk; citation and licence};
+% --- arrows -------------------------------------------------------------------
+\draw[arr] (disc.south) -- (ledger.north);
+\draw[arr] (ledger) -- (screen);
+\draw[arr] (screen) -- (build);
+\draw[arr] (build) -- (valid);
+\draw[arr] (valid) -- (pub);
+\draw[arr] (pub) -- (meta);
+\draw[arr, draw=hold] (screen.east) -- (held.west);
+\draw[arr, dashed, draw=rec] (build.east) -- (build.east -| recs.west);
+\draw[arr, dashed, draw=rec] (recs.south) |- (valid.east);
+\draw[arr, dashed, draw=hold] (held.north) |- node[pos=0.75, above, font=\scriptsize, text=hold]{re-screened when rules or access change} (ledger.east);
+\end{tikzpicture}
+\end{document}
