@@ -24,6 +24,12 @@ heterogeneity vs noise) is in `PLAN.md`; we are building toward it in steps.
   one sensitivity-decay and one left-bias-drift estimate per table; pooled with
   `metafor::rma`. Writes `results/task_order/`, `results/tables/task_order_*.tex`,
   `figures/task_order_*.pdf`.
+- `03b_task1_check.R`: robustness of 03's task-1 left bias. Per table in 03's
+  analysis set, the gap delta_1 - mean(later delta_t) under six versions (raw
+  shares; 03's index model; beta fit jointly; beta re-fit per position; complete
+  sequences only, model and raw), pooled with `metafor::rma`. Writes
+  `results/task_order/task1_check/` (`per_table.csv`, `pooled.csv`). About 15 min
+  on 5 cores; `REFIT=0` re-pools from `per_table.csv`.
 - `04_heterogeneity.R`: preference heterogeneity vs noise on the same tables
   (>= 3 tasks). Per table, a mixed logit with respondent random slopes on
   per-attribute utility scores (a full random-slope model on every dummy is not
@@ -42,6 +48,7 @@ Rscript 01_descriptives.R          # CROSSREF=0 skips the journal lookup; MIRROR
 Rscript 00_inventory.R             # after 01: fetches the eligible tables' rows, inventories them from the data
 Rscript 02_left_bias.R             # N_TABLES=all (default) or an integer sample; TABLES=a,b; REFIT=0 rebuilds from cached fits
 Rscript 03_task_order.R            # uses the tables 02 fitted; REFIT=0 as above
+Rscript 03b_task1_check.R          # after 03; CORES=5, TABLES=a,b, REFIT=0 re-pools
 Rscript 04_heterogeneity.R         # N_TABLES=all (default), 2 for the two-table check; N_SIM, WORKERS, REFIT
 ```
 
@@ -60,6 +67,7 @@ R/common.R                 readers (ported from the IRW site vignette), paths, p
 01_descriptives.R          metadata-only descriptives
 02_left_bias.R             left-profile bias, per table + meta-analysis
 03_task_order.R            attribute-sensitivity decay and left-bias drift over task position
+03b_task1_check.R          robustness checks on the task-1 left bias
 04_heterogeneity.R         respondent heterogeneity vs a noise-only benchmark, hold-out IMV
 04b_attribute_shares.R     each attribute's share of h^2, from 04's cached variances (no refit)
 results/descriptives/      csv tables, provenance.txt
