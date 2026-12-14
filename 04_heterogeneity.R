@@ -37,7 +37,7 @@ suppressPackageStartupMessages({ library(ggplot2); library(scales); library(meta
 pdf(NULL)
 
 OUT      <- file.path(RES_DIR, "heterogeneity"); dir.create(OUT, showWarnings = FALSE)
-PT_DIR   <- file.path(OUT, "per_table"); dir.create(PT_DIR, showWarnings = FALSE)   # skip-if-exists per table
+PT_DIR   <- Sys.getenv("PT_DIR", file.path(OUT, "per_table")); dir.create(PT_DIR, showWarnings = FALSE)   # skip-if-exists per table
 TEX      <- file.path(RES_DIR, "tables")
 N_SIM    <- as.integer(Sys.getenv("N_SIM", "50"))
 WORKERS  <- as.integer(Sys.getenv("WORKERS", "8"))
@@ -46,7 +46,9 @@ SEED     <- 20261010
 MIN_TASKS_DESIGN <- 3
 REFIT    <- Sys.getenv("REFIT", "1") == "1"
 FIT_ONLY <- Sys.getenv("FIT_ONLY", "0") == "1"
+if (FIT_ONLY && !nzchar(Sys.getenv("TABLES"))) stop("FIT_ONLY=1 needs TABLES")
 
+if (!FIT_ONLY) {   # FIT_ONLY takes TABLES as given: the list was checked when it was made, and needs no 01/02 outputs
 tl   <- fread(file.path(RES_DIR, "descriptives", "table_level.csv"))
 prev <- fread(file.path(RES_DIR, "left_bias", "per_table.csv"))[is.na(note) | note == ""]
 elig <- merge(prev[, .(table, n_resp_total = n_resp, n_flags_02 = n_flags)],
@@ -58,6 +60,7 @@ tabs <- if (nzchar(Sys.getenv("TABLES"))) strsplit(Sys.getenv("TABLES"), ",")[[1
   switch(Sys.getenv("N_TABLES", "all"), all = elig$table,
          head(c("hainmueller_2014_immigrant", "bansak_2021_austerity_spain", elig$table), as.integer(Sys.getenv("N_TABLES"))))
 tabs <- intersect(tabs, elig$table)
+} else tabs <- strsplit(Sys.getenv("TABLES"), ",")[[1]]
 message(length(tabs), " tables")
 if (!length(tabs)) stop("no eligible tables requested")
 
