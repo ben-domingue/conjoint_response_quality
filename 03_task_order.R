@@ -34,7 +34,7 @@ elig <- merge(prev[, .(table, n_flags_02 = n_flags)],
                      presentation, attr_order, analysis_set, doi_paper)], by = "table")
 elig <- elig[analysis_set == "02/03/04"]                  # recorded task order, >= 3 tasks
 # tasks per respondent measured from the rows (see 02 for why not conj_metadata n_tasks)
-elig <- merge(elig, fread(file.path(RES_DIR, "inventory", "inventory.csv"))[, .(table, tasks_per_resp_median)], by = "table")
+elig <- merge(elig, fread(file.path(RES_DIR, "inventory", "inventory.csv"))[, .(table, tasks_per_resp_median, top_pair_share, same_pair_share)], by = "table")
 message(nrow(elig), " of ", nrow(prev), " left-bias tables have recorded task order and >= 3 tasks")
 
 fit_one <- function(tab) {
@@ -43,7 +43,6 @@ fit_one <- function(tab) {
   if (!REFIT) return(NULL)
   d  <- read_conj(tab)
   tf <- tasks_frame(d); t <- tf$t; D <- tf$D
-  t[, pos := frank(task, ties.method = "dense"), by = id]      # position in the sequence shown
   y <- t$y
   b <- coef(glm(y ~ D, family = binomial))[-1]
   keep <- !is.na(b)
@@ -89,21 +88,27 @@ byp <- rbindlist(lapply(fits, `[[`, "by_pos"))
 # flags: a weak or wrong-signed task-1 slope makes the decay ratio unstable
 # Fixed sequences: when everyone sees the same choice set at a given position, the
 # utility index does not vary within that position, its per-position slope is not
-# estimable (NA), and task position is confounded with task content.
-fixed_seq <- byp[, .(flag_fixed_sequence = any(is.na(lambda))), by = table]
+# estimable (NA), and task position is confounded with task content. The slope is
+# still estimable when a handful of people saw something else (schroeder_2025_vp_nominee:
+# 99% the same pair at task 2), so the share itself is checked too.
+# Repeated profiles: the same pair in every task (tsai_2021), so tasks are not independent.
+fixed_seq <- byp[, .(na_lambda = any(is.na(lambda))), by = table]
 res <- merge(res, fixed_seq, by = "table", all.x = TRUE, sort = FALSE)
+res[, `:=`(flag_fixed_sequence = na_lambda %in% TRUE | (!is.na(top_pair_share) & top_pair_share > TOP_PAIR_MAX),
+           flag_repeated_profiles = !is.na(same_pair_share) & same_pair_share > SAME_PAIR_MAX, na_lambda = NULL)]
 res[, `:=`(flag_weak_lambda1 = !(lambda1 / lambda1_se > 2),
            flag_few_positions = n_pos_used < 3)]
-res[, n_flags := n_flags_02 + rowSums(.SD, na.rm = TRUE), .SDcols = c("flag_weak_lambda1", "flag_few_positions", "flag_fixed_sequence")]
+res[, n_flags := n_flags_02 + rowSums(.SD, na.rm = TRUE), .SDcols = c("flag_weak_lambda1", "flag_few_positions", "flag_fixed_sequence", "flag_repeated_profiles")]
 fwrite(res, file.path(OUT, "per_table.csv")); fwrite(byp, file.path(OUT, "by_position.csv"))
 ok <- res[note == ""]
 # Analysis set: tables with no flags (02's data-quality and estimation flags, a weak
-# task-1 slope, fewer than 3 positions, or a fixed sequence). The all-tables pooled
+# task-1 slope, fewer than 3 positions, a fixed sequence, or repeated profiles). The all-tables pooled
 # estimate is kept in pooled.csv for reference only.
 clean <- ok[n_flags == 0]
 message(nrow(ok), " tables fitted; ", nrow(clean), " with no flags (analysis set)")
 print(ok[, .(weak_lambda1 = sum(flag_weak_lambda1, na.rm = TRUE), few_positions = sum(flag_few_positions, na.rm = TRUE),
-             fixed_sequence = sum(flag_fixed_sequence, na.rm = TRUE))])
+             fixed_sequence = sum(flag_fixed_sequence, na.rm = TRUE),
+             repeated_profiles = sum(flag_repeated_profiles, na.rm = TRUE))])
 
 # ---- pooling, on all fitted tables and on unflagged ones
 pool_one <- function(dd, set) {

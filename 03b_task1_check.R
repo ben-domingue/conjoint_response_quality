@@ -46,7 +46,6 @@ fit_pos <- function(f, data) {
 fit_one <- function(tab) {
   t0 <- Sys.time()
   tf <- tasks_frame(read_conj(tab)); t <- tf$t; D <- tf$D
-  t[, pos := frank(task, ties.method = "dense"), by = id]   # position in the sequence shown
   b <- coef(glm(t$y ~ D, family = binomial))[-1]; keep <- !is.na(b)
   D <- D[, keep, drop = FALSE]; colnames(D) <- dn <- paste0("D", seq_len(ncol(D)))
   t[, s := drop(D %*% b[keep])]

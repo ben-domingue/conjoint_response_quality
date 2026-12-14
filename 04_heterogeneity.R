@@ -52,6 +52,7 @@ prev <- fread(file.path(RES_DIR, "left_bias", "per_table.csv"))[is.na(note) | no
 elig <- merge(prev[, .(table, n_resp_total = n_resp, n_flags_02 = n_flags)],
               tl[, .(table, n_tasks_design = n_tasks, n_attr_design = n_attributes,
                      presentation, attr_order, domain, analysis_set, doi_paper)], by = "table")
+elig <- merge(elig, fread(file.path(RES_DIR, "inventory", "inventory.csv"))[, .(table, same_pair_share)], by = "table")
 elig <- elig[analysis_set %in% c("02/04", "02/03/04")]   # >= MIN_TASKS_DESIGN tasks
 tabs <- if (nzchar(Sys.getenv("TABLES"))) strsplit(Sys.getenv("TABLES"), ",")[[1]] else
   switch(Sys.getenv("N_TABLES", "all"), all = elig$table,
@@ -194,7 +195,8 @@ res <- merge(res, null_info, by = "table", all.x = TRUE, sort = FALSE)
 res[, `:=`(flag_not_converged = !(converged %in% TRUE),
            flag_runaway       = int_sd > 10 | max_slope_sd > 10,
            flag_null_failed   = n_sim_na > 10,
-           flag_thin          = tasks_per_resp < 3)]
+           flag_thin          = tasks_per_resp < 3,
+           flag_repeated_profiles = !is.na(same_pair_share) & same_pair_share > SAME_PAIR_MAX)]   # see sequence_stats()
 fl <- grep("^flag_", names(res), value = TRUE)
 res[, n_flags := n_flags_02 + rowSums(.SD, na.rm = TRUE), .SDcols = fl]
 fwrite(res, file.path(OUT, "per_table.csv")); fwrite(slopes, file.path(OUT, "slope_sds.csv")); fwrite(null, file.path(OUT, "null_draws.csv"))

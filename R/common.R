@@ -99,8 +99,13 @@ primary_choice <- function(d) {
 # site vignette). Returns one row per task (id, task, y = 1 if the first profile
 # was chosen) and D, the difference between the two profiles' attribute dummies.
 # Attributes missing on a profile are a level of their own ("(not shown)").
+# pos is the task's position in the sequence shown (task_position), numbered before
+# unanswered and opt-out tasks are dropped: a respondent who skips task 2 has
+# positions 1, 3, 4, ..., not 1, 2, 3.
 tasks_frame <- function(d) {
-  d <- as.data.table(d)[!is.na(choice)]
+  d <- as.data.table(d)
+  d[, pos_ := task_position(id, task)]
+  d <- d[!is.na(choice)]
   d[, `:=`(n_ = .N, s_ = sum(choice), np_ = uniqueN(profile)), by = .(id, task)]
   d <- d[n_ == 2 & s_ == 1 & np_ == 2]
   setorder(d, id, task, profile)
@@ -114,8 +119,56 @@ tasks_frame <- function(d) {
   first <- seq(1, nrow(d), by = 2)
   D <- X[first, , drop = FALSE] - X[first + 1, , drop = FALSE]
   D <- D[, colSums(abs(D)) > 0, drop = FALSE]
-  list(t = data.table(id = d$id[first], task = d$task[first], y = as.numeric(d$choice[first])),
+  list(t = data.table(id = d$id[first], task = d$task[first], pos = d$pos_[first], y = as.numeric(d$choice[first])),
        D = D, n_attr = length(attrs))
+}
+
+# Position of each task in the sequence shown. The standard numbers tasks 1..K in the
+# order shown, so when a table's numbers run 1..K and some respondent has all K, the
+# number is the position, even for respondents whose unanswered tasks are missing from
+# the table (older tables left them out). Otherwise (numbering starts above 1, or block
+# numbers nobody saw all of) tasks are ranked within respondent.
+task_position <- function(id, task) {
+  x <- data.table(id = id, task = task)
+  K <- unique(x)[, .N, by = id][, max(N)]
+  if (min(task) == 1 && max(task) == K) return(as.integer(task))
+  x[, pos := frank(task, ties.method = "dense"), by = id]$pos
+}
+
+# Two facts about what respondents saw, for 00_inventory.R. Two-profile tasks only,
+# answered or not.
+#   top_pair_share  the largest share of respondents shown the same pair at one position
+#                   (positions with >= 20 tasks). Near 1 = a fixed sequence: task position
+#                   is confounded with content.
+#   same_pair_share share of later tasks showing the same two profiles as the respondent's
+#                   first task, counting a hidden attribute as compatible with any level
+#                   (as in tsai_2021, where rounds 2-6 hide attributes of round 1's pair).
+#                   Near 1 = the tasks are not independent. Declared repeats
+#                   (trial_repeat_of) are not counted.
+# Both distributions have a wide empty range below 0.9 and 0.5, the cut-offs used.
+SAME_PAIR_MAX <- 0.5; TOP_PAIR_MAX <- 0.9
+sequence_stats <- function(d) {
+  d <- copy(as.data.table(d))
+  d[, pos_ := task_position(id, task)]
+  d[, `:=`(n_ = .N, np_ = uniqueN(profile)), by = .(id, task)]
+  d <- d[n_ == 2 & np_ == 2]; setorder(d, id, task, profile)
+  attrs <- grep("^attr_", names(d), value = TRUE)
+  attrs <- attrs[vapply(attrs, function(a) uniqueN(d[[a]]) > 1, logical(1))]
+  if (!nrow(d) || !length(attrs)) return(list(top_pair_share = NA_real_, same_pair_share = NA_real_))
+  M <- as.matrix(d[, lapply(.SD, as.character), .SDcols = attrs]); M[is.na(M) | M == ""] <- "(not shown)"
+  f <- seq(1, nrow(d), by = 2)
+  A <- M[f, , drop = FALSE]; B <- M[f + 1, , drop = FALSE]
+  t <- data.table(id = d$id[f], pos = d$pos_[f],
+                  rep = if ("trial_repeat_of" %in% names(d)) !is.na(d$trial_repeat_of[f]) else FALSE)
+  t[, pair := paste(do.call(paste, c(as.data.frame(A), sep = "\r")), do.call(paste, c(as.data.frame(B), sep = "\r")), sep = "\n")]
+  top <- t[, .N, by = .(pos, pair)][, .(n = sum(N), top = max(N) / sum(N)), by = pos][n >= 20]
+  t[, row := .I]; r1 <- t[, .(row = row[which.min(pos)]), by = id]
+  first <- r1$row[match(t$id, r1$id)]; j <- which(t$row != first & !t$rep); i <- first[j]
+  hid <- function(X) X == "(not shown)"
+  agree <- function(X) rowSums(X[j, , drop = FALSE] == X[i, , drop = FALSE] | hid(X[j, , drop = FALSE]) | hid(X[i, , drop = FALSE])) == length(attrs)
+  both  <- rowSums(!hid(A[j, , drop = FALSE]) & !hid(A[i, , drop = FALSE])) > 0      # something to compare
+  list(top_pair_share = if (nrow(top)) max(top$top) else NA_real_,
+       same_pair_share = if (length(j)) mean(agree(A) & agree(B) & both) else NA_real_)
 }
 
 # ---- eligibility -------------------------------------------------------------

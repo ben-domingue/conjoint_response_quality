@@ -32,6 +32,7 @@ inv_one <- function(tab) {
   first <- d[!is.na(choice) & profile == min(profile, na.rm = TRUE)]       # profile 1 rows
   first <- first[usable, on = .(id, task), nomatch = 0L]
   rep_col <- "trial_repeat_of" %in% names(d)
+  sq <- sequence_stats(d)
   data.table(
     table = tab, shard = cached_shard(tab), choice_outcome = choice_outcome, n_rows = nrow(d),
     n_resp = uniqueN(d$id), n_tasks_total = nrow(per_task),
@@ -47,6 +48,7 @@ inv_one <- function(tab) {
     n_dup_rows = sum(duplicated(d[, .(id, task, profile)])),
     usable_tasks = nrow(usable), usable_share = nrow(usable) / nrow(per_task),
     first_profile_share = mean(first$choice),
+    top_pair_share = sq$top_pair_share, same_pair_share = sq$same_pair_share,
     has_trial_repeat = rep_col,
     n_repeat_tasks = if (rep_col) sum(!is.na(d$trial_repeat_of)) / 2 else 0,   # two profile rows per task
     n_attrpos = length(grep("^attrpos_", names(d))),
