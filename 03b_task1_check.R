@@ -83,8 +83,8 @@ d[, bad := !is.finite(gap) | !is.finite(gap_se) | gap_se <= 0 | abs(gap) > 5 | g
 print(d[, .(set_aside = sum(bad)), by = model])
 
 pool1 <- function(x) {
-  m <- rma(yi = x$gap, sei = x$gap_se, method = "REML", control = list(stepadj = 0.5, maxiter = 1000))
-  data.table(model = x$model[1], k = nrow(x), gap = coef(m), ci_lo = m$ci.lb, ci_hi = m$ci.ub, tau = sqrt(m$tau2),
+  m <- pool_dep(x$gap, x$gap_se, x$table)           # deposit + table random effects, deposit-clustered SEs
+  data.table(model = x$model[1], k = nrow(x), gap = m$estimate, ci_lo = m$ci_lo, ci_hi = m$ci_hi, tau = m$tau_tab, tau_dep = m$tau_dep,
              med_p1 = median(x$p1), med_p_later = median(x$p_later), share_pos = mean(x$gap > 0),
              share_sig_pos = mean(x$gap / x$gap_se > 1.96), share_sig_neg = mean(x$gap / x$gap_se < -1.96))
 }

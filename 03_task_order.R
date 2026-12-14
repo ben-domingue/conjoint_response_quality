@@ -111,15 +111,10 @@ print(ok[, .(weak_lambda1 = sum(flag_weak_lambda1, na.rm = TRUE), few_positions 
              repeated_profiles = sum(flag_repeated_profiles, na.rm = TRUE))])
 
 # ---- pooling, on all fitted tables and on unflagged ones
-pool_one <- function(dd, set) {
-  ma_decay <- rma(yi = decay, sei = decay_se, data = dd, method = "REML", control = list(stepadj = 0.5, maxiter = 1000))
-  ma_drift <- rma(yi = drift, sei = drift_se, data = dd, method = "REML", control = list(stepadj = 0.5, maxiter = 1000))
-  rbindlist(list(
-    data.table(set = set, quantity = "Sensitivity change per task (proportion)", estimate = coef(ma_decay),
-               ci_lo = ma_decay$ci.lb, ci_hi = ma_decay$ci.ub, tau = sqrt(ma_decay$tau2), I2 = ma_decay$I2, k = ma_decay$k),
-    data.table(set = set, quantity = "Left-bias drift per task (logit)", estimate = coef(ma_drift),
-               ci_lo = ma_drift$ci.lb, ci_hi = ma_drift$ci.ub, tau = sqrt(ma_drift$tau2), I2 = ma_drift$I2, k = ma_drift$k)))
-}
+# Deposit and table random effects, SEs clustered by deposit (pool_dep in R/common.R).
+pool_one <- function(dd, set) rbind(
+  cbind(set = set, quantity = "Sensitivity change per task (proportion)", pool_dep(dd$decay, dd$decay_se, dd$table)),
+  cbind(set = set, quantity = "Left-bias drift per task (logit)", pool_dep(dd$drift, dd$drift_se, dd$table)))
 pooled <- rbind(pool_one(clean, "no flags"), pool_one(ok, "all"))
 decay_clean <- pooled[set == "no flags" & grepl("^Sensitivity", quantity), estimate]
 fwrite(pooled, file.path(OUT, "pooled.csv")); print(pooled)
@@ -138,8 +133,8 @@ tex(clean[order(decay), .(Table = table, Respondents = n_resp, `Tasks/resp.` = t
                        `Sensitivity change/task` = decay, SE = decay_se,
                        `Left-bias drift/task` = drift, `SE ` = drift_se)],
     "task_order_per_table", sprintf("Task-order effects in %d conjoint tables. Sensitivity change is the proportional change per task in the slope on the attribute utility index; drift is the change per task in the left-profile intercept (logit). Respondent-clustered SEs.", nrow(clean)))
-tex(pooled[, .(Tables = set, Quantity = quantity, Estimate = estimate, `CI low` = ci_lo, `CI high` = ci_hi, tau = tau, `I$^2$` = I2, Tables = k)],
-    "task_order_pooled", "Random-effects meta-analysis of task-order effects. The analysis set is tables with no flags; all fitted tables are shown for reference.")
+tex(pooled[, .(Set = set, Quantity = quantity, Estimate = estimate, `CI low` = ci_lo, `CI high` = ci_hi, `PI low` = pi_lo, `PI high` = pi_hi, Tables = k, Deposits = n_dep)],
+    "task_order_pooled", "Meta-analysis of task-order effects, with random effects for deposit and for table within deposit and standard errors clustered by deposit; PI is the 95\\% prediction interval for a new table. The analysis set is tables with no flags; all fitted tables are shown for reference.")
 tex(mr[, .(Outcome = outcome, Moderator = moderator, Estimate = estimate, SE = se, p = p)],
     "task_order_metareg", "Bivariate meta-regressions of task-order effects on design features, in tables with no flags.")
 

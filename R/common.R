@@ -294,3 +294,28 @@ cached_shard <- function(table) {
   }
   NA_character_
 }
+
+# ---- pooling across tables ------------------------------------------------------
+# Tables from one deposit can share respondents, authors and design, so estimates
+# are pooled with random effects for deposit and for table within deposit
+# (metafor::rma.mv, REML), with standard errors clustered by deposit (CR1).
+# `pi_lo`/`pi_hi` is the 95% prediction interval for a new table from a new
+# deposit; `tau_dep`/`tau_tab` are the two between-unit SDs. `deposit` falls back
+# to the table name when a table has no data DOI.
+deposit_of <- function(table) {
+  tl <- fread(file.path(RES_DIR, "descriptives", "table_level.csv"), select = c("table", "doi_data"))
+  d <- tl$doi_data[match(table, tl$table)]
+  ifelse(is.na(d) | d == "", table, tolower(d))
+}
+pool_dep <- function(yi, sei, table, deposit = deposit_of(table)) {
+  ok <- is.finite(yi) & is.finite(sei) & sei > 0
+  dd <- data.frame(yi = yi[ok], vi = sei[ok]^2, dep = deposit[ok], tab = table[ok])
+  m <- metafor::rma.mv(yi, vi, random = ~ 1 | dep / tab, data = dd, method = "REML", sparse = TRUE,
+                       control = list(rel.tol = 1e-8))
+  r <- metafor::robust(m, cluster = dd$dep, adjust = TRUE)
+  s2 <- sum(m$sigma2); se <- r$se[1]; est <- coef(r)[[1]]
+  data.table(estimate = est, se = se, ci_lo = r$ci.lb[1], ci_hi = r$ci.ub[1],
+             pi_lo = est - 1.96 * sqrt(se^2 + s2), pi_hi = est + 1.96 * sqrt(se^2 + s2),
+             tau_dep = sqrt(m$sigma2[1]), tau_tab = sqrt(m$sigma2[2]),
+             k = nrow(dd), n_dep = length(unique(dd$dep)))
+}

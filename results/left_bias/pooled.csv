@@ -1,11 +1,17 @@
 set,quantity,estimate,ci_lo,ci_hi
-all,Pooled bias (logit),0.0736238665181287,0.0636387382254924,0.083608994810765
-all,Pooled P(choose profile 1),0.518397657045489,0.515904317358641,0.520890080840408
-all,"tau (between-table SD, logit)",0.130298352596362,,
-all,I^2 (%),96.6248972992527,,
+all,Pooled bias (logit),0.0638453166755418,0.0524199354720771,0.0752706978790065
+all,Pooled P(choose profile 1),0.515955909548001,0.513101983815291,0.518808794926957
+all,"95% prediction interval, P(choose profile 1)",,0.455379307149441,0.576067231036074
+all,"tau, deposits (logit)",0.107316342063975,,
+all,"tau, tables within deposit (logit)",0.0616082203181272,,
 all,Tables,715,,
-no flags,Pooled bias (logit),0.0678162354539129,0.0599427543206533,0.0756897165871724
-no flags,Pooled P(choose profile 1),0.516947564148305,0.514981203059857,0.518913400541477
-no flags,"tau (between-table SD, logit)",0.0931973826830317,,
-no flags,I^2 (%),94.0261085090276,,
+all,Deposits,468,,
+all,"Pooled P(choose profile 1), tables as independent",0.518397657045489,0.515904317358641,0.520890080840408
+no flags,Pooled bias (logit),0.0621156975761431,0.0530033067037413,0.071228088448545
+no flags,Pooled P(choose profile 1),0.515523933304857,0.513247725362464,0.517799497357364
+no flags,"95% prediction interval, P(choose profile 1)",,0.471012780064248,0.559790150971511
+no flags,"tau, deposits (logit)",0.069495213441357,,
+no flags,"tau, tables within deposit (logit)",0.0584345393484463,,
 no flags,Tables,614,,
+no flags,Deposits,391,,
+no flags,"Pooled P(choose profile 1), tables as independent",0.516947564148305,0.514981203059857,0.518913400541477

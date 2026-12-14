@@ -11,7 +11,8 @@ say("countries %d; deposits %d; two-profile %.0f%%; median respondents %.0f; med
     uniqueN(setdiff(trimws(unlist(strsplit(tl$country, ";"))), c("", NA, "unknown"))), uniqueN(tl$doi_data), 100 * mean(tl$n_profiles == 2), median(tl$n_respondents),
     median(tl$n_attributes), 100 * mean(tl$n_attributes %in% 4:7), sum(tl$n_attributes > 10))
 L <- rd("left_bias/per_table.csv")[is.na(note) | note == ""]; P <- rd("left_bias/pooled.csv")
-pp <- P[set == "all" & grepl("choose profile", quantity)]
+pp <- P[set == "all" & quantity == "Pooled P(choose profile 1)"]; pi <- P[set == "all" & grepl("prediction", quantity)]
+if (nrow(pi)) say("prediction interval for a new table [%s, %s]; deposits %d", q3(pi$ci_lo), q3(pi$ci_hi), as.integer(P[set == "all" & quantity == "Deposits", estimate]))
 say("\n## left bias: %d tables; pooled %s [%s, %s]; in .48-.56: %.0f%%; outside .40-.60: %d", nrow(L), q3(pp$estimate), q3(pp$ci_lo), q3(pp$ci_hi),
     100 * mean(L$p_adj >= .48 & L$p_adj <= .56), sum(L$p_adj < .4 | L$p_adj > .6))
 out <- L[p_adj < .4 | p_adj > .6, .(table, p_adj = round(p_adj, 3), raw = round(raw_share, 3), optout = flag_optout_in_forced, aliased = n_aliased, tpr = tasks_per_resp_median, n_resp, n_tasks)][order(-p_adj)]

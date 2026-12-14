@@ -1,0 +1,32 @@
+2 tables
+  hainmueller_2014_immigrant  08:59
+Warning in serializedSize(x) :
+  'package:Matrix' may not be available when loading
+  bansak_2021_austerity_spain  09:01
+Warning in serializedSize(x) :
+  'package:Matrix' may not be available when loading
+2 tables fitted; 0 with no flags
+   flag_not_converged flag_boundary flag_null_failed flag_thin
+                <int>         <int>            <int>     <int>
+1:                  0             2                1         0
+        set tables share_above_null_q95 median_het median_het_corrected median_signal
+     <char>  <int>                <num>      <num>                <num>         <num>
+1:      all      2                    1        1.1                    1             1
+2: no flags      0                  NaN         NA                   NA            NA
+   median_ratio_corrected_to_signal median_imv_mixed_vs_fixed median_imv_fixed_vs_null
+                              <num>                     <num>                    <num>
+1:                                1                      0.03                     0.39
+2:                               NA                        NA                       NA
+                         table n_resp tasks_per_resp   het null_het_mean null_het_q95
+                        <char>  <int>          <num> <num>         <num>        <num>
+1:  hainmueller_2014_immigrant   1396              5   1.2          0.28         0.41
+2: bansak_2021_austerity_spain   1970             10   0.9          0.17         0.24
+   het_corrected signal  int_sd null_int_sd_mean imv_mixed_vs_fixed imv_fixed_vs_null
+           <num>  <num>   <num>            <num>              <num>             <num>
+1:          1.17   1.30 9.6e-05            0.054             0.0098              0.48
+2:          0.89   0.77 6.1e-01            0.048             0.0498              0.31
+   converged minutes
+      <lgcl>   <num>
+1:      TRUE     2.7
+2:      TRUE     5.2
+done: /home/ben/Dropbox/projects/conjoint_response_quality/results/heterogeneity

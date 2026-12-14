@@ -2,7 +2,7 @@ meta_version: irw_meta:v95_0
 conj_versions: irw_conjoint_2:v8_1, irw_conjoint:v8_0
 min_tasks_fit: 20
 run_date: 2026-12-14
-git_commit: 2ba3077 (uncommitted changes to R code)
+git_commit: 7e73db6 (uncommitted changes to R code)
 n_tables: 519
 tables:
 aassve_2026_parenthood_ar

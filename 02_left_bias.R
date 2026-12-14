@@ -96,14 +96,18 @@ print(ok[, lapply(.SD, function(x) sum(x, na.rm = TRUE)), .SDcols = fl])
 
 # ---- pooling: random-effects meta-analysis on the adjusted logit intercept,
 #      on all fitted tables and on unflagged ones
+# Deposit and table random effects, SEs clustered by deposit (pool_dep in R/common.R).
+# The table-only model is kept as a reference row.
 pool_rma <- function(dd, set) {
+  p  <- pool_dep(dd$logit_adj, dd$logit_adj_se, dd$table)
   ma <- rma(yi = logit_adj, sei = logit_adj_se, data = dd, method = "REML")
   data.table(set = set,
-             quantity = c("Pooled bias (logit)", "Pooled P(choose profile 1)", "tau (between-table SD, logit)",
-                          "I^2 (%)", "Tables"),
-             estimate = c(coef(ma), plogis(coef(ma)), sqrt(ma$tau2), ma$I2, ma$k),
-             ci_lo = c(ma$ci.lb, plogis(ma$ci.lb), NA, NA, NA),
-             ci_hi = c(ma$ci.ub, plogis(ma$ci.ub), NA, NA, NA))
+             quantity = c("Pooled bias (logit)", "Pooled P(choose profile 1)", "95% prediction interval, P(choose profile 1)",
+                          "tau, deposits (logit)", "tau, tables within deposit (logit)", "Tables", "Deposits",
+                          "Pooled P(choose profile 1), tables as independent"),
+             estimate = c(p$estimate, plogis(p$estimate), NA, p$tau_dep, p$tau_tab, p$k, p$n_dep, plogis(coef(ma))),
+             ci_lo = c(p$ci_lo, plogis(p$ci_lo), plogis(p$pi_lo), NA, NA, NA, NA, plogis(ma$ci.lb)),
+             ci_hi = c(p$ci_hi, plogis(p$ci_hi), plogis(p$pi_hi), NA, NA, NA, NA, plogis(ma$ci.ub)))
 }
 pooled <- rbind(pool_rma(ok, "all"), pool_rma(ok[n_flags == 0], "no flags"))
 fwrite(pooled, file.path(OUT, "pooled.csv")); print(pooled)
@@ -133,7 +137,7 @@ if (nrow(ok) <= 40) {
   tex(pt, "left_bias_per_table", sprintf("Left-profile bias in %d conjoint tables. The raw share is the fraction of tasks in which profile 1 was chosen; the adjusted estimate is the intercept of a logit of choosing profile 1 on the attribute-level differences between the two profiles, as a probability, with respondent-clustered 95\\%% CIs.", nrow(ok)))
 }
 tex(pooled[, .(Tables = set, Quantity = quantity, Estimate = estimate, `CI low` = ci_lo, `CI high` = ci_hi)],
-    "left_bias_pooled", "Random-effects meta-analysis of the adjusted left-profile bias (logit scale unless stated), on all fitted tables and on tables with no data-quality flags.")
+    "left_bias_pooled", "Meta-analysis of the adjusted left-profile bias (logit scale unless stated), with random effects for deposit and for table within deposit and standard errors clustered by deposit, on all fitted tables and on tables with no data-quality flags. The prediction interval is for a new table from a new deposit.")
 tex(mr[, .(Moderator = moderator, Term = term, Estimate = estimate, SE = se, p = p)],
     "left_bias_metareg", "Bivariate meta-regressions of the adjusted left-profile bias (logit) on design features, one moderator per model.")
 

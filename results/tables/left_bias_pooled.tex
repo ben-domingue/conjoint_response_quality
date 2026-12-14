@@ -1,21 +1,27 @@
 \begin{table}
 
-\caption{\label{tab:left_bias_pooled}Random-effects meta-analysis of the adjusted left-profile bias (logit scale unless stated), on all fitted tables and on tables with no data-quality flags.}
+\caption{\label{tab:left_bias_pooled}Meta-analysis of the adjusted left-profile bias (logit scale unless stated), with random effects for deposit and for table within deposit and standard errors clustered by deposit, on all fitted tables and on tables with no data-quality flags. The prediction interval is for a new table from a new deposit.}
 \centering
 \begin{tabular}[t]{lllll}
 \toprule
 Tables & Quantity & Estimate & CI low & CI high\\
 \midrule
-all & Pooled bias (logit) & 0.074 & 0.064 & 0.084\\
-all & Pooled P(choose profile 1) & 0.518 & 0.516 & 0.521\\
-all & tau (between-table SD, logit) & 0.130 &  & \\
-all & I\textasciicircum{}2 (\%) & 96.625 &  & \\
+all & Pooled bias (logit) & 0.064 & 0.052 & 0.075\\
+all & Pooled P(choose profile 1) & 0.516 & 0.513 & 0.519\\
+all & 95\% prediction interval, P(choose profile 1) &  & 0.455 & 0.576\\
+all & tau, deposits (logit) & 0.107 &  & \\
+all & tau, tables within deposit (logit) & 0.062 &  & \\
 all & Tables & 715.000 &  & \\
-no flags & Pooled bias (logit) & 0.068 & 0.060 & 0.076\\
-no flags & Pooled P(choose profile 1) & 0.517 & 0.515 & 0.519\\
-no flags & tau (between-table SD, logit) & 0.093 &  & \\
-no flags & I\textasciicircum{}2 (\%) & 94.026 &  & \\
+all & Deposits & 468.000 &  & \\
+all & Pooled P(choose profile 1), tables as independent & 0.518 & 0.516 & 0.521\\
+no flags & Pooled bias (logit) & 0.062 & 0.053 & 0.071\\
+no flags & Pooled P(choose profile 1) & 0.516 & 0.513 & 0.518\\
+no flags & 95\% prediction interval, P(choose profile 1) &  & 0.471 & 0.560\\
+no flags & tau, deposits (logit) & 0.069 &  & \\
+no flags & tau, tables within deposit (logit) & 0.058 &  & \\
 no flags & Tables & 614.000 &  & \\
+no flags & Deposits & 391.000 &  & \\
+no flags & Pooled P(choose profile 1), tables as independent & 0.517 & 0.515 & 0.519\\
 \bottomrule
 \end{tabular}
 \end{table}
