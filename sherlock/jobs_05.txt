@@ -1,0 +1,24 @@
+lemi_2020_multiracial_candidates null full 1 x
+lemi_2020_multiracial_candidates scaled full 1 x
+lemi_2020_multiracial_candidates full full 1 x
+lemi_2020_multiracial_candidates null full 0.3 tau0.3
+lemi_2020_multiracial_candidates full full 0.3 tau0.3
+lemi_2020_multiracial_candidates null full 3 tau3
+lemi_2020_multiracial_candidates full full 3 tau3
+lemi_2020_multiracial_candidates null scaled 1 x
+lemi_2020_multiracial_candidates scaled scaled 1 x
+lemi_2020_multiracial_candidates full scaled 1 x
+lemi_2020_multiracial_candidates none full 1 x
+lemi_2020_multiracial_candidates none scaled 1 x
+lemi_2020_multiracial_candidates none full 0.3 tau0.3
+lemi_2020_multiracial_candidates none full 3 tau3
+nelson_2020_covid_job_offers none full 1 x
+nelson_2020_covid_job_offers none scaled 1 x
+phillips_2021_emental_health none full 1 x
+phillips_2021_emental_health none scaled 1 x
+lemi_2020_multiracial_candidates scaledfit full 1 rep1 1
+lemi_2020_multiracial_candidates scaledfit scaled 1 rep1 1
+lemi_2020_multiracial_candidates scaledfit full 1 rep2 2
+lemi_2020_multiracial_candidates scaledfit scaled 1 rep2 2
+lemi_2020_multiracial_candidates scaledfit full 1 rep3 3
+lemi_2020_multiracial_candidates scaledfit scaled 1 rep3 3

@@ -6,3 +6,6 @@ results/inventory/
 /report.html
 Rplots.pdf
 sherlock/logs/
+# compiled Stan models
+stan/*_logit
+sherlock/cmdstan_path.txt
