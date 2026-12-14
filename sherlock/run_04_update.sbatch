@@ -24,7 +24,7 @@ fail=0
 for TABLE in $(awk -v k="${SLURM_ARRAY_TASK_ID}" '(NR - 1) % 13 + 1 == k' sherlock/tables_04_update.txt); do
   echo "start ${TABLE} $(date '+%F %T')"
   TABLES="${TABLE}" Rscript 04_heterogeneity.R
-  # the script exits 0 even when a fit errors, so check for the saved fit itself
+  # the saved fit is the test: it also catches a run that was killed part-way
   [ -s "${PT_DIR}/${TABLE}.rds" ] || { echo "FAILED ${TABLE}"; fail=1; }
 done
 echo "done at $(date), fail=${fail}"
