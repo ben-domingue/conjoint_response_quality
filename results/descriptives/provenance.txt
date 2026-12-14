@@ -1,7 +1,7 @@
-meta_version: irw_meta:v60_0
-conj_versions: irw_conjoint_2:v2_0, irw_conjoint:v4_2
-n_tables: 1161
-fetch_date: 20761
+meta_version: irw_meta:v95_0
+conj_versions: irw_conjoint_2:v8_1, irw_conjoint:v8_0
+n_tables: 1306
+fetch_date: 20801
 r: R version 4.6.1 (2026-06-24)
-run_date: 2026-11-04
-git_commit: 98a4e2f (uncommitted changes to R code)
+run_date: 2026-12-14
+git_commit: 2ba3077 (uncommitted changes to R code)

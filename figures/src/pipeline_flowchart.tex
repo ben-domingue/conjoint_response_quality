@@ -1,7 +1,7 @@
 % Flowchart of how the IRW conjoint family is built.
 % Compile: cd figures/src && pdflatex pipeline_flowchart.tex && cp pipeline_flowchart.pdf ..
-% Counts: irw/src/data/conjoint/candidates.csv (ledger, 2026-11-04) and
-% irw_meta v60_0 (1,161 tables, 833 deposits; results/descriptives/sources.csv).
+% Counts: irw/src/data/conjoint/candidates.csv (ledger, 2026-12-14) and
+% irw_meta v95_0 (1,306 tables, 871 deposits; results/descriptives/sources.csv).
 \documentclass[border=4pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{helvet}
@@ -42,20 +42,20 @@
 \end{scope}
 % --- main spine ---------------------------------------------------------------
 \node[stage, below=9mm of disc] (ledger)
-  {\textbf{2. Candidate ledger}\\ one row per deposit DOI, so nothing is screened twice\\[1pt] \emph{1,211 deposits considered}};
+  {\textbf{2. Candidate ledger}\\ one row per deposit DOI, so nothing is screened twice\\[1pt] \emph{1,238 deposits considered}};
 \node[stage, below=of ledger] (screen)
-  {\textbf{3. Intake screen}\\ randomized profiles ($\geq$2 attributes); open licence confirmed from the repository; $\geq$100 respondents; attribute levels recoverable as the text respondents saw;\\ task and profile structure recoverable};
+  {\textbf{3. Intake screen}\\ randomized profiles ($\geq$2 attributes); open licence confirmed from the repository; $\geq$100 respondents; attribute levels recoverable, as the text respondents saw where possible;\\ task and profile structure recoverable};
 \node[stage, below=of screen] (build)
   {\textbf{4. Build}\\ one processing script per deposit\\ one table per experiment\\ rows = respondent $\times$ task $\times$ profile;\\ \texttt{id}, \texttt{task}, \texttt{profile}, \texttt{choice}/\texttt{rating}, \texttt{attr\_*}, \texttt{cov\_*}\\ identifying columns removed};
 \node[stage, below=of build] (valid)
   {\textbf{5. Validation}\\ automated checks of keys, outcome coding and attribute text;\\ upload refused if any record is missing};
 \node[stage, below=of valid] (pub)
-  {\textbf{6. Publication}\\ Redivis datasets \texttt{irw\_conjoint}, \texttt{irw\_conjoint\_2}\\[1pt] \emph{1,161 tables from 833 deposits}};
+  {\textbf{6. Publication}\\ Redivis datasets \texttt{irw\_conjoint}, \texttt{irw\_conjoint\_2}\\[1pt] \emph{1,306 tables from 871 deposits}};
 \node[stage, below=of pub] (meta)
   {\textbf{7. Metadata and access}\\ design metadata compiled and checked against the data;\\ tables fetched and filtered with the \texttt{irw} R and Python packages};
 % --- side boxes ---------------------------------------------------------------
 \node[side, right=12mm of screen] (held)
-  {\textbf{Held, with a recorded reason}\\ \emph{362 deposits}\\ e.g., levels stored only as codes; files behind a login; licence not open or unclear; out of scope; duplicate};
+  {\textbf{Held, with a recorded reason}\\ \emph{349 deposits}\\ e.g., levels not recoverable; files behind a login; licence not open or unclear; out of scope; duplicate};
 \node[recs, below=6mm of held] (recs)
   {\textbf{Records kept with each table}\\ design: country, language, randomization restrictions, attribute order, weights, presentation\\ outcomes: question wording, scale anchors, opt-out\\ topic tags; attribute crosswalk; citation and licence};
 % --- arrows -------------------------------------------------------------------

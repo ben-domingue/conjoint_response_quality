@@ -1,21 +1,23 @@
 repository,n_tables,n_deposits,n_papers,pct_tables
-Harvard Dataverse,941,654,603,81.1
-Zenodo,72,58,32,6.2
-OSF,39,34,23,3.4
-Mendeley Data,30,27,12,2.6
-figshare,30,25,17,2.6
-DataverseNL,9,3,3,0.8
+Harvard Dataverse,1058,675,619,81
+Zenodo,81,65,34,6.2
+OSF,48,36,23,3.7
+figshare,35,28,18,2.7
+Mendeley Data,32,29,13,2.5
+DataverseNL,9,3,3,0.7
 other (10.4121),6,5,4,0.5
 DANS Data Station,5,5,3,0.4
 Dane Badawcze UW (Polish Dataverse),5,2,2,0.4
 Borealis (Canadian Dataverse),5,2,4,0.4
-DataverseNO,3,3,3,0.3
+DataverseNO,3,3,3,0.2
 other (10.5285),2,1,0,0.2
 other (10.25835),1,1,1,0.1
 other (10.15131),1,1,1,0.1
+other (10.15456),1,1,1,0.1
 other (10.18739),1,1,0,0.1
 other (10.25403),1,1,0,0.1
 other (10.2905),1,1,0,0.1
+other (10.48420),1,1,0,0.1
 other (10.5255),1,1,0,0.1
 other (10.5518),1,1,1,0.1
 other (10.22029),1,1,1,0.1
@@ -25,3 +27,4 @@ other (10.34616),1,1,0,0.1
 other (10.4231),1,1,1,0.1
 Dryad,1,1,1,0.1
 other (10.57745),1,1,1,0.1
+other (10.23719),1,1,1,0.1

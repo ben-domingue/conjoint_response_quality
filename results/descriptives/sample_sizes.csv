@@ -1,6 +1,6 @@
 variable,min,q25,median,mean,q75,max,total
-Respondents,100,800,1501,2345.94,2388,45724,2723638
-Tasks per respondent,1,3,5,5.6,6,120,
+Respondents,100,801.25,1492,2162.43,2238.75,36452,2824128
+Tasks per respondent,1,3,5,5.49,6,120,
 Profiles per task,1,1,2,1.8,2,10,
-Attributes,2,4,6,5.97,7,39,
-Profile judgements,150,4652,11469,18080.49,20816,548688,20991444
+Attributes,2,4,6,5.91,7,39,
+Profile judgements,150,4350.75,11167.5,16691.16,20424.5,312482,21798659

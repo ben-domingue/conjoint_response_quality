@@ -1,0 +1,12 @@
+step,removed,remaining
+All conjoint tables,,1161
+Excluded: no discrete choice (rating only),306,855
+Excluded: single profile,45,810
+Excluded: three or more profiles,48,762
+Excluded: profile position not recorded,118,644
+Excluded: known data defect,1,643
+Eligible for left bias (02),,643
+Excluded: fewer than three tasks per respondent,47,596
+Eligible for heterogeneity (04),,596
+Excluded: task order not recorded,52,544
+Eligible for task order (03),,544

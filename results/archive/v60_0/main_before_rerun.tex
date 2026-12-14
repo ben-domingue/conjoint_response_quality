@@ -1,0 +1,279 @@
+\documentclass{article}
+\usepackage[top=1in,right=1in,left=1in,bottom=1in]{geometry}
+
+\usepackage{color,soul}
+\usepackage{rotating,array,booktabs,ctable,graphicx,tabularx,amsfonts,amsmath,amsthm,amssymb,url,multirow,verbatim,setspace,ccaption,authblk,mathtools}
+\usepackage{abstract}
+\usepackage{arydshln}
+\usepackage{xcolor}
+\usepackage{xr}
+\externaldocument{si}
+
+\DeclareMathOperator*{\E}{\mathbb{E}}
+\DeclareMathOperator*{\V}{\mathbb{V}}
+\newcommand{\ra}{$\rightarrow$}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\title{The ``conjoint'' family of the Item Response Warehouse}
+\author[1,$\dagger$]{Benjamin W. Domingue}
+\author[2]{Michael L. Chrzan}
+\author{Marco Avi\~{n}a}
+\author{Alexander Coppock}
+\affil[1]{Stanford University}
+\affil[2]{Center for Educational Data Science and Innovation}
+\affil[$\dagger$]{Correspondence about the paper should be sent to ben.domingue@gmail.com.}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Conjoint experiments are widely used to study multidimensional preferences, yet data from individual studies remain difficult to discover, compare, and reuse. We introduce a new data standard in the Item Response Warehouse (IRW) that harmonizes conjoint experimental data across research domains. The repository currently contains 1,161 experiment-level datasets comprising approximately 2.7 million respondents and 21 million profile evaluations from 110 countries. We describe the data standard, the characteristics of the available datasets, and tools for accessing and analyzing them. We illustrate the resource's applications by replicating findings from a canonical conjoint experiment and examining profile-position effects, task-order sensitivity, and preference heterogeneity. This resource facilitates the replication of existing studies, comparative research across experimental settings, and metascientific investigations of conjoint design and response quality.
+\end{abstract}
+
+\noindent {\bf Acknowledgements}: The research reported here was supported by the Institute of Education Sciences, U.S. Department of Education, through Grant R305D240025 to THE LELAND STANFORD JUNIOR UNIVERSITY. The opinions expressed are those of the authors and do not represent views of the Institute or the U.S. Department of Education.
+
+\noindent {\bf Data and code availability}: Code is available at \url{https://github.com/ben-domingue/conjoint_response_quality}. All data are available via the IRW, \url{https://itemresponsewarehouse.org/}.
+
+\noindent {\bf LLM Usage Statement}: forthcoming
+
+\clearpage
+
+%% ============================================================
+\section{Introduction}
+
+Conjoint experiments are widely used to ascertain differences between preferences among various dimensions by varying the features (here, `attributes') of the profiles a respondent is asked to choose between, which are often presented in pairs \cite{hainmueller2014causal}. These experiments have been used to study preferences in a variety of domains, including electoral candidates, immigrant selection, taxation and redistribution, policy bundles, trade agreements, climate policies, hiring decisions, healthcare, and housing development.
+
+The Item Response Warehouse (IRW; \cite{domingue2025introduction}) was constructed to make appropriately licensed data from psychometric studies available in standardized format for subsequent reuse. The original IRW data resources focused on cross-classified ordinal responses generated via the interaction of some measurement probe and the object of measurement (e.g., a person responding to a survey item). Recently, a separate data standard for the purposes of making conjoint data available was designed and deployed;\footnote{\url{https://itemresponsewarehouse.org/conjoint_standard.html}} to date, over 1,100 tables of conjoint data are available in the conjoint family of the IRW. This paper describes the data standard and conjoint data resources and offers some example analyses conducted with these data.
+
+These data make it possible to ask how common, and how large, well-known threats to conjoint inference are across many settings. We illustrate with three such threats: whether respondents favor the profile shown on the left, whether choices grow less informative over the course of a survey, and whether  heterogeneity in preferences needs to be considered. Each question builds on earlier work, mostly targeted experiments within single surveys. Position effects can violate an assumption used to pool profiles when estimating attribute effects \cite{hainmueller2014causal} and can be checked within a survey \cite{ham2022,clayton2023}; marketing researchers raised the issue much earlier \cite{tharp1990}. Studies that vary the number of tasks and the complexity of profiles generally find fairly limited satisficing in the settings examined \cite{bansak2018,bansakBreakingPointSurvey2021,jenkeUsingEyeTrackingUnderstand2020}, and \cite{rudolph2024} compare schemes for ordering attributes. Heterogeneity has been estimated in several ways \cite{zhirkov2022,robinson2024,caughey2021conjointirt}, its implications for the average effect are contested \cite{abramson2022,bansak2022,ganter2023}, and estimated heterogeneity can combine differences in preference with differences in response scale, i.e., in how consistently respondents choose \cite{louviere2006,fiebig2010,hess2017,ispor2022}. Using the IRW, we are able to examine these issues at a scale that substantially increases what we know about these phenomena.
+
+
+\section{Data}
+
+\subsection{Building the conjoint family}\label{build.sec}
+
+Figure \ref{pipeline} summarizes how tables enter the conjoint family. We found candidate data deposits in four ways: (1) keyword searches of data repositories (mainly Harvard Dataverse, but also Zenodo, OSF, figshare and Mendeley Data), (2) sweeps of papers citing well-known conjoint studies, (3) DataCite links between datasets and articles, and (4) leads from the IRW's general discovery pipeline. Each deposit is logged once, by DOI, in a ledger that now lists 1,211 deposits. A deposit is built only if its attributes were randomized, its licence is open, it has at least 100 respondents, and its attribute levels can be recovered as the text respondents actually saw. That last rule excludes more deposits than any other, because many deposits store levels only as numeric codes. A deposit that fails is held with a recorded reason (362 so far). A deposit that passes gets its own processing script and a design record: outcome wording and scales, opt-outs, randomization restrictions, country and language. It must also pass automated checks before it is published. The version used here (irw\_meta v60.0) holds 1,161 tables from 833 deposits.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{pipeline_flowchart.pdf}
+    \caption{How tables enter the conjoint family of the IRW. Deposit counts are from the candidate ledger (November 2026); the table count is for irw\_meta v60.0. Tables are stored in two Redivis datasets because a dataset is limited to 1,000 tables; the division has no substantive meaning.}
+    \label{pipeline}
+\end{figure}
+
+\subsection{The conjoint data standard}
+
+We briefly describe the conjoint data standard here. A complete description is available online.\footnote{\url{https://itemresponsewarehouse.org/conjoint_standard.html}} A conjoint experiment has three levels of record: the respondent, the task, and the profile. We store all three in a single table per experiment, with one row for each profile shown to a respondent in a task. The conjoint tables have the following columns (the last three are included only when applicable): 
+\begin{itemize}
+    \item \textbf{`id'}: the identifier of the person making the selection. 
+    \item \textbf{`task'}: index within respondent
+    \item \textbf{`profile'}: position of the profile within the task
+    \item \textbf{`choice'}: 1 if the profile is selected, 0 if it is not, and missing if the task was shown but not answered.
+    \item \textbf{`rating'}: numeric judgment associated with a profile (when available).
+    \item \textbf{`attr\_[name]'}: the text of the associated attribute. For example, `attr\_sex' may take the values `male' and `female'. 
+    \item \textbf{`cov\_[name]'}: a fact about the respondent (e.g., age or a survey weight).
+    \item \textbf{`trial\_[name]'}: a fact about the task (e.g., a condition randomized at the task level).
+    \item \textbf{`trial\_optout'}: in designs where respondents can decline to pick a profile, 1 if they did so, 0 if they chose a profile, and missing if they did not answer.
+\end{itemize}
+% NOTE (2026-12-14): trial_optout and the unanswered-task rule (irw#3681) postdate irw_meta v60.0,
+% the version analyzed in this draft. Re-pin and re-run before posting.
+The prefix of a column identifies its level: `cov\_' columns are constant within a respondent, `trial\_' columns are constant within a task, and `attr\_' columns can vary across the profiles of a task. An alternative would be to store respondents, tasks, and profiles as three linked tables. We use a single table so that the conjoint family is consistent with the rest of the IRW. The cost is that respondent and task facts are repeated across rows; given this, we check that the repeated values agree before a table is published, and users should reduce a table to one row per respondent before summarizing covariates. 
+
+Two conventions pertain to tasks in which no profile is chosen. An explicit opt-out is recorded as such (`choice' is 0 for every profile and `trial\_optout' is 1), whereas a task that a respondent saw but did not answer is retained with its attributes and a missing `choice'. This distinction allows for study of both abstention and non-response.
+
+This framework, while simple, allows for replication of key results from studies (see Section \ref{replication}) and also is extensible so that additional information (e.g., rater covariates) can also be included.
+
+\subsection{Accessing the conjoint data}
+
+The IRW's conjoint data can be accessed in a manner similar to other IRW tables. In particular, we have developed R and Python packages that utilize the Redivis API so that users can readily work with these data directly from the command line. An example of how this can be done is shown in Section \ref{replication}. The packages also include functions that split a conjoint table into its respondent, task, and profile levels (in R, \texttt{irw\_conj\_respondents()}, \texttt{irw\_conj\_tasks()}, and \texttt{irw\_conj\_profiles()}) for users who prefer to work with them separately. 
+
+\subsection{Description of conjoint data in the IRW}
+
+Below we describe the provenance and characteristics of the 1,161 conjoint tables in version 60 of the IRW metadata. Table \ref{sources} shows the sources of the conjoint tables; about 80\% are from the Harvard Dataverse, with Zenodo and OSF contributing 6\% and 3\% respectively. Table \ref{licenses} describes the original licenses under which most of the data were published. Most data were published under a CC0 license. 
+
+\input{tables/sources.tex}
+\input{tables/licenses.tex}
+
+Figure \ref{desc} contains descriptions of the individual conjoint tables. Some studies utilize hundreds of respondents while others utilize thousands (median of roughly 1,500). Respondents typically make a relatively small number of decisions (experiments typically utilize fewer than ten tasks per respondent) and in most experiments the respondent is making a choice between a pair of profiles. These profiles contain a mixture of 2--10 attributes (a handful have more), with most using 4--7. 
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{design_panel.pdf}
+    \caption{Design features of the 1,161 conjoint tables in the IRW. Each panel counts tables. The subtitle of each panel gives the median, and the orange bar (in A, the orange line) marks it. (A) Respondents per table on a log scale. (B) Tasks per respondent (typical number per table); values of 15 or more are pooled in the last bar. (C) Profiles shown per task; two-profile (paired) designs make up about 70\% of tables and single-profile designs most of the rest. (D) Attributes per profile; values of 15 or more are pooled in the   last bar. All quantities come from the IRW conjoint design metadata (irw\_meta v60.0) rather than from the response data
+  themselves.
+}
+    \label{desc}
+\end{figure}
+
+\section{Examples}
+
+\subsection{Replication} \label{replication}
+
+We illustrate a simple replication of the main findings of a canonical conjoint experiment \cite{bansak2016economic} using data directly from the IRW. This study explored how attitudes for respondents from various European countries related to asylum seekers varied as a function of features of the asylees. The paper describes a strong preference for doctors (13 percentage points relative to the unemployed) and against Muslims (11 percentage points relative to Christians) that we are able to replicate using the IRW data and the paper's design (e.g., a linear probability model). Full results and code are available online.\footnote{\url{https://itemresponsewarehouse.org/conjoint_standard.html}}
+
+\subsection{Position effects and a left bias}\label{pos.sec}
+
+When people choose from a list, those listed first tend to be favored, whether in survey response options \cite{krosnickEVALUATIONCOGNITIVETHEORY1987} or in announcements of research papers \cite{feenbergItsGoodBe2017}. In discrete-choice experiments, the analogous risk is that respondents default to the first profile they are shown (e.g., the one on the left or top) \cite{boxebeldOrderingEffectsDiscrete2024}. To assess this risk, we consider the following: if $y_{it}=1$ indicates that person $i$ chose the first profile in task $t$ (and $y_{it}=0$ if otherwise), we estimate
+
+\begin{equation}
+    \text{logit} \Pr(y_{it}=1)=\alpha + \boldsymbol\beta^\top(\mathbf{X}_{1,it}-\mathbf{X}_{2,it})
+    \label{model}
+\end{equation}
+
+\noindent where $\mathbf{X}_{1,it}$ and $\mathbf{X}_{2,it}$ are the attributes for profiles 1 and 2 shown to person $i$ in task $t$. We fit Eqn \ref{model} with respondent-clustered standard errors for each table and report $e^{\widehat{\alpha}}/(1+e^{\widehat{\alpha}})$ which is the probability of choosing the first profile, net of content. Results are shown in Figure \ref{left}. There is evidence that respondents have a slight bias as, net of the attributes, respondents tend to select the first profile  (adjusted probability of 0.518 [0.516, 0.521], 643 tables).
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{left_bias_hist.pdf}
+    \caption{Distribution of $\mathrm{logit}^{-1}(\hat\alpha)$ from Eqn \ref{model} across 643 conjoint tables. This is the probability of choosing the first-listed profile when the two profiles have identical attribute content, so values above 0.5 (dashed line) mean respondents favour whichever profile is listed first. Ticks below the axis mark individual tables, so the tables in the tails are visible. The random-effects pooled estimate is 0.518 (95\% CI 0.516 to 0.521), and 88\% of tables fall between 0.48 and 0.56. Nineteen tables lie outside 0.40--0.60; six of these come from a single study \cite{kodapanakkal2020} and sit between 0.68 and 0.82.}
+    \label{left}
+\end{figure}
+
+\subsection{Order effects and fatigue} \label{order.sec}
+
+In experiments where a respondent completes a sequence of tasks a long-standing concern is that engagement wanes as the tasks accumulate (e.g., respondents attend to fewer attributes or satisfice), such that later choices carry less information about preferences. Studies that test this directly generally find modest deterioration in the settings they examine \cite{bansak2018, bansakBreakingPointSurvey2021, jenkeUsingEyeTrackingUnderstand2020}. Respondents also may perform differently over the course of the tasks. To study this, we re-index so that $t$ is the position of a task \textit{within} a person's observed sequence (tasks in which no profile was chosen are dropped, so $t$ counts only the tasks that remain) and use Eqn \ref{model} to construct $s_{it}=\widehat{\boldsymbol\beta}^\top(\mathbf{X}_{1,it}-\mathbf{X}_{2,it})$ and then examine
+\begin{equation}
+    \text{logit} \Pr(y_{it}=1)=\delta_t + \lambda_t s_{it}. \label{order.eqn}
+\end{equation}
+The $\lambda_t$ parameter now describes how preference sensitivity varies over the sequence of tasks for a respondent; if there are not order effects, we will observe $\lambda_t=1$ ($\delta_t$ is then variation in left-bias over the tasks). 
+
+We fit Eqn \ref{order.eqn} to the 475 tables in which the order of tasks is recorded. Respondents typically complete at least three tasks, and no data-quality issues are flagged.\footnote{Of the 544 tables with recorded order and at least three tasks, we set aside 69: 15 in which every respondent sees the same choice sets in the same order - since position is then confounded with content - and 59 with data-quality or estimation flags (e.g., tasks in which neither profile was chosen, indicating an opt-out option that our forced-choice analysis drops); five are in both groups.} Figure \ref{order} considers $\widehat{\lambda_t}/\widehat{\lambda_1}$ as a function of the task position. In general, decisions remain consistently sensitive to attribute differences irrespective of task position. What decline there is happens early: the median ratio falls to 0.93 at the second task---a value that corresponds approximately to one response in 15 having become uninformative relative to task 1---and then holds roughly flat through the tenth. There is no evidence that respondents are beginning to respond indifferently as they answer more tasks (recall that most tables ask respondents for between three and six tasks). We also observe that the left-profile bias is largely a task-one effect: $\widehat{\delta}_t$ implies a 53.2\% probability of choosing the first profile at the first task (net of attributes), versus 51.4\% or less at every later task.\footnote{This difference does not depend on how content is adjusted for. It appears in the raw choice shares, when attribute effects are re-estimated at each task position, and when we consider only respondents who completed every task; across these versions, the pooled difference between the first and later tasks is 0.07 to 0.08 on the logit scale. It is also similar in the 455 tables in which no single pair of profiles was shown to 5\% or more of respondents at the first task, so it is not a consequence of fixed first tasks. We cannot say what causes it.}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.75\linewidth]{task_order_sensitivity.pdf}
+    \caption{$\hat\lambda_t/\hat\lambda_1$ from Eqn \ref{order.eqn} across the sequence of tasks in 470 conjoint tables. $\hat\lambda_t$ is the slope of choice on the pooled utility index at task position $t$, and dividing by $\hat\lambda_1$ puts the tables on a common scale. A value of 1 (dashed line) means attributes drive choices as strongly as they did at the first task; values below 1 mean they drive them less. The line is the median across tables, and the shaded bands contain the middle 50\% and 80\% of tables at each position; the numbers along the top count the contributing tables. Tables with fixed task sequences or data-quality or estimation flags are excluded, as are positions with fewer than 200 tasks in a table (five of the 475 analyzed tables have no position with that many) and positions to which fewer than five tables contribute.
+}
+    \label{order}
+\end{figure}
+
+\subsection{Preference heterogeneity} \label{het.sec}
+In experiments where results are summarized by a single set of attribute effects, there is a documented risk that respondents differ in what they value (e.g., one respondent favours the profile that another rejects) \cite{abramson2022, zhirkov2022, robinson2024, ispor2022}. Eqn \ref{model} treats all respondents as interchangeable in terms of their preferences. To probe this, we construct attribute-specific content indices
+  $s_{ita}=\widehat{\boldsymbol\beta}_a^\top(\mathbf{X}_{1,ita}-\mathbf{X}_{2,ita})$, where $\boldsymbol\beta_a$ and $\mathbf{X}_{\cdot,ita}$ are the elements of $\boldsymbol\beta$ and $\mathbf{X}_{\cdot,it}$ for the levels of attribute $a$ (so $\sum_a s_{ita}=s_{it}$ from Eqn \ref{order.eqn}), and estimate
+  \begin{equation}
+      \text{logit} \Pr(y_{it}=1)=\alpha+u_i + \sum_a (\gamma_a+b_{ia}) s_{ita}
+  \end{equation}
+  with $u_i \sim N(0,\sigma^2_u)$ and $b_{ia} \sim N(0,\sigma^2_a)$.   Here $u_i$ is a person-specific left bias, $\gamma_a$ is the average weight on attribute $a$, and $b_{ia}$ is person $i$'s departure from it; the variances $\sigma^2_a$ measure how much respondents differ in the weight they place on each attribute, and $\sigma^2_u=\sigma^2_a=0$ for all $a$ recovers Eqn \ref{model} (with $\widehat{\gamma_a}=1$).\footnote{Because the $s_{ita}$ are built from the pooled estimates, $\widehat{\gamma_a}=1$ when there are no random effects. With random effects, $\gamma_a$ is a subject-specific rather than population-averaged effect; by analogy with other random-effects logit models \cite{zeger1988models}, we expect it to be somewhat larger than 1, and so we estimate it rather than fix it at 1. It rescales the pooled contribution of attribute $a$ and does not by itself indicate the attribute's importance.}
+  
+  There are two additional complications we consider. First, because $b_{ia}$ rescales the pooled contribution $s_{ita}$, a given $\sigma^2_a$ matters only to the extent that attribute $a$ moves choices in the pooled model (e.g., if $\boldsymbol\beta_a$ is small, $s_{ita}$ will also be small thus limiting relevance of large variation in $b_{ia}$). We thus summarize them by their implication for a task. For task $t$, person $i$'s log-odds differ from the pooled value by $\sum_a b_{ia}
+  s_{ita}$, which has variance $\sum_a s_{ita}^2 \sigma^2_a$ across respondents. Averaging over the tasks shown gives $h=\sqrt{\text{mean}_{it} \sum_a s_{ita}^2
+  \widehat{\sigma}^2_a}$, the typical standard deviation across respondents of the utility difference between the two profiles in a task (the log-odds of choosing one over the other). We compare this with the typical size of the pooled
+  preference itself, $\sqrt{\text{mean}_{it}\, s_{it}^2}$.
+  Second, because random-slope variances are biased upward when each respondent contributes only a few
+  binary choices, we also report $h$ from 50 refits on choices simulated from the fitted Eqn \ref{model}, in which respondents are identical by construction; we write $\hat h^{(0)}$ for these noise-only values.
+
+  Figure \ref{hetero} shows the results for 484 of the 596 tables with at least three tasks per respondent (the remaining 112 are fits in which a variance estimate ran away); in the 80 eligible tables with more than 3,000 respondents, we fit a random subsample of 3,000 to keep computation manageable. In 95\% of tables $h$ lies above the 95th percentile of the noise-only distribution---the median ratio of observed $h$ to its noise-only mean is 4.6---so the heterogeneity exceeds what our benchmark of identical respondents produces from estimating variances with few choices. Another way of considering its size: for a typical pair of profiles, the standard deviation across respondents of the log-odds of choosing one over the other exceeds the pooled preference itself (median ratio 1.2; above 1 in 69\% of tables), so that a substantial minority of respondents---roughly one in five, under a normal approximation---prefer the profile that the pooled model ranks lower. Because $b_{ia}$ can change both how strongly and in which direction a respondent weighs an attribute, this disagreement reflects a mix of the two. Because each respondent has a single multiplier per attribute, the model allows a respondent to strengthen, weaken, or reverse the pooled ordering of an attribute's levels but not to reorder them; heterogeneity of the latter kind is not captured by $h$. In simulations based on the designs of eight tables, $\hat h$ understated the true value (by roughly a quarter when respondents differ only in how strongly, and in which direction, they weigh each attribute, and by far more when they vary freely across levels); its ratio to the pooled preference was recovered well on average in the former case but was too low in the latter.
+
+  
+\begin{figure} [tb]
+    \centering
+    \includegraphics[width=0.75\linewidth]{heterogeneity_scatter.pdf}
+    \caption{$\hat h$ against its noise-only benchmark $\hat h^{(0)}$ in 484 conjoint tables, ranked by $\hat h$. $\hat h$ is the standard deviation across respondents of the utility difference between the two profiles implied by the random-slope variances $\hat\sigma^2_a$, averaged over the pairs actually shown (logit scale): roughly, how far a typical respondent's log-odds of choosing one profile over the other sit from the pooled value. It reflects differences both in how much weight respondents give an attribute and in which direction they prefer it. $\hat h^{(0)}$ is the same statistic from 50 refits on choices simulated from the pooled model, in which respondents are identical by construction, i.e., what the estimator reports when there is no heterogeneity. Grey segments run from the mean of $\hat h^{(0)}$ to its 95th percentile $q_{.95}$; points are blue where $\hat h$ exceeds that range (459 tables) and orange where it does not. Open circles are tables with a data-quality or estimation flag (e.g., non-convergence, fewer than three usable tasks per respondent, or tasks in which neither profile was chosen). 112 of the 596 eligible tables, in which a variance estimate ran away (a standard deviation above 10 logits), are omitted. Tables with more than 3,000 respondents (58 of those shown) are fit to a random subsample of 3,000. The vertical axis is on a square-root scale.
+}
+    \label{hetero}
+\end{figure}
+
+  Where respondents disagree is itself informative. In our reanalysis of the data from \cite{hainmueller2014causal}, for example, the disagreement is spread across prior trips to the U.S., job plans, and education (together about 70\% of $h^2$), with none on gender, where respondents share a mild preference for female immigrants (about 3 percentage points), or on job experience.
+  In our reanalysis of a Danish study of welfare reforms \cite{larsen2026politics}, nearly half the disagreement concerns which party bloc proposes the reform, an attribute whose pooled effect is close to zero (0.07 logits)---consistent with supporters of the two blocs canceling out.
+
+  
+  
+\section{Discussion}
+Given the importance of conjoint experiments across many fields, we think that the data resources described here will be of interest to methodologists focused on such experiments. Our approach---in which tables are standardized, with clear provenance, and easy to reuse---is adopted from earlier work \cite{domingue2025introduction} and designed to accelerate methods development. The goal is to build a community resource that is useful to researchers in this space and we are interested in feedback on how to further improve the conjoint family.
+
+Turning to the questions we considered here, the pooled approach gives fairly clear answers to all three questions. First, the left bias is real but small: net of attributes, respondents choose the first-listed profile with probability 0.518 (95\% CI 0.516 to 0.521, 643 tables) with that bias concentrated in the first task (53.2\%, versus 51.4\% or less afterward). The average first-profile preference is thus modest; whether position alters particular attribute effects is a separate question that requires position-by-attribute checks \cite{hainmueller2014causal,ham2022}. Second, over the three to ten tasks we observe, choices do not grow appreciably less sensitive to attributes as respondents work through a survey. Sensitivity to attributes dips at the second task (median $\hat\lambda_2/\hat\lambda_1=0.93$) but then holds roughly flat through the tenth across 475 tables, which extends the within-study findings of \cite{bansak2018} to a far broader set of designs. Third, estimated preference heterogeneity is large, well beyond what our benchmark of identical respondents produces from a handful of binary choices. In 95\% of the 484 tables we consider, the heterogeneity estimate exceeds the 95th percentile of its noise-only benchmark (median ratio 4.6), and for a typical pair of profiles the spread across respondents exceeds the pooled preference itself, implying that roughly one respondent in five prefers the profile the pooled model ranks lower. Some of this spread could reflect differences in response scale rather than preference (a respondent who chooses more consistently, for whatever reason, appears to weigh every attribute more heavily); our noise-only benchmark does not rule this out, a long-standing problem in choice modelling \cite{louviere2006,hess2017}. Average effects remain useful for aggregate questions such as expected vote share \cite{bansak2022}, but they can conceal opposing individual preferences \cite{abramson2022}; estimates of heterogeneity such as ours offer complementary information about how respondents vary.
+
+There are a few limitations that should be considered. The tables require posting under specified licenses and this means that they are concentrated in fields where such public resharing is common. The tables are also not independent in many cases as they are derived from the same studies. Information about tasks without a choice is incomplete: some tables built before the current conventions were adopted still omit unanswered tasks, and in a small number of tables the source does not make clear whether a respondent opted out. Our analyses are also dependent on the methodological choices made here and follow-up work might offer additional nuance. We think that these limitations are manageable and that the resulting data available to researchers will be valuable for researchers interested in planning or analyzing data from conjoint experiments. 
+%% ============================================================
+\bibliographystyle{unsrt}
+\bibliography{refs}
+
+% \section{AItext: Literature}
+% Ben: this is literature that we need to consider as we flesh out the above analyses. 
+
+
+% Each of the three analyses above has a literature that it touches but does not duplicate, largely because that literature works within single studies rather than across a corpus.
+
+% The assumptions behind Section \ref{pos.sec} are laid out in \cite{hainmueller2014causal}, which requires the absence of profile-order effects and of carryover for identification of the average marginal component effect, and suggests checking them with attribute-by-position interactions. Two software packages operationalize that check: the conditional randomization test of \cite{ham2022} includes a profile-order test, and the \texttt{conjointdatachecks} package tests whether attribute effects differ by side. Applied papers report first-profile shares in passing and generally argue that balanced randomization prevents the bias from contaminating attribute effects. \cite{clayton2023} flip the left and right profiles on a repeated task, which is the one design that separates position from content directly. In marketing the question is older, going back to work such as \cite{tharp1990} on product and attribute order bias. We are not aware of a corpus-level estimate of the size of the bias, which is what Section \ref{pos.sec} provides.
+
+% Section \ref{order.sec} is better covered, though again within individual surveys. \cite{bansak2018} vary the number of tasks up to thirty and find detectable but limited increases in satisficing; the companion study \cite{bansakBreakingPointSurvey2021} does the same for the number of attributes. \cite{jenkeUsingEyeTrackingUnderstand2020} pair conjoint tasks with eye tracking and show that as designs grow more complex respondents attend to a smaller share of the table while their stated choices remain stable. \cite{rudolph2024} compare attribute-row ordering schemes. These studies measure response quality through response time, attention, or the stability of attribute effects. Our approach instead asks whether the slope relating choice to a content index declines with task position, which gives a single interpretable decay parameter per study and so permits pooling.
+
+% Three literatures bear on Section \ref{het.sec}. Within political science, \cite{zhirkov2022} estimates individual marginal component effects, \cite{robinson2024} detect heterogeneity using Bayesian additive regression trees, and Caughey, Katsumata and Yamamoto place an item-response model on conjoint responses, which is the closest relative of the random-slope formulation used here. The interpretation of the average marginal component effect under heterogeneity is itself contested: \cite{abramson2022} argue that it conflates the direction and the intensity of preferences, \cite{bansak2022} reply that it remains a valid aggregate regardless of heterogeneity, and \cite{ganter2023} proposes an alternative estimand. Measurement error is the other half of the problem, since \cite{clayton2023} show that intra-respondent reliability is often low enough to distort estimated effects. The deepest treatment of the confound we test comes from choice modelling, where \cite{louviere2006} argue that scale and preference parameters are confounded in all such models, \cite{fiebig2010} propose the generalized multinomial logit to model both, and \cite{hess2017} question whether the available models separate them at all; \cite{ispor2022} summarizes current practice. We are not aware of work that benchmarks a mixed-logit heterogeneity estimate against a simulation-based noise-only null across a corpus of studies, which is what Section \ref{het.sec} does.
+
+% %% ---------------- refs.bib: all cited keys now present (2026-11-04) ----------------
+% %% Caughey, Katsumata and Yamamoto is cited in prose as a working paper; confirm whether it
+% %% has since been published before giving it a key.
+
+% \section{AItext: Extending the analyses}
+% Ben: As we go from 20ish to 1000ish tables, lots will change. Some thoughts on managing that.
+
+% \noindent\textcolor{red}{\textbf{This section is for the working draft and will be removed before submission.}}
+
+% The three analyses above each run on 25 tables. This note sets out what changes when they run on
+% the full eligible set, and invites comment on the choices involved.
+
+% \paragraph{Coverage.} Not all 973 tables can support these analyses. They require a forced choice
+% between exactly two profiles with profile position recorded in the source rather than inferred
+% from row order. That leaves 574 tables; adding the requirement of recorded task order and at
+% least three tasks per respondent, which Sections \ref{order.sec} and \ref{het.sec} need, leaves
+% 490. The exclusions are themselves worth reporting as a descriptive fact about the corpus: 228
+% tables have a rating outcome but no discrete choice, 35 present a single profile, 22 present
+% three or more, and 113 are paired-choice designs whose profile position was not recorded. Two of
+% these groups admit analogous analyses that we have not attempted: rating outcomes support a
+% position effect measured as a mean difference in ratings, and three-or-more-profile tasks support
+% a first-position effect estimated by multinomial logit. The first decision to make is whether to
+% extend the analyses to those designs or simply report the funnel and scope the paper to paired
+% forced choice.
+
+% \paragraph{Data and compute.} This is a smaller obstacle than it may appear. Of the 574 eligible
+% tables, 533 are already cached locally and only 41 require fetching, which is under an hour of
+% unattended downloading. Sections \ref{pos.sec} and \ref{order.sec} cost minutes in total. The
+% mixed-effects fits of Section \ref{het.sec} dominate, at a median of 1.4 minutes per table in the
+% pilot, mostly spent on the 50 simulated null refits. Extrapolating to 490 tables gives roughly 12
+% hours serially, or an overnight run with modest parallelism; reducing the null refits from 50 to
+% 20 would halve it again while still supporting a mean and an approximate upper percentile.
+% Per-table results are already cached to disk, so a run can be interrupted and resumed.
+
+% \paragraph{Handling failures.} At 25 tables each failure can be inspected individually; at 500
+% this must be automatic. We propose recording a standard set of flags for every table, covering
+% non-convergence, variance estimates at a boundary, too few tasks or respondents, an implausible
+% share of first-profile choices, opt-out tasks appearing in a design recorded as forced choice,
+% and duplicated rows. Pooled estimates would then be reported with and without flagged tables.
+% A by-product is a data-quality log that can be returned to the IRW.
+
+% \paragraph{The statistics change character.} With 25 tables the pooled estimate is the result.
+% With several hundred it becomes a starting point and the question shifts to what explains the
+% variation between studies. There is variation to explain: between-table heterogeneity is already
+% high for the position effect ($I^2 = 93\%$) and moderate for the decay in sensitivity and the
+% drift in position bias ($I^2$ of 48\% and 72\% respectively). At scale this supports
+% meta-regression on several moderators simultaneously rather than one at a time: number of
+% attributes, tasks per respondent, presentation format, whether attribute order was randomized,
+% presence of an opt-out, and the country, domain and year of the study. Two complications deserve
+% attention. Many tables derive from a single paper as country arms or survey waves, so pooling
+% should include a paper-level random effect. And the three outcomes can be analyzed jointly,
+% asking whether studies with a stronger position effect also show faster decay, or whether studies
+% with more heterogeneous respondents show less of either. These cross-study questions are the ones
+% no single experiment can address, and are arguably the strongest argument for the corpus.
+
+% \paragraph{Reporting.} A forest plot with 500 rows is unreadable. Each section would move to a
+% distribution figure plus a moderator figure, with per-table estimates released as a supplementary
+% file. The position-effect histogram is already in this form. The heterogeneity figure would
+% become a scatter of the estimate against its noise-only benchmark, one point per table.
+
+% \paragraph{Analyses that scale makes possible.} Some tables repeat a task by design, which turns
+% them into a validation set: the heterogeneity model implies a rate of agreement between a
+% respondent's original and repeated choice, and that prediction can be tested against the observed
+% rate. At least 16 such tables have been identified among those cached so far, and the remainder
+% of the corpus has not yet been screened. Separately, the distribution of out-of-sample predictive
+% gain across hundreds of studies is a result in its own right, since it bounds how much
+% individual-level prediction conjoint designs of typical length can support. Finally, year and
+% publication venue become usable moderators, which allows the question of whether response quality
+% has shifted as the method has spread.
+
+% \paragraph{Proposed order of work.} Build the coverage funnel and the flag set first, since both
+% shape everything downstream. Then fetch the remaining tables and run Sections \ref{pos.sec} and
+% \ref{order.sec} across all eligible tables, which is cheap and will surface most data problems.
+% Then run the heterogeneity analysis overnight with a reduced number of null refits. Finally,
+% rebuild the pooled analyses with paper-level clustering and multivariable moderators.
+
+\end{document}

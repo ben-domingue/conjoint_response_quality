@@ -70,6 +70,10 @@ fits <- lapply(tabs, function(tab) {
 })
 res <- rbindlist(lapply(fits, `[[`, "summary"), fill = TRUE)
 if (!nrow(res)) stop("no fits cached; run with REFIT=1")
+# No usable estimate when the pooled model itself diverges (meijer_2006_dutch_rail: one
+# effect per fare, about 300 effects for 235 people). 03 and 04 build their scores from the
+# same pooled model and skip any table with a note, so they drop it too.
+res[note == "" & converged %in% FALSE, note := "pooled model did not converge"]
 
 # ---- flags (from the data inventory and the fit); a table is "clean" with none
 res <- merge(res, inv[, .(table, tasks_per_resp_median, choice_outcome, optout_in_forced, n_multichosen_tasks, n_dup_rows, usable_share,
@@ -158,7 +162,7 @@ p <- ggplot(ok, aes(x = p_adj)) +
   scale_y_continuous(expand = expansion(c(0.04, 0.05))) +
   theme(panel.grid.major.x = element_blank()) +
   labs(x = ALPHA_P, y = "Tables")
-save_fig(p, "left_bias_hist")
+save_fig(p, "left_bias_hist", w = 5, h = 2.4)
 
 # Alternative (not in the paper): tables ranked by estimate, with 95% CIs,
 # coloured by whether the CI excludes 0.5. Truncated at 0.35 and 0.85.

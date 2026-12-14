@@ -15,9 +15,8 @@ suppressPackageStartupMessages({
 # Same day, moved v59_0 -> v60_0 (IRW PR #3393: n_tasks = lower median of tasks per
 # respondent, new max_task; carlesi task_source "unknown") and irw_conjoint_2
 # v1_8 -> v2_0 (carlesi task renumbered 1-9 within respondent).
-META_VERSION  <- "irw_meta:v60_0"          # 1,161 conjoint tables
+META_VERSION  <- "irw_meta:v95_0"          # 1,306 conjoint tables; re-pinned 2026-12-14 from v60_0
 # Rows moved to v8_1/v8_0 on 2026-12-14 (14 new tables; unanswered tasks restored, irw#3681).
-# META_VERSION follows once irw_meta covers the new tables: until then run only 04 with FIT_ONLY=1.
 CONJ_VERSIONS <- c("irw_conjoint_2:v8_1", "irw_conjoint:v8_0")  # row-level shards (not used by descriptives)
 
 PROJ      <- normalizePath(".", mustWork = TRUE)

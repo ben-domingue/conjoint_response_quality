@@ -31,11 +31,13 @@ Two directories work on one paper. Both import this file through their `CLAUDE.m
   in Overleaf get overwritten on the next copy.
 
 ## Data and versions
-- Metadata is pinned to irw_meta v60_0 (1,161 tables; re-pinned 2026-11-03 from v43_0, then v59_0) and rows to irw_conjoint v4_2 + irw_conjoint_2 v2_0, in `R/common.R`. Rows come from
+- Metadata is pinned to irw_meta v95_0 (1,306 tables; re-pinned 2026-12-14 from v60_0) and rows to irw_conjoint v8_0 + irw_conjoint_2 v8_1, in `R/common.R`. Rows come from
   the public Redivis rows endpoint (no token needed).
 - Keep analyses cheap: use metadata only unless Ben asks to pull row-level tables.
 - Using a table outside the pinned versions requires a deliberate version bump.
-  The v43_0 pilot outputs are archived in `results/archive/v43_0/`.
+  Earlier outputs are archived in `results/archive/v43_0/` (pilot) and `results/archive/v60_0/`.
+- `07_paper_numbers.R` prints every number main.tex quotes, for the current or an archived set.
+- `meijer_2006_dutch_rail` is out of 02-04: its pooled model does not converge (211 fares).
 
 ## Analysis status (details in README.md)
 - 01 descriptives, 02 left-profile bias, 03 task-order effects, 04 heterogeneity vs noise.

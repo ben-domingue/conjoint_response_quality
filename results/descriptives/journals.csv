@@ -1,46 +1,52 @@
 journal,n_tables,n_papers
-British Journal of Political Science,71,47
-Political Behavior,69,53
-The Journal of Politics,64,46
-Political Science Research and Methods,47,39
-Comparative Political Studies,44,30
+British Journal of Political Science,82,48
+Political Behavior,71,54
+The Journal of Politics,69,47
+American Political Science Review,58,17
+Political Science Research and Methods,57,39
+Comparative Political Studies,46,31
 Journal of Experimental Political Science,31,26
-American Political Science Review,26,17
+Proceedings of the National Academy of Sciences,27,12
 Research & Politics,24,18
+Public Opinion Quarterly,23,15
 International Organization,21,8
-Proceedings of the National Academy of Sciences,21,11
+Perspectives on Politics,20,14
 International Studies Quarterly,19,16
-Public Opinion Quarterly,19,14
 PLOS ONE,18,16
-Perspectives on Politics,18,14
 Political Analysis,14,10
-Journal of European Public Policy,12,9
+Journal of European Public Policy,13,10
+European Journal of Political Research,12,11
+Journal of Public Policy,12,9
 Nature Sustainability,12,1
-European Journal of Political Research,11,11
-Journal of Public Policy,11,9
 The Review of International Organizations,11,2
 Electoral Studies,10,9
 International Interactions,10,6
 Journal of Conflict Resolution,10,7
 The Chinese Journal of International Politics,10,1
 European Union Politics,9,5
+Humanities and Social Sciences Communications,9,5
 Political Research Quarterly,9,8
 Public Administration,9,7
 World Development,8,6
 Legislative Studies Quarterly,7,7
+Political Studies,7,3
 Science,7,2
+Socius: Sociological Research for a Dynamic World,7,2
 Computers in Human Behavior,6,1
 Criminology,6,5
 Environmental Research Letters,6,4
+Foreign Policy Analysis,6,6
 Japanese Journal of Political Science,6,5
 Journal of Ethnic and Migration Studies,6,5
+Nature Communications,6,3
 Political Communication,6,3
-Political Studies,6,2
+Regional & Federal Studies,6,1
+World Politics,6,3
 Agrekon,5,1
 Communist and Post-Communist Studies,5,1
+Ecological Economics,5,4
 F1000Research,5,2
-Foreign Policy Analysis,5,5
-Humanities and Social Sciences Communications,5,5
+"Journal of Elections, Public Opinion and Parties",5,3
 Journal of Public Administration Research and Theory,5,3
 PS: Political Science & Politics,5,5
 "Politics, Groups, and Identities",5,2
@@ -48,29 +54,27 @@ SSRN Electronic Journal,5,1
 Science Advances,5,4
 Social Science & Medicine,5,3
 Communications Earth & Environment,4,3
-Ecological Economics,4,3
+Conservation Biology,4,2
 Energy Economics,4,3
 International Migration Review,4,2
-"Journal of Elections, Public Opinion and Parties",4,2
 Journal of Law and Courts,4,3
 Journal of Political Institutions and Political Economy,4,4
 Nature Energy,4,2
 Nature Food,4,2
 Party Politics,4,4
+Public Administration Review,4,3
+Scientific Data,4,1
 Studies in Comparative International Development,4,1
 Business and Politics,3,1
 Conflict Management and Peace Science,3,2
-Conservation Biology,3,2
 Global Environmental Change,3,2
 Governance,3,2
 Government Information Quarterly,3,2
 JAMA Network Open,3,3
 Latin American Politics and Society,3,3
 Nature Climate Change,3,2
-Nature Communications,3,3
 PNAS Nexus,3,1
 Politics & Gender,3,2
-Socius: Sociological Research for a Dynamic World,3,2
 "The Journal of Race, Ethnicity, and Politics",3,2
 Transportation Research Part A: Policy and Practice,3,3
 American Politics Research,2,2
@@ -79,6 +83,8 @@ Armed Forces & Society,2,1
 Energy Policy,2,1
 Environmental Politics,2,2
 Environmental Research Communications,2,1
+European Political Science Review,2,2
+Forest Policy and Economics,2,1
 Frontiers in Political Science,2,2
 "Information, Communication & Society",2,1
 International Public Management Journal,2,2
@@ -86,14 +92,14 @@ Journal of Choice Modelling,2,2
 Journal of Law & Empirical Analysis,2,1
 Medical Decision Making,2,1
 Nature Medicine,2,1
-Public Administration Review,2,2
+People and Nature,2,2
 Public Management Review,2,2
 Q Open,2,2
+Regulation & Governance,2,2
 Review of Economics and Statistics,2,2
 Social Psychology Quarterly,2,1
 Sociological Science,2,2
 Transportation Research Part D: Transport and Environment,2,2
-World Politics,2,2
 npj Vaccines,2,2
 Acta Sociologica,1,1
 Agribusiness,1,1
@@ -115,13 +121,13 @@ Communication Research Reports,1,1
 Demographic Research,1,1
 Digital Journalism,1,1
 Early Childhood Research Quarterly,1,1
+Ecology and Society,1,1
 Energy Research & Social Science,1,1
+Environment and Security,1,1
 Environmental Sociology,1,1
 Environmental and Resource Economics,1,1
 European Journal of Teacher Education,1,1
-European Political Science Review,1,1
 European Sociological Review,1,1
-Forest Policy and Economics,1,1
 Frontiers in Artificial Intelligence,1,1
 Frontiers in Education,1,1
 Frontiers in Marine Science,1,1
@@ -137,6 +143,7 @@ International Studies Perspectives,1,1
 Italian Political Science Review/Rivista Italiana di Scienza Politica,1,1
 JOURNAL OF SUSTAINABILITY SCIENCE AND MANAGEMENT,1,1
 Journal for Nature Conservation,1,1
+Journal of Applied Econometrics,1,1
 Journal of Asian Public Policy,1,1
 Journal of Behavioral Public Administration,1,1
 Journal of Business Ethics,1,1
@@ -146,6 +153,7 @@ Journal of East Asian Studies,1,1
 Journal of Environmental Management,1,1
 Journal of European Social Policy,1,1
 Journal of Family Research,1,1
+Journal of Information Policy,1,1
 Journal of Risk Research,1,1
 Journal of Studies on Alcohol and Drugs,1,1
 Journal of the Agricultural and Applied Economics Association,1,1
@@ -158,7 +166,6 @@ Neuroethics,1,1
 Ocean & Coastal Management,1,1
 Oxford Bulletin of Economics and Statistics,1,1
 PLOS One,1,1
-People and Nature,1,1
 Policy & Internet,1,1
 Policy Studies Journal,1,1
 Politica,1,1
@@ -168,10 +175,7 @@ Proceedings of the Royal Society B: Biological Sciences,1,1
 Public Health,1,1
 Public Performance & Management Review,1,1
 Public Policy and Administration,1,1
-Regional & Federal Studies,1,1
-Regulation & Governance,1,1
 River Research and Applications,1,1
-Scientific Data,1,1
 Social Forces,1,1
 Social Indicators Research,1,1
 Socio-Economic Review,1,1

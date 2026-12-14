@@ -40,7 +40,7 @@ REPO <- c("10.7910"  = "Harvard Dataverse",
           "10.5061"  = "Dryad")
 bib[, doi_data := trimws(doi_data)]
 bib[, doi_paper := trimws(doi_paper)]
-bib[doi_paper == "", doi_paper := NA_character_]   # 90 tables are data-only deposits with no paper
+bib[doi_paper %in% c("", "NA"), doi_paper := NA_character_]   # data-only deposits with no paper
 bib[, prefix := sub("^(10\\.[0-9]+)/.*", "\\1", doi_data)]
 bib[, repository := REPO[prefix]]
 if (anyNA(bib$repository)) {
@@ -71,14 +71,13 @@ fwrite(lic_by_repo, file.path(OUT, "licenses_by_repository.csv"))
 # 3. Journals and years, from Crossref on the paper DOI (cached).
 # ------------------------------------------------------------------------------
 cr_file <- file.path(META_DIR, "crossref.csv")
-cr <- if (file.exists(cr_file)) fread(cr_file) else
+cr <- if (file.exists(cr_file)) fread(cr_file)[!is.na(doi_paper) & !doi_paper %in% c("", "NA")] else
   data.table(doi_paper = character(), journal = character(), year = integer(), type = character())
 if (Sys.getenv("CROSSREF", "1") == "1") {
   todo <- setdiff(unique(na.omit(bib$doi_paper)), cr$doi_paper)
   message("Crossref: ", length(todo), " DOIs to look up")
   for (d in todo) {
-    j <- tryCatch(fromJSON(paste0("https://api.crossref.org/works/", URLencode(d, reserved = TRUE),
-                                  "?mailto=ben.domingue@gmail.com"))$message,
+    j <- tryCatch(fromJSON(paste0("https://api.crossref.org/works/", URLencode(d, reserved = TRUE)))$message,
                   error = function(e) NULL)
     cr <- rbind(cr, data.table(
       doi_paper = d,
@@ -223,7 +222,7 @@ p_all <- (hist_log("n_respondents", "A\\quad Respondents per table", NULL) +
           bar_count("n_tasks", "B\\quad Tasks per respondent", NULL, cap = 15)) /
          (bar_count("n_profiles", "C\\quad Profiles per task", NULL) +
           bar_count("n_attributes", "D\\quad Attributes per profile", NULL, cap = 15))
-save_fig(p_all, "design_panel", w = 7, h = 4.6)
+save_fig(p_all, "design_panel", w = 7, h = 3.6)
 
 # ------------------------------------------------------------------------------
 # 6. LaTeX versions of the tables (booktabs), one file per table.
