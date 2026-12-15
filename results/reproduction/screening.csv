@@ -1,0 +1,61 @@
+rank,set,tables,decision,reason_code
+1,anchor,hainmueller_2014_candidate; hainmueller_2014_immigrant,excluded,2
+2,anchor,bansak_2016_asylum,included,""
+3,anchor,bansak_2019_satisficing_candidates_ssi; bansak_2019_satisficing_hotels,included,""
+4,anchor,horiuchi_2018_japan_manifestos,excluded,2
+5,anchor,hainmueller_2015_natur_forced; hainmueller_2015_natur_paired; hainmueller_2015_natur_paired_vignette; hainmueller_2015_natur_single; hainmueller_2015_natur_single_vignette; hainmueller_2015_natur_students,unavailable,t
+6,anchor,kreps_2020_covid_vaccine,included,""
+7,random,yang_2026_candidate_posts,excluded,2
+8,random,ornelasherrera_2023_circular_farming,included,""
+9,random,donnaloja_2022_citizenship,excluded,2
+10,random,zhu_2023_corruption_competence,included,""
+11,random,nukui_2025_female_successors,included,""
+12,random,yang_2025_nigeria_tax_health,included,""
+13,random,oluocharidi_2020_nairobi,included,""
+14,random,marble_2025_run_for_office,included,""
+15,random,bechard_2024_bond_referendums,included,""
+16,random,krakowski_2023_informal_justice; krakowski_2023_violence,included,""
+17,random,bergquist_2020_gnd_energy; bergquist_2020_gnd_social,included,""
+18,random,wrona_2025_teacher_jobs,included,""
+19,random,bechtel_2022_disaster_relief,included,""
+20,random,chauchard_2019_wealth_accumulation,excluded,2
+21,random,vanlit_2025_democratic_defence,excluded,3
+22,random,hutchinson_2023_household_arrangements,excluded,2
+23,random,tyllianakis_2025_agri_schemes_uk,included,""
+24,random,lee_2025_constituent_feedback,included,""
+25,random,turnbulldugarte_2025_dating_spain; turnbulldugarte_2025_dating_uk,excluded,2
+26,random,doidge_2019_vet_antimicrobials,included,""
+27,random,ohmura_2022_covid_vaccination_lucid; ohmura_2022_covid_vaccination_ycs,excluded,2
+28,random,pardosprado_2026_nhs_tax,excluded,2
+29,random,leal_2022_cyber_attribution,included,""
+30,random,forster_2024_hiring_vignettes,included,""
+31,random,conroykrutz_2025_media_restrictions,excluded,2
+32,random,schroeder_2025_vp_nominee,included,""
+33,random,nyholt_2024_local_candidates,excluded,2
+34,random,donnaloja_2023_birthright_citizenship,included,""
+35,random,gift_2025_speech_scandals,excluded,3
+36,random,yamao_2025_iraq_psl_amendment,excluded,1
+37,random,elmendorf_2024_housing_platforms,excluded,2
+38,random,findrik_2026_bioplastic_packaging,excluded,1
+39,random,miwa_2023_policy_positions,excluded,2
+40,random,guidi_2026_fdi_france; guidi_2026_fdi_germany; guidi_2026_fdi_italy,included,""
+41,random,berntzen_2025_political_violence,included,""
+42,random,brazzill_2020_social_investment,excluded,2
+43,random,miller_2024_backsliding_travel,included,""
+44,random,heinzel_2024_world_bank_dpl,included,""
+45,random,dufresne_2026_immigrant_drivers,included,""
+46,random,carlson_2023_free_expression,included,""
+47,random,wakefield_2025_latino_appeals,excluded,2
+48,random,kodapanakkal_2020_banking; kodapanakkal_2020_citizen_scores; kodapanakkal_2020_crime_prevention; kodapanakkal_2020_employment; kodapanakkal_2020_healthcare; kodapanakkal_2020_investigations,included,""
+49,random,heinzel_2024_aid_reforms; heinzel_2024_aid_transparency,excluded,2
+50,random,gereke_2023_trust; gereke_2023_trustworthiness,included,""
+51,random,rogowski_2021_court_nominees,excluded,2
+52,random,ono_2020_gender_stereotypes,excluded,2
+53,random,mares_2020_lesser_evil,included,""
+54,random,heinrich_2020_nasty_aid,excluded,2
+55,random,becker_2026_housing_text,included,""
+56,random,umit_2022_wind_turbines,included,""
+57,random,kiratli_2024_intervention_turkey; kiratli_2024_intervention_us,included,""
+58,random,dur_2023_trade_agreement_groups,included,""
+59,random,rodon_2020_fair_redistribution,included,""
+60,random,caton_2025_sanction_vignettes,included,""

@@ -1,0 +1,66 @@
+rank,step,n_targets,n_estimated,exact,close,discrepant,share_ok,share_ok_strict,cause_categories,set,tables,article_ref,deposit_class
+2,1,56,56,56,0,0,1,1,"",anchor,bansak_2016_asylum,"Bansak, Hainmueller & Hangartner 2016 Science 354(6309)",reproduced
+2,2,54,54,27,5,22,0.593,0.519,analysis,anchor,bansak_2016_asylum,"Bansak, Hainmueller & Hangartner 2016 Science 354(6309)",not reproduced
+3,1,50,50,50,0,0,1,1,"",anchor,bansak_2019_satisficing_candidates_ssi; bansak_2019_satisficing_hotels,"Bansak, Hainmueller, Hopkins & Yamamoto 2021 (online 2019) Political Science Research and Methods 9(1)",reproduced
+3,2,50,50,50,0,0,1,1,"",anchor,bansak_2019_satisficing_candidates_ssi; bansak_2019_satisficing_hotels,"Bansak, Hainmueller, Hopkins & Yamamoto 2021 (online 2019) Political Science Research and Methods 9(1)",reproduced
+6,1,11,11,10,0,1,0.909,0.545,source,anchor,kreps_2020_covid_vaccine,"Kreps, Prasad, Brownstein, Hswen, Garibaldi, Zhang, Kriner 2020 JAMA Network Open",mostly
+6,2,11,11,10,0,1,0.909,0.545,source,anchor,kreps_2020_covid_vaccine,"Kreps, Prasad, Brownstein, Hswen, Garibaldi, Zhang, Kriner 2020 JAMA Network Open",mostly
+8,1,54,54,0,0,54,0,0,analysis;harmonization,random,ornelasherrera_2023_circular_farming,"Ornelas Herrera, Baba, Kallas, Meers, Michels et al. 2025 Agricultural and Food Economics 13:7",not reproduced
+10,1,16,16,16,0,0,1,1,"",random,zhu_2023_corruption_competence,Zhu & Yang 2023 Political Science Research and Methods,reproduced
+10,2,16,16,16,0,0,1,1,"",random,zhu_2023_corruption_competence,Zhu & Yang 2023 Political Science Research and Methods,reproduced
+11,1,2,2,2,0,0,1,1,"",random,nukui_2025_female_successors,"Nukui, Miwa & Ono 2025 Electoral Studies",reproduced
+11,2,2,2,0,0,2,0,0,analysis,random,nukui_2025_female_successors,"Nukui, Miwa & Ono 2025 Electoral Studies",not reproduced
+12,1,11,11,11,0,0,1,0.909,"",random,yang_2025_nigeria_tax_health,"Moerenhout, Orgeira Pillai & Yang 2025 Journal of Public Policy",reproduced
+12,2,11,11,0,0,11,0,0,analysis,random,yang_2025_nigeria_tax_health,"Moerenhout, Orgeira Pillai & Yang 2025 Journal of Public Policy",not reproduced
+13,1,7,7,1,4,2,0.714,0.714,analysis;source,random,oluocharidi_2020_nairobi,"Oluoch-Aridi, Adam, Wafula & Kokwaro 2020 PLOS ONE",not reproduced
+14,1,9,9,3,6,0,1,1,"",random,marble_2025_run_for_office,"Marble, Lee & Bram 2025 Political Behavior",reproduced
+14,2,9,9,0,1,8,0.111,0.111,analysis,random,marble_2025_run_for_office,"Marble, Lee & Bram 2025 Political Behavior",not reproduced
+15,1,10,10,0,8,2,0.8,0.7,analysis,random,bechard_2024_bond_referendums,"Bechard, Lang & Pearson-Merkowitz 2024 State Politics & Policy Quarterly",mostly
+15,2,6,6,0,1,5,0.167,0.167,analysis,random,bechard_2024_bond_referendums,"Bechard, Lang & Pearson-Merkowitz 2024 State Politics & Policy Quarterly",not reproduced
+16,1,12,12,5,7,0,1,1,"",random,krakowski_2023_informal_justice; krakowski_2023_violence,Krakowski & Kursani 2023 Journal of Experimental Political Science,reproduced
+16,2,12,12,5,7,0,1,1,"",random,krakowski_2023_informal_justice; krakowski_2023_violence,Krakowski & Kursani 2023 Journal of Experimental Political Science,reproduced
+17,1,22,22,22,0,0,1,1,"",random,bergquist_2020_gnd_energy; bergquist_2020_gnd_social,"Bergquist, Mildenberger & Stokes 2020 Environmental Research Letters",reproduced
+17,2,19,19,0,8,11,0.421,0.421,analysis,random,bergquist_2020_gnd_energy; bergquist_2020_gnd_social,"Bergquist, Mildenberger & Stokes 2020 Environmental Research Letters",not reproduced
+18,1,44,15,0,1,14,0.067,0.067,analysis,random,wrona_2025_teacher_jobs,"Wrona, Gajderowicz & Jakubowski 2025 European Journal of Teacher Education",not reproduced
+19,1,15,15,15,0,0,1,1,"",random,bechtel_2022_disaster_relief,Bechtel & Mannino 2022 Political Science Research and Methods,reproduced
+19,2,15,15,0,12,3,0.8,0.8,analysis,random,bechtel_2022_disaster_relief,Bechtel & Mannino 2022 Political Science Research and Methods,mostly
+23,1,25,25,0,6,19,0.24,0.24,analysis,random,tyllianakis_2025_agri_schemes_uk,"Tyllianakis, Will, Vaclavik & Ziv 2025 Journal for Nature Conservation",not reproduced
+24,1,7,7,7,0,0,1,1,"",random,lee_2025_constituent_feedback,"Lee, Chen, Marble & Bram 2025 Public Opinion Quarterly",reproduced
+24,2,7,7,0,2,5,0.286,0.286,analysis,random,lee_2025_constituent_feedback,"Lee, Chen, Marble & Bram 2025 Public Opinion Quarterly",not reproduced
+26,1,35,35,34,0,1,0.971,0.971,analysis,random,doidge_2019_vet_antimicrobials,"Doidge, Hudson, Lovatt & Kaler 2019 PLOS ONE",mostly
+26,2,20,20,0,8,12,0.4,0.4,analysis,random,doidge_2019_vet_antimicrobials,"Doidge, Hudson, Lovatt & Kaler 2019 PLOS ONE",not reproduced
+29,1,38,38,37,1,0,1,1,"",random,leal_2022_cyber_attribution,Leal & Musgrave 2022 Foreign Policy Analysis,reproduced
+29,2,28,28,1,21,6,0.786,0.786,analysis,random,leal_2022_cyber_attribution,Leal & Musgrave 2022 Foreign Policy Analysis,not reproduced
+30,1,13,13,13,0,0,1,1,"",random,forster_2024_hiring_vignettes,Forster & Neugebauer 2024 Sociological Science,reproduced
+30,2,8,8,6,2,0,1,1,"",random,forster_2024_hiring_vignettes,Forster & Neugebauer 2024 Sociological Science,reproduced
+32,1,17,17,13,3,1,0.941,0.941,source,random,schroeder_2025_vp_nominee,"Schroeder & Campos 2025 Politics, Groups, and Identities",mostly
+32,2,17,17,13,3,1,0.941,0.941,source,random,schroeder_2025_vp_nominee,"Schroeder & Campos 2025 Politics, Groups, and Identities",mostly
+34,1,24,24,24,0,0,1,0.875,"",random,donnaloja_2023_birthright_citizenship,Donnaloja & Vink 2023 Journal of Ethnic and Migration Studies,reproduced
+34,2,24,24,3,10,11,0.542,0.5,analysis,random,donnaloja_2023_birthright_citizenship,Donnaloja & Vink 2023 Journal of Ethnic and Migration Studies,not reproduced
+40,1,27,27,27,0,0,1,1,"",random,guidi_2026_fdi_france; guidi_2026_fdi_germany; guidi_2026_fdi_italy,"Guidi, Moro & Poletti 2026 Business and Politics",reproduced
+40,2,27,27,27,0,0,1,1,"",random,guidi_2026_fdi_france; guidi_2026_fdi_germany; guidi_2026_fdi_italy,"Guidi, Moro & Poletti 2026 Business and Politics",reproduced
+41,1,6,6,6,0,0,1,1,"",random,berntzen_2025_political_violence,"Berntzen, Cappelen, Mason & Midtbo 2026 Public Opinion Quarterly",reproduced
+43,1,20,20,20,0,0,1,0.6,"",random,miller_2024_backsliding_travel,Miller & Smith 2024 Journal of Experimental Political Science,reproduced
+43,2,20,20,20,0,0,1,0.6,"",random,miller_2024_backsliding_travel,Miller & Smith 2024 Journal of Experimental Political Science,reproduced
+44,1,18,18,6,12,0,1,1,"",random,heinzel_2024_world_bank_dpl,"Heinzel, Weaver & Jorgensen 2025 (online 2024) American Political Science Review",reproduced
+44,2,18,18,0,5,13,0.278,0.278,analysis,random,heinzel_2024_world_bank_dpl,"Heinzel, Weaver & Jorgensen 2025 (online 2024) American Political Science Review",not reproduced
+45,1,6,6,6,0,0,1,1,"",random,dufresne_2026_immigrant_drivers,"Dufresne, Matsubayashi & Turgeon 2026 SSRN working paper",reproduced
+46,1,10,10,7,1,2,0.8,0.8,analysis,random,carlson_2023_free_expression,Carlson & Settle 2023 PS: Political Science & Politics,mostly
+46,2,10,10,7,1,2,0.8,0.8,analysis,random,carlson_2023_free_expression,Carlson & Settle 2023 PS: Political Science & Politics,mostly
+48,1,6,6,5,0,1,0.833,0.833,source,random,kodapanakkal_2020_banking; kodapanakkal_2020_citizen_scores; kodapanakkal_2020_crime_prevention; kodapanakkal_2020_employment; kodapanakkal_2020_healthcare; kodapanakkal_2020_investigations,"Kodapanakkal, Brandt, Kogler & van Beest 2020 Computers in Human Behavior",mostly
+48,2,6,6,5,0,1,0.833,0.833,source,random,kodapanakkal_2020_banking; kodapanakkal_2020_citizen_scores; kodapanakkal_2020_crime_prevention; kodapanakkal_2020_employment; kodapanakkal_2020_healthcare; kodapanakkal_2020_investigations,"Kodapanakkal, Brandt, Kogler & van Beest 2020 Computers in Human Behavior",mostly
+50,1,10,10,10,0,0,1,1,"",random,gereke_2023_trust; gereke_2023_trustworthiness,Gereke & Ruedin 2023 Socius,reproduced
+50,2,10,10,10,0,0,1,1,"",random,gereke_2023_trust; gereke_2023_trustworthiness,Gereke & Ruedin 2023 Socius,reproduced
+53,1,11,11,10,1,0,1,1,"",random,mares_2020_lesser_evil,Mares & Visconti 2020 PSRM,reproduced
+53,2,11,11,10,1,0,1,1,"",random,mares_2020_lesser_evil,Mares & Visconti 2020 PSRM,reproduced
+55,1,4,4,4,0,0,1,1,"",random,becker_2026_housing_text,Becker 2026 PSRM,reproduced
+55,2,4,4,3,1,0,1,1,"",random,becker_2026_housing_text,Becker 2026 PSRM,reproduced
+56,1,3,3,3,0,0,1,1,"",random,umit_2022_wind_turbines,Umit & Schaffer 2022 Swiss Political Science Review,reproduced
+56,2,3,3,3,0,0,1,1,"",random,umit_2022_wind_turbines,Umit & Schaffer 2022 Swiss Political Science Review,reproduced
+57,1,19,19,19,0,0,1,0.368,"",random,kiratli_2024_intervention_turkey; kiratli_2024_intervention_us,Kiratli 2024 Political Behavior,reproduced
+57,2,19,19,8,9,2,0.895,0.368,analysis,random,kiratli_2024_intervention_turkey; kiratli_2024_intervention_us,Kiratli 2024 Political Behavior,mostly
+58,1,4,4,4,0,0,1,1,"",random,dur_2023_trade_agreement_groups,"Dür, Huber, Mateo & Spilker 2023 Interest Groups & Advocacy",reproduced
+58,2,4,4,4,0,0,1,1,"",random,dur_2023_trade_agreement_groups,"Dür, Huber, Mateo & Spilker 2023 Interest Groups & Advocacy",reproduced
+59,1,12,12,2,10,0,1,1,"",random,rodon_2020_fair_redistribution,Rodon & Sanjaume-Calvet 2020 Journal of Politics,reproduced
+59,2,12,12,2,10,0,1,1,"",random,rodon_2020_fair_redistribution,Rodon & Sanjaume-Calvet 2020 Journal of Politics,reproduced
+60,1,7,7,7,0,0,1,1,"",random,caton_2025_sanction_vignettes,Caton & Webb 2025 International Interactions,reproduced

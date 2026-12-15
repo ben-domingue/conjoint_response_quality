@@ -1,0 +1,1095 @@
+target_id,step,cause,category
+002-001,1,,
+002-002,1,,
+002-003,1,,
+002-004,1,,
+002-005,1,,
+002-006,1,,
+002-007,1,,
+002-008,1,,
+002-009,1,,
+002-010,1,,
+002-011,1,,
+002-012,1,,
+002-013,1,,
+002-014,1,,
+002-015,1,,
+002-016,1,,
+002-017,1,,
+002-018,1,,
+002-019,1,,
+002-020,1,,
+002-021,1,,
+002-022,1,,
+002-023,1,,
+002-024,1,,
+002-025,1,,
+002-026,1,,
+002-027,1,,
+002-028,1,,
+002-029,1,,
+002-030,1,,
+002-031,1,,
+002-032,1,,
+002-033,1,,
+002-034,1,,
+002-035,1,,
+002-036,1,,
+002-037,1,,
+002-038,1,,
+002-039,1,,
+002-040,1,,
+002-041,1,,
+002-042,1,,
+002-043,1,,
+002-044,1,,
+002-045,1,,
+002-046,1,,
+002-047,1,,
+002-048,1,,
+002-049,1,,
+002-050,1,,
+002-051,1,,
+002-052,1,,
+002-053,1,,
+002-054,1,,
+002-055,1,,
+002-056,1,,
+002-002,2,analysis,analysis
+002-003,2,analysis,analysis
+002-004,2,analysis,analysis
+002-005,2,analysis,analysis
+002-006,2,analysis,analysis
+002-007,2,analysis,analysis
+002-008,2,analysis,analysis
+002-009,2,analysis,analysis
+002-010,2,analysis,analysis
+002-011,2,analysis,analysis
+002-012,2,analysis,analysis
+002-013,2,analysis,analysis
+002-014,2,analysis,analysis
+002-015,2,analysis,analysis
+002-016,2,analysis,analysis
+002-017,2,analysis,analysis
+002-018,2,analysis,analysis
+002-019,2,analysis,analysis
+002-020,2,analysis,analysis
+002-021,2,analysis,analysis
+002-022,2,analysis,analysis
+002-023,2,analysis,analysis
+002-024,2,analysis,analysis
+002-025,2,analysis,analysis
+002-026,2,analysis,analysis
+002-027,2,analysis,analysis
+002-028,2,analysis,analysis
+002-030,2,,
+002-031,2,,
+002-032,2,,
+002-033,2,,
+002-034,2,,
+002-035,2,,
+002-036,2,,
+002-037,2,,
+002-038,2,,
+002-039,2,,
+002-040,2,,
+002-041,2,,
+002-042,2,,
+002-043,2,,
+002-044,2,,
+002-045,2,,
+002-046,2,,
+002-047,2,,
+002-048,2,,
+002-049,2,,
+002-050,2,,
+002-051,2,,
+002-052,2,,
+002-053,2,,
+002-054,2,,
+002-055,2,,
+002-056,2,,
+003-001,1,,
+003-002,1,,
+003-003,1,,
+003-004,1,,
+003-005,1,,
+003-006,1,,
+003-007,1,,
+003-008,1,,
+003-009,1,,
+003-010,1,,
+003-011,1,,
+003-012,1,,
+003-013,1,,
+003-014,1,,
+003-015,1,,
+003-016,1,,
+003-017,1,,
+003-018,1,,
+003-019,1,,
+003-020,1,,
+003-021,1,,
+003-022,1,,
+003-023,1,,
+003-024,1,,
+003-025,1,,
+003-026,1,,
+003-027,1,,
+003-028,1,,
+003-029,1,,
+003-030,1,,
+003-031,1,,
+003-032,1,,
+003-033,1,,
+003-034,1,,
+003-035,1,,
+003-036,1,,
+003-037,1,,
+003-038,1,,
+003-039,1,,
+003-040,1,,
+003-041,1,,
+003-042,1,,
+003-043,1,,
+003-044,1,,
+003-045,1,,
+003-046,1,,
+003-047,1,,
+003-048,1,,
+003-049,1,,
+003-050,1,,
+003-001,2,,
+003-002,2,,
+003-003,2,,
+003-004,2,,
+003-005,2,,
+003-006,2,,
+003-007,2,,
+003-008,2,,
+003-009,2,,
+003-010,2,,
+003-011,2,,
+003-012,2,,
+003-013,2,,
+003-014,2,,
+003-015,2,,
+003-016,2,,
+003-017,2,,
+003-018,2,,
+003-019,2,,
+003-020,2,,
+003-021,2,,
+003-022,2,,
+003-023,2,,
+003-024,2,,
+003-025,2,,
+003-026,2,,
+003-027,2,,
+003-028,2,,
+003-029,2,,
+003-030,2,,
+003-031,2,,
+003-032,2,,
+003-033,2,,
+003-034,2,,
+003-035,2,,
+003-036,2,,
+003-037,2,,
+003-038,2,,
+003-039,2,,
+003-040,2,,
+003-041,2,,
+003-042,2,,
+003-043,2,,
+003-044,2,,
+003-045,2,,
+003-046,2,,
+003-047,2,,
+003-048,2,,
+003-049,2,,
+003-050,2,,
+006-001,1,rounding: printed estimate and CI reproduce at printed decimals,source
+006-002,1,rounding: printed estimate and CI reproduce at printed decimals,source
+006-003,1,rounding: printed estimate and CI reproduce at printed decimals,source
+006-004,1,rounding: printed estimate and CI reproduce at printed decimals,source
+006-005,1,rounding: printed estimate and CI reproduce at printed decimals,source
+006-006,1,rounding: printed estimate and CI reproduce at printed decimals,source
+006-007,1,rounding: printed estimate and CI reproduce at printed decimals,source
+006-008,1,rounding: printed estimate and CI reproduce at printed decimals,source
+006-009,1,,
+006-010,1,,
+006-011,1,,
+006-001,2,rounding: printed estimate and CI reproduce at printed decimals,source
+006-002,2,rounding: printed estimate and CI reproduce at printed decimals,source
+006-003,2,rounding: printed estimate and CI reproduce at printed decimals,source
+006-004,2,rounding: printed estimate and CI reproduce at printed decimals,source
+006-005,2,rounding: printed estimate and CI reproduce at printed decimals,source
+006-006,2,rounding: printed estimate and CI reproduce at printed decimals,source
+006-007,2,rounding: printed estimate and CI reproduce at printed decimals,source
+006-008,2,rounding: printed estimate and CI reproduce at printed decimals,source
+006-009,2,,
+006-010,2,,
+006-011,2,,
+008-001,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-002,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-003,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-004,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-005,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-006,1,"analysis: RPL spec (cross-price terms, draws, panel) not recoverable; published LL better",analysis
+008-007,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-008,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-009,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-010,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-011,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-012,1,"analysis: RPL spec (cross-price terms, draws, panel) not recoverable; published LL better",analysis
+008-013,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-014,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-015,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-016,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-017,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-018,1,"analysis: RPL spec (cross-price terms, draws, panel) not recoverable; published LL better",analysis
+008-019,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-020,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-021,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-022,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-023,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-024,1,"analysis: RPL spec (cross-price terms, draws, panel) not recoverable; published LL better",analysis
+008-025,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-026,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-027,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-028,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-029,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-030,1,"analysis: RPL spec (cross-price terms, draws, panel) not recoverable; published LL better",analysis
+008-031,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-032,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-033,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-034,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-035,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-036,1,"analysis: RPL spec (cross-price terms, draws, panel) not recoverable; published LL better",analysis
+008-037,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-038,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-039,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-040,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-041,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-042,1,"analysis: RPL spec (cross-price terms, draws, panel) not recoverable; published LL better",analysis
+008-043,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-044,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-045,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-046,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-047,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-048,1,"analysis: RPL spec (cross-price terms, draws, panel) not recoverable; published LL better",analysis
+008-049,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-050,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-051,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-052,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-053,1,harmonization+analysis: IRW prices are Belgium's (rebuilt by rank); RPL spec not recoverable,harmonization;analysis
+008-054,1,"analysis: RPL spec (cross-price terms, draws, panel) not recoverable; published LL better",analysis
+010-001,1,,
+010-001,2,,
+010-002,1,,
+010-002,2,,
+010-003,1,,
+010-003,2,,
+010-004,1,,
+010-004,2,,
+010-005,1,,
+010-005,2,,
+010-006,1,,
+010-006,2,,
+010-007,1,,
+010-007,2,,
+010-008,1,,
+010-008,2,,
+010-009,1,,
+010-009,2,,
+010-010,1,,
+010-010,2,,
+010-011,1,,
+010-011,2,,
+010-012,1,,
+010-012,2,,
+010-013,1,,
+010-013,2,,
+010-014,1,,
+010-014,2,,
+010-015,1,,
+010-015,2,,
+010-016,1,,
+010-016,2,,
+011-001,1,,
+011-002,1,,
+011-001,2,analysis,analysis
+011-002,2,analysis,analysis
+012-001,1,rounding: printed coef and se reproduce at 2 dp,source
+012-002,1,rounding: printed coef and se reproduce at 2 dp,source
+012-003,1,rounding: printed coef and se reproduce at 2 dp,source
+012-004,1,rounding: printed coef and se reproduce at 2 dp,source
+012-005,1,rounding: printed coef and se reproduce at 2 dp,source
+012-006,1,rounding: printed coef and se reproduce at 2 dp,source
+012-007,1,rounding: printed coef and se reproduce at 2 dp,source
+012-008,1,rounding: printed coef and se reproduce at 2 dp,source
+012-009,1,rounding: printed coef and se reproduce at 2 dp,source
+012-010,1,rounding: printed coef and se reproduce at 2 dp,source
+012-011,1,rounding: printed coef and se reproduce at 2 dp,source
+012-001,2,analysis: step 2 unweighted; authors use sampling weights,analysis
+012-002,2,analysis: step 2 unweighted; authors use sampling weights,analysis
+012-003,2,analysis: step 2 unweighted; authors use sampling weights,analysis
+012-004,2,analysis: step 2 unweighted; authors use sampling weights,analysis
+012-005,2,analysis: step 2 unweighted; authors use sampling weights,analysis
+012-006,2,analysis: step 2 unweighted; authors use sampling weights,analysis
+012-007,2,analysis: step 2 unweighted; authors use sampling weights,analysis
+012-008,2,analysis: step 2 unweighted; authors use sampling weights,analysis
+012-009,2,analysis: step 2 unweighted; authors use sampling weights,analysis
+012-010,2,analysis: step 2 unweighted; authors use sampling weights,analysis
+012-011,2,analysis: step 2 unweighted; authors use sampling weights,analysis
+013-001,1,source,source
+013-002,1,,
+013-003,1,,
+013-004,1,,
+013-005,1,,
+013-006,1,,
+013-007,1,analysis,analysis
+014-001,1,,
+014-002,1,,
+014-003,1,,
+014-004,1,,
+014-005,1,,
+014-006,1,,
+014-007,1,,
+014-008,1,,
+014-009,1,,
+014-001,2,analysis,analysis
+014-002,2,analysis,analysis
+014-003,2,analysis,analysis
+014-004,2,analysis,analysis
+014-005,2,,
+014-006,2,analysis,analysis
+014-007,2,analysis,analysis
+014-008,2,analysis,analysis
+014-009,2,analysis,analysis
+015-001,1,,
+015-002,1,analysis,analysis
+015-003,1,,
+015-004,1,,
+015-005,1,,
+015-006,1,,
+015-007,1,analysis,analysis
+015-008,1,,
+015-009,1,,
+015-010,1,,
+015-001,2,,
+015-002,2,analysis,analysis
+015-005,2,analysis,analysis
+015-006,2,analysis,analysis
+015-007,2,analysis,analysis
+015-008,2,analysis,analysis
+016-001,1,,
+016-002,1,,
+016-003,1,,
+016-004,1,,
+016-005,1,,
+016-006,1,,
+016-007,1,,
+016-008,1,,
+016-009,1,,
+016-010,1,,
+016-011,1,,
+016-012,1,,
+016-001,2,,
+016-002,2,,
+016-003,2,,
+016-004,2,,
+016-005,2,,
+016-006,2,,
+016-007,2,,
+016-008,2,,
+016-009,2,,
+016-010,2,,
+016-011,2,,
+016-012,2,,
+017-001,1,,
+017-002,1,,
+017-003,1,,
+017-004,1,,
+017-005,1,,
+017-006,1,,
+017-007,1,,
+017-008,1,,
+017-009,1,,
+017-010,1,,
+017-011,1,,
+017-012,1,,
+017-013,1,,
+017-014,1,,
+017-015,1,,
+017-016,1,,
+017-017,1,,
+017-018,1,,
+017-019,1,,
+017-020,1,,
+017-021,1,,
+017-022,1,,
+017-002,2,analysis,analysis
+017-003,2,analysis,analysis
+017-004,2,analysis,analysis
+017-005,2,analysis,analysis
+017-006,2,analysis,analysis
+017-007,2,analysis,analysis
+017-008,2,analysis,analysis
+017-009,2,analysis,analysis
+017-010,2,analysis,analysis
+017-011,2,analysis,analysis
+017-012,2,analysis,analysis
+017-013,2,analysis,analysis
+017-014,2,analysis,analysis
+017-015,2,analysis,analysis
+017-016,2,analysis,analysis
+017-017,2,analysis,analysis
+017-018,2,analysis,analysis
+017-019,2,analysis,analysis
+017-020,2,analysis,analysis
+018-001,1,analysis,analysis
+018-002,1,analysis,analysis
+018-003,1,analysis,analysis
+018-004,1,analysis,analysis
+018-005,1,analysis,analysis
+018-006,1,analysis,analysis
+018-007,1,analysis,analysis
+018-008,1,analysis,analysis
+018-009,1,analysis,analysis
+018-010,1,analysis,analysis
+018-011,1,analysis,analysis
+018-012,1,analysis,analysis
+018-013,1,analysis,analysis
+018-014,1,analysis,analysis
+018-015,1,analysis,analysis
+018-016,1,analysis,analysis
+018-017,1,analysis,analysis
+018-018,1,analysis,analysis
+018-019,1,analysis,analysis
+018-020,1,analysis,analysis
+018-021,1,analysis,analysis
+018-022,1,analysis,analysis
+018-023,1,analysis,analysis
+018-024,1,analysis,analysis
+018-025,1,analysis,analysis
+018-026,1,analysis,analysis
+018-027,1,analysis,analysis
+018-028,1,analysis,analysis
+018-029,1,analysis,analysis
+018-030,1,analysis,analysis
+018-031,1,analysis,analysis
+018-032,1,analysis,analysis
+018-033,1,analysis,analysis
+018-034,1,analysis,analysis
+018-035,1,analysis,analysis
+018-036,1,analysis,analysis
+018-037,1,analysis,analysis
+018-038,1,analysis,analysis
+018-039,1,analysis,analysis
+018-040,1,analysis,analysis
+018-041,1,analysis,analysis
+018-042,1,analysis,analysis
+018-043,1,analysis,analysis
+018-044,1,analysis,analysis
+019-001,1,,
+019-002,1,,
+019-003,1,,
+019-004,1,,
+019-005,1,,
+019-006,1,,
+019-007,1,,
+019-008,1,,
+019-009,1,,
+019-010,1,,
+019-011,1,,
+019-012,1,,
+019-013,1,,
+019-014,1,,
+019-015,1,,
+019-001,2,,
+019-002,2,,
+019-003,2,,
+019-004,2,,
+019-005,2,,
+019-006,2,,
+019-007,2,,
+019-008,2,,
+019-009,2,analysis,analysis
+019-010,2,,
+019-011,2,analysis,analysis
+019-012,2,,
+019-013,2,,
+019-014,2,,
+019-015,2,analysis,analysis
+023-001,1,,
+023-002,1,analysis,analysis
+023-003,1,,
+023-004,1,analysis,analysis
+023-005,1,,
+023-006,1,analysis,analysis
+023-007,1,,
+023-008,1,analysis,analysis
+023-009,1,analysis,analysis
+023-010,1,analysis,analysis
+023-011,1,analysis,analysis
+023-012,1,analysis,analysis
+023-013,1,,
+023-014,1,analysis,analysis
+023-015,1,analysis,analysis
+023-016,1,analysis,analysis
+023-017,1,analysis,analysis
+023-018,1,analysis,analysis
+023-019,1,analysis,analysis
+023-020,1,analysis,analysis
+023-021,1,analysis,analysis
+023-022,1,analysis,analysis
+023-023,1,analysis,analysis
+023-024,1,,
+023-025,1,analysis,analysis
+024-001,1,,
+024-002,1,,
+024-003,1,,
+024-004,1,,
+024-005,1,,
+024-006,1,,
+024-007,1,,
+024-001,2,analysis,analysis
+024-002,2,analysis,analysis
+024-003,2,analysis,analysis
+024-004,2,analysis,analysis
+024-005,2,analysis,analysis
+024-006,2,analysis,analysis
+024-007,2,analysis,analysis
+026-001,1,,
+026-002,1,,
+026-003,1,,
+026-004,1,,
+026-005,1,,
+026-006,1,,
+026-007,1,,
+026-008,1,,
+026-009,1,,
+026-010,1,,
+026-011,1,,
+026-012,1,,
+026-013,1,,
+026-014,1,,
+026-015,1,,
+026-016,1,,
+026-017,1,,
+026-018,1,,
+026-019,1,,
+026-020,1,,
+026-021,1,,
+026-022,1,,
+026-023,1,,
+026-024,1,,
+026-025,1,,
+026-026,1,,
+026-027,1,,
+026-028,1,,
+026-029,1,,
+026-030,1,,
+026-031,1,,
+026-032,1,,
+026-033,1,,
+026-034,1,,
+026-035,1,analysis,analysis
+026-001,2,,
+026-002,2,analysis,analysis
+026-003,2,analysis,analysis
+026-004,2,analysis,analysis
+026-005,2,analysis,analysis
+026-006,2,analysis,analysis
+026-007,2,,
+026-008,2,,
+026-009,2,,
+026-010,2,analysis,analysis
+026-018,2,analysis,analysis
+026-019,2,analysis,analysis
+026-020,2,analysis,analysis
+026-021,2,analysis,analysis
+026-022,2,analysis,analysis
+026-023,2,analysis,analysis
+026-024,2,,
+026-025,2,,
+026-026,2,,
+026-027,2,,
+029-001,1,,
+029-002,1,,
+029-003,1,,
+029-004,1,,
+029-005,1,,
+029-006,1,,
+029-007,1,,
+029-008,1,,
+029-009,1,,
+029-010,1,,
+029-011,1,,
+029-012,1,,
+029-013,1,,
+029-014,1,,
+029-015,1,,
+029-016,1,,
+029-017,1,,
+029-018,1,,
+029-019,1,,
+029-020,1,,
+029-021,1,,
+029-022,1,,
+029-023,1,,
+029-024,1,,
+029-025,1,,
+029-026,1,,
+029-027,1,,
+029-028,1,,
+029-029,1,,
+029-030,1,,
+029-031,1,,
+029-032,1,,
+029-033,1,,
+029-034,1,,
+029-035,1,,
+029-036,1,,
+029-037,1,,
+029-038,1,,
+029-006,2,,
+029-007,2,,
+029-008,2,,
+029-009,2,,
+029-010,2,analysis,analysis
+029-011,2,,
+029-012,2,analysis,analysis
+029-013,2,,
+029-014,2,,
+029-015,2,,
+029-016,2,,
+029-017,2,analysis,analysis
+029-018,2,,
+029-019,2,,
+029-020,2,,
+029-021,2,,
+029-022,2,,
+029-023,2,,
+029-024,2,,
+029-025,2,,
+029-026,2,,
+029-027,2,,
+029-028,2,,
+029-029,2,,
+029-030,2,,
+029-031,2,analysis,analysis
+029-032,2,analysis,analysis
+029-033,2,analysis,analysis
+030-001,1,,
+030-002,1,,
+030-003,1,,
+030-004,1,,
+030-005,1,,
+030-006,1,,
+030-007,1,,
+030-008,1,,
+030-009,1,,
+030-010,1,,
+030-011,1,,
+030-012,1,,
+030-013,1,,
+030-001,2,,
+030-002,2,,
+030-003,2,,
+030-004,2,,
+030-008,2,,
+030-009,2,,
+030-010,2,,
+030-011,2,,
+032-001,1,,
+032-002,1,,
+032-003,1,,
+032-004,1,,
+032-005,1,,
+032-006,1,,
+032-007,1,,
+032-008,1,,
+032-009,1,source,source
+032-010,1,,
+032-011,1,,
+032-012,1,,
+032-013,1,,
+032-014,1,,
+032-015,1,,
+032-016,1,,
+032-017,1,,
+032-001,2,,
+032-002,2,,
+032-003,2,,
+032-004,2,,
+032-005,2,,
+032-006,2,,
+032-007,2,,
+032-008,2,,
+032-009,2,source,source
+032-010,2,,
+032-011,2,,
+032-012,2,,
+032-013,2,,
+032-014,2,,
+032-015,2,,
+032-016,2,,
+032-017,2,,
+034-001,1,,
+034-002,1,,
+034-003,1,,
+034-004,1,,
+034-005,1,,
+034-006,1,,
+034-007,1,,
+034-008,1,,
+034-009,1,,
+034-010,1,,
+034-011,1,,
+034-012,1,,
+034-013,1,,
+034-014,1,,
+034-015,1,,
+034-016,1,,
+034-017,1,,
+034-018,1,,
+034-019,1,,
+034-020,1,,
+034-021,1,,
+034-022,1,,
+034-023,1,,
+034-024,1,,
+034-001,2,analysis,analysis
+034-002,2,analysis,analysis
+034-003,2,analysis,analysis
+034-004,2,analysis,analysis
+034-005,2,analysis,analysis
+034-006,2,analysis,analysis
+034-007,2,analysis,analysis
+034-008,2,analysis,analysis
+034-009,2,analysis,analysis
+034-010,2,analysis,analysis
+034-011,2,analysis,analysis
+034-012,2,analysis,analysis
+034-013,2,analysis,analysis
+034-014,2,analysis,analysis
+034-015,2,analysis,analysis
+034-016,2,analysis,analysis
+034-017,2,analysis,analysis
+034-018,2,analysis,analysis
+034-019,2,analysis,analysis
+034-020,2,analysis,analysis
+034-021,2,analysis,analysis
+034-022,2,analysis,analysis
+034-023,2,analysis,analysis
+034-024,2,analysis,analysis
+040-001,1,,
+040-002,1,,
+040-003,1,,
+040-004,1,,
+040-005,1,,
+040-006,1,,
+040-007,1,,
+040-008,1,,
+040-009,1,,
+040-001,2,,
+040-002,2,,
+040-003,2,,
+040-004,2,,
+040-005,2,,
+040-006,2,,
+040-007,2,,
+040-008,2,,
+040-009,2,,
+040-010,1,,
+040-011,1,,
+040-012,1,,
+040-013,1,,
+040-014,1,,
+040-015,1,,
+040-016,1,,
+040-017,1,,
+040-018,1,,
+040-010,2,,
+040-011,2,,
+040-012,2,,
+040-013,2,,
+040-014,2,,
+040-015,2,,
+040-016,2,,
+040-017,2,,
+040-018,2,,
+040-019,1,,
+040-020,1,,
+040-021,1,,
+040-022,1,,
+040-023,1,,
+040-024,1,,
+040-025,1,,
+040-026,1,,
+040-027,1,,
+040-019,2,,
+040-020,2,,
+040-021,2,,
+040-022,2,,
+040-023,2,,
+040-024,2,,
+040-025,2,,
+040-026,2,,
+040-027,2,,
+041-001,1,,
+041-002,1,,
+041-003,1,,
+041-004,1,,
+041-005,1,,
+041-006,1,,
+043-001,1,,
+043-002,1,,
+043-003,1,,
+043-004,1,,
+043-005,1,,
+043-006,1,,
+043-007,1,,
+043-008,1,,
+043-009,1,,
+043-010,1,,
+043-011,1,,
+043-012,1,,
+043-013,1,,
+043-014,1,,
+043-015,1,,
+043-016,1,,
+043-017,1,,
+043-018,1,,
+043-019,1,,
+043-020,1,,
+043-001,2,,
+043-002,2,,
+043-003,2,,
+043-004,2,,
+043-005,2,,
+043-006,2,,
+043-007,2,,
+043-008,2,,
+043-009,2,,
+043-010,2,,
+043-011,2,,
+043-012,2,,
+043-013,2,,
+043-014,2,,
+043-015,2,,
+043-016,2,,
+043-017,2,,
+043-018,2,,
+043-019,2,,
+043-020,2,,
+044-001,1,,
+044-002,1,,
+044-003,1,source,source
+044-004,1,source,source
+044-005,1,source,source
+044-006,1,,
+044-007,1,,
+044-008,1,source,source
+044-009,1,,
+044-010,1,source,source
+044-011,1,source,source
+044-012,1,source,source
+044-013,1,,
+044-014,1,source,source
+044-015,1,source,source
+044-016,1,source,source
+044-017,1,source,source
+044-018,1,source,source
+044-001,2,analysis: published model is weighted (pw weights_final),analysis
+044-002,2,analysis: published model is weighted (pw weights_final),analysis
+044-003,2,analysis: published model is weighted (pw weights_final),analysis
+044-004,2,analysis: published model is weighted (pw weights_final),analysis
+044-005,2,analysis: published model is weighted (pw weights_final),analysis
+044-006,2,analysis: published model is weighted (pw weights_final),analysis
+044-007,2,analysis: published model is weighted (pw weights_final),analysis
+044-008,2,analysis: published model is weighted (pw weights_final),analysis
+044-009,2,analysis: published model is weighted (pw weights_final),analysis
+044-010,2,analysis: published model is weighted (pw weights_final),analysis
+044-011,2,analysis: published model is weighted (pw weights_final),analysis
+044-012,2,analysis: published model is weighted (pw weights_final),analysis
+044-013,2,analysis: published model is weighted (pw weights_final),analysis
+044-014,2,analysis: published model is weighted (pw weights_final),analysis
+044-015,2,analysis: published model is weighted (pw weights_final),analysis
+044-016,2,analysis: published model is weighted (pw weights_final),analysis
+044-017,2,analysis: published model is weighted (pw weights_final),analysis
+044-018,2,analysis: published model is weighted (pw weights_final),analysis
+045-001,1,,
+045-002,1,,
+045-003,1,,
+045-004,1,,
+045-005,1,,
+045-006,1,,
+046-001,1,,
+046-002,1,,
+046-003,1,,
+046-004,1,,
+046-005,1,,
+046-006,1,,
+046-007,1,,
+046-008,1,,
+046-009,1,analysis,analysis
+046-010,1,analysis,analysis
+046-001,2,,
+046-002,2,,
+046-003,2,,
+046-004,2,,
+046-005,2,,
+046-006,2,,
+046-007,2,,
+046-008,2,,
+046-009,2,analysis,analysis
+046-010,2,analysis,analysis
+048-001,1,,
+048-002,1,,
+048-003,1,,
+048-004,1,source,source
+048-005,1,,
+048-006,1,,
+048-001,2,,
+048-002,2,,
+048-003,2,,
+048-004,2,source,source
+048-005,2,,
+048-006,2,,
+050-001,1,,
+050-002,1,,
+050-003,1,,
+050-004,1,,
+050-005,1,,
+050-006,1,,
+050-007,1,,
+050-008,1,,
+050-009,1,,
+050-010,1,,
+050-001,2,,
+050-002,2,,
+050-003,2,,
+050-004,2,,
+050-005,2,,
+050-006,2,,
+050-007,2,,
+050-008,2,,
+050-009,2,,
+050-010,2,,
+053-001,1,,
+053-002,1,,
+053-003,1,,
+053-004,1,,
+053-005,1,,
+053-006,1,,
+053-007,1,,
+053-008,1,,
+053-009,1,,
+053-010,1,,
+053-011,1,,
+053-001,2,,
+053-002,2,,
+053-003,2,,
+053-004,2,,
+053-005,2,,
+053-006,2,,
+053-007,2,,
+053-008,2,,
+053-009,2,,
+053-010,2,,
+053-011,2,,
+055-001,1,,
+055-002,1,,
+055-003,1,,
+055-004,1,,
+055-001,2,,
+055-002,2,,
+055-003,2,,
+055-004,2,,
+056-001,1,,
+056-002,1,,
+056-003,1,,
+056-001,2,,
+056-002,2,,
+056-003,2,,
+057-001,1,,
+057-002,1,,
+057-003,1,,
+057-004,1,,
+057-005,1,,
+057-006,1,,
+057-007,1,,
+057-008,1,,
+057-009,1,,
+057-010,1,,
+057-011,1,,
+057-012,1,,
+057-013,1,,
+057-014,1,,
+057-015,1,,
+057-016,1,,
+057-017,1,,
+057-018,1,,
+057-019,1,,
+057-001,2,,
+057-002,2,,
+057-003,2,,
+057-004,2,,
+057-005,2,,
+057-006,2,,
+057-007,2,analysis,analysis
+057-008,2,,
+057-009,2,,
+057-010,2,,
+057-011,2,,
+057-012,2,,
+057-013,2,,
+057-014,2,,
+057-015,2,,
+057-016,2,,
+057-017,2,,
+057-018,2,,
+057-019,2,analysis,analysis
+058-001,1,,
+058-002,1,,
+058-003,1,,
+058-004,1,,
+058-001,2,,
+058-002,2,,
+058-003,2,,
+058-004,2,,
+059-001,1,analysis,analysis
+059-002,1,analysis,analysis
+059-003,1,analysis,analysis
+059-004,1,analysis,analysis
+059-005,1,analysis,analysis
+059-006,1,analysis,analysis
+059-007,1,analysis,analysis
+059-008,1,analysis,analysis
+059-009,1,analysis,analysis
+059-010,1,analysis,analysis
+059-011,1,analysis,analysis
+059-012,1,analysis,analysis
+059-001,2,analysis,analysis
+059-002,2,analysis,analysis
+059-003,2,analysis,analysis
+059-004,2,analysis,analysis
+059-005,2,analysis,analysis
+059-006,2,analysis,analysis
+059-007,2,analysis,analysis
+059-008,2,analysis,analysis
+059-009,2,analysis,analysis
+059-010,2,analysis,analysis
+059-011,2,analysis,analysis
+059-012,2,analysis,analysis
+060-001,1,,
+060-002,1,,
+060-003,1,,
+060-004,1,,
+060-005,1,,
+060-006,1,,
+060-007,1,,
