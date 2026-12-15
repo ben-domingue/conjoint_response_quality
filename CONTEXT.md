@@ -3,7 +3,10 @@
 Two directories work on one paper. Both import this file through their `CLAUDE.md`.
 
 - **Code**: `/home/ben/Dropbox/projects/conjoint_response_quality`
-  Git repo with a private GitHub remote (ben-domingue/conjoint_response_quality).
+  Git repo with a public GitHub remote (ben-domingue/conjoint_response_quality; public since
+  2026-12-15, linked from main.tex). Working notes in `notes/*.md` (status and to-do list,
+  correspondence, handoffs) are gitignored and stay private; `notes/checks/` scripts are tracked.
+  Don't commit anything private (emails, licence correspondence, rulings on authors' data).
   R scripts `01_`–`04_`, `R/common.R`, `README.md` (status, how to run), and
   `PLAN.md` (longer-run analysis plan, to be worked toward step by step).
   This file lives here.
