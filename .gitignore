@@ -9,3 +9,6 @@ sherlock/logs/
 # compiled Stan models
 stan/*_logit
 sherlock/cmdstan_path.txt
+
+# private working notes (status/to-do, correspondence, handoffs); kept on disk, not published
+notes/*.md
