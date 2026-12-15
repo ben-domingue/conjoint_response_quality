@@ -1,0 +1,25 @@
+\begin{table}[tb]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+
+\caption{\label{full_model}The full hierarchical mixed logit compared with the paper's one-multiplier model in eleven tables. $N$ is the number of respondents fit (at most 1,000). Reordering: posterior median [95\% interval] of the share of person-level heterogeneity in attributes with three or more levels that lies off the pooled pattern of levels, from the full model. Zero truth: the larger of the two 97.5th percentiles of the same share when the full model is fit to choices simulated from the one-multiplier fit, in which nobody reorders levels. Clear: the real interval lies above it. $\Delta\ell$: held-out log-likelihood per choice, full model minus one-multiplier model, on one task per respondent (paired SE). $\hat h$: the heterogeneity summary of Section \ref{het.sec} under each model. Fit is poor if any of the table's four fits has $\hat R > 1.05$ or bulk ESS $< 100$.}
+\centering
+\begin{tabular}[t]{lrlrlrrl}
+\toprule
+Table & N & Reordering & Zero truth & Clear & $\Delta\ell$ (SE) & $\hat h$ (full/ours) & Fit\\
+\midrule
+arias\_2022\_climate\_migrants\_us & 1,000 & 0.41 [0.34, 0.49] & 0.45 &  & 0.000 (0.005) & 1.93 / 1.27 & poor\\
+bowen\_2023\_nuclear\_strikes & 1,000 & 0.11 [0.08, 0.16] & 0.14 &  & +0.005 (0.004) & 2.70 / 2.54 & poor\\
+claassen\_2026\_democratic\_backsliding\_kr & 1,000 & 0.48 [0.41, 0.56] & 0.43 &  & +0.004 (0.006) & 3.75 / 2.27 & poor\\
+donnan\_2023\_cannabis\_flower & 891 & 0.31 [0.26, 0.37] & 0.36 &  & +0.003 (0.006) & 4.35 / 2.85 & poor\\
+franchino\_2015\_candidate\_valence & 405 & 0.22 [0.17, 0.26] & 0.08 & yes & +0.057 (0.012) & 3.50 / 2.79 & clean\\
+kennedy\_2025\_judicial\_candidates & 997 & 0.56 [0.50, 0.62] & 0.56 &  & +0.015 (0.007) & 2.54 / 1.51 & poor\\
+lemi\_2020\_multiracial\_candidates & 786 & 0.35 [0.28, 0.42] & 0.30 &  & +0.011 (0.009) & 3.08 / 2.10 & poor\\
+mclaughlin\_2025\_spending\_projects & 1,000 & 0.81 [0.76, 0.85] & 0.72 & yes & +0.055 (0.009) & 2.51 / 0.76 & clean\\
+nelson\_2020\_covid\_job\_offers & 984 & 0.36 [0.31, 0.43] & 0.26 & yes & 0.000 (0.005) & 2.47 / 2.00 & poor\\
+scottbuechler\_2024\_dac\_siting & 1,000 & 0.60 [0.56, 0.65] & 0.57 &  & +0.013 (0.007) & 2.20 / 1.11 & clean\\
+torcal\_2026\_neighbours\_portugal & 823 & 0.59 [0.48, 0.69] & 0.54 &  & +0.020 (0.007) & 3.48 / 2.27 & poor\\
+\bottomrule
+\end{tabular}
+\end{table}
