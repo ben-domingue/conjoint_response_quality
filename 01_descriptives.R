@@ -37,7 +37,26 @@ REPO <- c("10.7910"  = "Harvard Dataverse",
           "10.58132" = "Dane Badawcze UW (Polish Dataverse)",
           "10.18710" = "DataverseNO",
           "10.17632" = "Mendeley Data",
-          "10.5061"  = "Dryad")
+          "10.5061"  = "Dryad",
+          # Smaller repositories, named from the DataCite client of each prefix (2026-12-14).
+          "10.4121"  = "4TU.ResearchData",
+          "10.5285"  = "NERC Environmental Data Service",
+          "10.25835" = "Forschungsdaten-Repositorium der LUH",
+          "10.15131" = "ORDA (University of Sheffield)",
+          "10.15456" = "ZBW Journal Data Archive",
+          "10.18739" = "UC Santa Barbara",
+          "10.25403" = "University of Pretoria (figshare)",
+          "10.2905"  = "Publications Office of the European Union",
+          "10.48420" = "University of Manchester (figshare)",
+          "10.5255"  = "UK Data Archive",
+          "10.5518"  = "University of Leeds",
+          "10.22029" = "Universitaetsbibliothek Giessen",
+          "10.13020" = "Data Repository for the University of Minnesota",
+          "10.15139" = "UNC Dataverse",
+          "10.34616" = "Uniwersytet Wroclawski",
+          "10.4231"  = "Purdue University Research Repository",
+          "10.57745" = "Recherche Data Gouv France",
+          "10.23719" = "EPA Repository")
 bib[, doi_data := trimws(doi_data)]
 bib[, doi_paper := trimws(doi_paper)]
 bib[doi_paper %in% c("", "NA"), doi_paper := NA_character_]   # data-only deposits with no paper
@@ -229,11 +248,13 @@ save_fig(p_all, "design_panel", w = 7, h = 3.6)
 # ------------------------------------------------------------------------------
 tex1 <- function(...) tex(..., digits = 1)       # descriptives print one decimal
 pretty <- function(d, map) { d <- copy(d); setnames(d, names(map), map); d }
-# For print, repositories whose DOI prefix is unmapped are pooled into one row
+# For print, repositories holding a single deposit (and any unmapped prefix) are pooled into one row
 # (sources.csv keeps them separate).
-bib[, repo_print := fifelse(startsWith(repository, "other ("), "Other repositories", repository)]
+one_dep <- bib[, .(nd = uniqueN(doi_data)), by = repository][nd == 1, repository]
+bib[, repo_print := fifelse(startsWith(repository, "other (") | repository %in% one_dep,
+                            "Other repositories (one deposit each)", repository)]
 sources_print <- bib[, .(n_tables = .N, n_deposits = uniqueN(doi_data), n_papers = uniqueN(na.omit(doi_paper))),
-                     by = repo_print][order(repo_print == "Other repositories", -n_tables)]
+                     by = repo_print][order(repo_print == "Other repositories (one deposit each)", -n_tables)]
 sources_print[, pct_tables := round(100 * n_tables / sum(n_tables), 1)]
 tex1(pretty(sources_print, c(repo_print = "Repository", n_tables = "Tables", n_deposits = "Deposits",
                              n_papers = "Papers", pct_tables = "% of tables")),
