@@ -33,6 +33,6 @@ d[, `$\\Delta\\ell$ (SE)` := sub("^[+-]0\\.000 ", "0.000 ", `$\\Delta\\ell$ (SE)
 k <- knitr::kable(d, format = "latex", booktabs = TRUE, caption = cap, label = "full_model", linesep = "",
                   escape = FALSE, align = "lrlrlrrl")
 k <- sub("\\label{tab:", "\\label{", k, fixed = TRUE)
-k <- sub("\\begin{table}", "\\begin{table}[tb]\n\\centering\n\\scriptsize\n\\setlength{\\tabcolsep}{3pt}", k, fixed = TRUE)
+k <- sub("\\begin{table}", "\\begin{table}[b]\n\\centering\n\\scriptsize\n\\setlength{\\tabcolsep}{3pt}", k, fixed = TRUE)
 writeLines(k, file.path(TEX_DIR, "full_model.tex"))
 file.copy(file.path(TEX_DIR, "full_model.tex"), "~/Dropbox/Apps/Overleaf/conjoint_data/tables/full_model.tex", overwrite = TRUE)

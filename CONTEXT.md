@@ -34,7 +34,7 @@ Two directories work on one paper. Both import this file through their `CLAUDE.m
   in Overleaf get overwritten on the next copy.
 
 ## Data and versions
-- Metadata is pinned to irw_meta v95_0 (1,306 tables; re-pinned 2026-12-14 from v60_0) and rows to irw_conjoint v8_0 + irw_conjoint_2 v8_1, in `R/common.R`. Rows come from
+- Metadata is pinned to irw_meta v95_0 (1,306 tables; re-pinned 2026-12-14 from v60_0) and rows to irw_conjoint v8_0 + irw_conjoint_2 v8_1, in `R/common.R`. Together these are exactly IRW version 829 (`irw_use_version(829)`); the paper cites that number, not the Redivis tags. Rows come from
   the public Redivis rows endpoint (no token needed).
 - Keep analyses cheap: use metadata only unless Ben asks to pull row-level tables.
 - Using a table outside the pinned versions requires a deliberate version bump.
